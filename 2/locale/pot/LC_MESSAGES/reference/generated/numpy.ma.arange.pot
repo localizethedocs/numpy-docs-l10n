@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -64,8 +64,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
 #: of numpy.ma.core.arange:19
 msgid ""
-"When using a non-integer step, such as 0.1, it is often better to use `numpy."
-"linspace`."
+"When using a non-integer step, such as 0.1, it is often better to use "
+"`numpy.linspace`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
@@ -79,7 +79,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:28
+#: of numpy.ma.core.arange:26
 msgid "**start**"
 msgstr ""
 
@@ -96,7 +96,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:33
+#: of numpy.ma.core.arange:30
 msgid "**stop**"
 msgstr ""
 
@@ -114,7 +114,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:39
+#: of numpy.ma.core.arange:35
 msgid "**step**"
 msgstr ""
 
@@ -127,7 +127,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:43
+#: of numpy.ma.core.arange:41
 msgid "**dtype**"
 msgstr ""
 
@@ -144,7 +144,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:49
+#: of numpy.ma.core.arange:45
 msgid "**device**"
 msgstr ""
 
@@ -161,7 +161,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:60
+#: of numpy.ma.core.arange:51
 msgid "**like**"
 msgstr ""
 
@@ -185,7 +185,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:75
+#: of numpy.ma.core.arange:62
 msgid "**arange**"
 msgstr ""
 
@@ -195,12 +195,12 @@ msgid "MaskedArray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:65
+#: of numpy.ma.core.arange:63
 msgid "Array of evenly spaced values."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:67
+#: of numpy.ma.core.arange:65
 msgid ""
 "For floating point arguments, the length of the result is ``ceil((stop - "
 "start)/step)``.  Because of floating point overflow, this rule may result in "
@@ -208,22 +208,22 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:79
+#: of numpy.ma.core.arange:77
 msgid "The length of the output might not be numerically stable."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:81
+#: of numpy.ma.core.arange:79
 msgid ""
-"Another stability issue is due to the internal implementation of `numpy."
-"arange`. The actual step value used to populate the array is ``dtype(start + "
-"step) - dtype(start)`` and not `step`. Precision loss can occur here, due to "
-"casting or due to using floating points when `start` is much larger than "
-"`step`. This can lead to unexpected behaviour. For example::"
+"Another stability issue is due to the internal implementation of "
+"`numpy.arange`. The actual step value used to populate the array is "
+"``dtype(start + step) - dtype(start)`` and not `step`. Precision loss can "
+"occur here, due to casting or due to using floating points when `start` is "
+"much larger than `step`. This can lead to unexpected behaviour. For example::"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:89
+#: of numpy.ma.core.arange:87
 msgid ""
 ">>> np.arange(0, 5, 0.5, dtype=np.int_)\n"
 "array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0])\n"
@@ -232,12 +232,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:94
+#: of numpy.ma.core.arange:92
 msgid "In such cases, the use of `numpy.linspace` should be preferred."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:96
+#: of numpy.ma.core.arange:94
 msgid ""
 "The built-in :py:class:`range` generates :std:doc:`Python built-in integers "
 "that have arbitrary size <python:c-api/long>`, while `numpy.arange` produces "
@@ -246,7 +246,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:101
+#: of numpy.ma.core.arange:99
 msgid ""
 ">>> power = 40\n"
 ">>> modulo = 10000\n"
@@ -259,64 +259,63 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:113
+#: of numpy.ma.core.arange:111
 msgid ":obj:`numpy.linspace`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:114
+#: of numpy.ma.core.arange:112
 msgid "Evenly spaced numbers with careful handling of endpoints."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:115
+#: of numpy.ma.core.arange:113
 msgid ":obj:`numpy.ogrid`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:116
+#: of numpy.ma.core.arange:114
 msgid "Arrays of evenly spaced numbers in N-dimensions."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:117
+#: of numpy.ma.core.arange:115
 msgid ":obj:`numpy.mgrid`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:118
+#: of numpy.ma.core.arange:116
 msgid "Grid-shaped arrays of evenly spaced numbers in N-dimensions."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:119
+#: of numpy.ma.core.arange:117
 msgid ":ref:`how-to-partition`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.arange:125
+#: of numpy.ma.core.arange:123
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
 #: of numpy.ma.core.arange:-1
 msgid ""
-"<div id=\"e7af1bf8-5c0e-404a-81b1-bd09218adc67\" "
+"<div id=\"9ffaa4ee-42cb-4ccc-bfaa-9f25f72a357a\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('f6bc4490-5d10-4c44-992d-"
-"ff67315c2adc','e7af1bf8-5c0e-404a-81b1-bd09218adc67')\">Go Back</"
-"button><button class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('f6bc4490-5d10-4c44-992d-ff67315c2adc','e7af1bf8-5c0e-404a-81b1-"
-"bd09218adc67')\">Open In Tab</button></div><div id=\"9569bed2-"
-"d3cb-40c5-8543-3a4c1a33a4f1\" "
-"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('948d11e4-0d6c-457a-9133-82eb11f414b7','9ffaa4ee-42cb-4ccc-"
+"bfaa-9f25f72a357a')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('948d11e4-0d6c-457a-9133-82eb11f414b7','9ffaa4ee-42cb-4ccc-"
+"bfaa-9f25f72a357a')\">Open In Tab</button></div><div id=\"dc3f7440-b154-49b8-"
+"a32f-c780dad61a01\" class=\"jupyterlite_sphinx_iframe_container\"></div></"
+"div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
 #: of numpy.ma.core.arange:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""

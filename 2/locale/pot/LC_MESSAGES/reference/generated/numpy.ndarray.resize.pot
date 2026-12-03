@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,7 +36,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:8
+#: of numpy.ndarray.resize:7
 msgid "**new_shape** : tuple of ints, or `n` ints"
 msgstr ""
 
@@ -51,7 +51,7 @@ msgid "Shape of resized array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:14
+#: of numpy.ndarray.resize:10
 msgid "**refcheck**"
 msgstr ""
 
@@ -73,7 +73,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:22
+#: of numpy.ndarray.resize:18
 msgid "None"
 msgstr ""
 
@@ -83,43 +83,45 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:29
+#: of numpy.ndarray.resize:26
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.resize:27
-msgid "If `a` does not own its own data or references or views to may exist."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:34
-msgid ":obj:`resize`"
+msgid ""
+"If `a` is read-only, does not own its data, or references or views to it may "
+"exist."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.resize:35
+msgid ":obj:`resize`"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ndarray.resize:36
 msgid "Return a new array with the specified shape."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:39
+#: of numpy.ndarray.resize:40
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:40
+#: of numpy.ndarray.resize:41
 msgid "This reallocates space for the data area if necessary."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:42
+#: of numpy.ndarray.resize:43
 msgid ""
 "Only contiguous arrays (data elements consecutive in memory) can be resized."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:45
+#: of numpy.ndarray.resize:46
 msgid ""
 "Reallocating arrays in-place can often lead to memory fragmentation and "
 "should be avoided. If the goal is to reclaim over-allocated memory, "
@@ -131,14 +133,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:53
+#: of numpy.ndarray.resize:54
 msgid ""
 "The purpose of the reference count check is to make sure you do not use this "
 "array as a buffer for another Python object and then reallocate the memory."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:57
+#: of numpy.ndarray.resize:58
 msgid ""
 "On Python 3.13 and older, the check allows objects with exactly one "
 "reference to be reallocated in-place. On Python 3.14 and newer, the array "
@@ -146,76 +148,76 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:61
+#: of numpy.ndarray.resize:62
 msgid ""
 "If you are sure that you have not shared the memory for this array with "
 "another Python object, then you may safely set `refcheck` to False."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:65
+#: of numpy.ndarray.resize:66
 msgid "References"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:66
+#: of numpy.ndarray.resize:67
 msgid ""
-"Python 3.14 What's New, https://docs.python.org/3/whatsnew/3.14."
-"html#whatsnew314-refcount"
+"Python 3.14 What's New, https://docs.python.org/3/whatsnew/"
+"3.14.html#whatsnew314-refcount"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:70
+#: of numpy.ndarray.resize:71
 msgid "[R03c07ecaa40f-1]_"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:73
+#: of numpy.ndarray.resize:74
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:78
+#: of numpy.ndarray.resize:79
 msgid ""
 "Shrinking an array: array is flattened (in the order that the data are "
 "stored in memory), resized, and reshaped:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:95
+#: of numpy.ndarray.resize:96
 msgid ""
 "Enlarging an array: as above, but missing entries are filled with zeros:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:103
+#: of numpy.ndarray.resize:104
 msgid "Referencing an array prevents resizing..."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.resize:111
+#: of numpy.ndarray.resize:113
 msgid "Unless `refcheck` is False:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.resize:-1
 msgid ""
-"<div id=\"bd497fbe-e3ad-4f97-ad66-ebb73dbfcb96\" "
+"<div id=\"5122a10b-d189-4a80-9e97-6abc096ad3b7\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('8c66b23d-1e78-4b18-8f60-83804ddcf87f','bd497fbe-"
-"e3ad-4f97-ad66-ebb73dbfcb96')\">Go Back</button><button "
-"class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('8c66b23d-1e78-4b18-8f60-83804ddcf87f','bd497fbe-e3ad-4f97-ad66-"
-"ebb73dbfcb96')\">Open In Tab</button></div><div id=\"ef1805f8-15e6-4275-"
-"ae95-3fdcbc06fa05\" class=\"jupyterlite_sphinx_iframe_container\"></div></"
-"div>"
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('58a9d1bf-3c32-4a0c-"
+"a5d0-0122ea441822','5122a10b-d189-4a80-9e97-6abc096ad3b7')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('58a9d1bf-3c32-4a0c-"
+"a5d0-0122ea441822','5122a10b-d189-4a80-9e97-6abc096ad3b7')\">Open In Tab</"
+"button></div><div id=\"52f5c61a-4ee2-4b02-837d-81f4f142712e\" "
+"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.resize:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""

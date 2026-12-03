@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,12 +28,12 @@ msgid ""
 "Python type has an associated :c:expr:`PyObject *` with an internal "
 "structure that includes a pointer to a \"method table\" that defines how the "
 "new object behaves in Python. When you receive a Python object into C code, "
-"you always get a pointer to a :c:type:`PyObject` structure. Because a :c:"
-"type:`PyObject` structure is very generic and defines only :c:macro:"
-"`PyObject_HEAD`, by itself it is not very interesting. However, different "
-"objects contain more details after the :c:macro:`PyObject_HEAD` (but you "
-"have to cast to the correct type to access them --- or use accessor "
-"functions or macros)."
+"you always get a pointer to a :c:type:`PyObject` structure. Because "
+"a :c:type:`PyObject` structure is very generic and defines "
+"only :c:macro:`PyObject_HEAD`, by itself it is not very interesting. "
+"However, different objects contain more details after "
+"the :c:macro:`PyObject_HEAD` (but you have to cast to the correct type to "
+"access them --- or use accessor functions or macros)."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:22
@@ -81,15 +81,15 @@ msgid ""
 "type for a flat iterator for an ndarray (the object that is returned when "
 "getting the flat attribute). The :c:data:`PyArrayMultiIter_Type` is the type "
 "of the object returned when calling ``broadcast``. It handles iteration and "
-"broadcasting over a collection of nested sequences. Also, the :c:data:"
-"`PyArrayDescr_Type` is the data-type-descriptor type whose instances "
-"describe the data and :c:data:`PyArray_DTypeMeta` is the metaclass for data-"
-"type descriptors.  There are also new scalar-array types which are new "
-"Python scalars corresponding to each of the fundamental data types available "
-"for arrays. Additional types are placeholders that allow the array scalars "
-"to fit into a hierarchy of actual Python types. Finally, the :c:data:"
-"`PyArray_DTypeMeta` instances corresponding to the NumPy built-in data types "
-"are also publicly visible."
+"broadcasting over a collection of nested sequences. Also, "
+"the :c:data:`PyArrayDescr_Type` is the data-type-descriptor type whose "
+"instances describe the data and :c:data:`PyArray_DTypeMeta` is the metaclass "
+"for data-type descriptors.  There are also new scalar-array types which are "
+"new Python scalars corresponding to each of the fundamental data types "
+"available for arrays. Additional types are placeholders that allow the array "
+"scalars to fit into a hierarchy of actual Python types. Finally, "
+"the :c:data:`PyArray_DTypeMeta` instances corresponding to the NumPy built-"
+"in data types are also publicly visible."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:65
@@ -133,7 +133,7 @@ msgid ""
 "} PyArrayObject;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:110
+#: ../../../reference/c-api/types-and-structures.rst:103
 msgid ":c:macro:`PyObject_HEAD`"
 msgstr ""
 
@@ -167,10 +167,10 @@ msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:133
 msgid ""
-"An array of integers providing the shape in each dimension as long as nd :"
-"math:`\\geq` 1. The integer is always large enough to hold a pointer on the "
-"platform, so the dimension size is only limited by memory. :c:data:"
-"`PyArray_DIMS` is the macro associated with this data member."
+"An array of integers providing the shape in each dimension as long as "
+"nd :math:`\\geq` 1. The integer is always large enough to hold a pointer on "
+"the platform, so the dimension size is only limited by "
+"memory. :c:data:`PyArray_DIMS` is the macro associated with this data member."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:141
@@ -220,10 +220,8 @@ msgstr ""
 msgid ""
 "Pointed to by the macro :c:data:`PyArray_FLAGS`, this data member represents "
 "the flags indicating how the memory pointed to by data is to be interpreted. "
-"Possible flags are :c:data:`NPY_ARRAY_C_CONTIGUOUS`, :c:data:"
-"`NPY_ARRAY_F_CONTIGUOUS`, :c:data:`NPY_ARRAY_OWNDATA`, :c:data:"
-"`NPY_ARRAY_ALIGNED`, :c:data:`NPY_ARRAY_WRITEABLE`, :c:data:"
-"`NPY_ARRAY_WRITEBACKIFCOPY`."
+"Possible flags "
+"are :c:data:`NPY_ARRAY_C_CONTIGUOUS`, :c:data:`NPY_ARRAY_F_CONTIGUOUS`, :c:data:`NPY_ARRAY_OWNDATA`, :c:data:`NPY_ARRAY_ALIGNED`, :c:data:`NPY_ARRAY_WRITEABLE`, :c:data:`NPY_ARRAY_WRITEBACKIFCOPY`."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:181
@@ -260,15 +258,17 @@ msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:205
 msgid ""
-"The :c:data:`PyArray_Type` typeobject implements many of the features of :c:"
-"type:`Python objects <PyTypeObject>` including the :c:member:`tp_as_number "
-"<PyTypeObject.tp_as_number>`, :c:member:`tp_as_sequence <PyTypeObject."
-"tp_as_sequence>`, :c:member:`tp_as_mapping <PyTypeObject.tp_as_mapping>`, "
-"and :c:member:`tp_as_buffer <PyTypeObject.tp_as_buffer>` interfaces. The :c:"
-"type:`rich comparison <richcmpfunc>`) is also used along with new-style "
-"attribute lookup for member (:c:member:`tp_members <PyTypeObject."
-"tp_members>`) and properties (:c:member:`tp_getset <PyTypeObject."
-"tp_getset>`). The :c:data:`PyArray_Type` can also be sub-typed."
+"The :c:data:`PyArray_Type` typeobject implements many of the features "
+"of :c:type:`Python objects <PyTypeObject>` including "
+"the :c:member:`tp_as_number "
+"<PyTypeObject.tp_as_number>`, :c:member:`tp_as_sequence "
+"<PyTypeObject.tp_as_sequence>`, :c:member:`tp_as_mapping "
+"<PyTypeObject.tp_as_mapping>`, and :c:member:`tp_as_buffer "
+"<PyTypeObject.tp_as_buffer>` interfaces. The :c:type:`rich comparison "
+"<richcmpfunc>`) is also used along with new-style attribute lookup for "
+"member (:c:member:`tp_members <PyTypeObject.tp_members>`) and properties "
+"(:c:member:`tp_getset <PyTypeObject.tp_getset>`). The :c:data:`PyArray_Type` "
+"can also be sub-typed."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:218
@@ -311,8 +311,8 @@ msgstr ""
 #: ../../../reference/c-api/types-and-structures.rst:252
 msgid ""
 "Identical structure to :c:type:`PyArray_Descr`. This struct is used for "
-"static definition of a prototype for registering a new legacy DType by :c:"
-"func:`PyArray_RegisterDataType`."
+"static definition of a prototype for registering a new legacy DType "
+"by :c:func:`PyArray_RegisterDataType`."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:256
@@ -321,20 +321,21 @@ msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:260
 msgid ""
-"The :c:type:`PyArray_Descr` structure lies at the heart of the :c:data:"
-"`PyArrayDescr_Type`. While it is described here for completeness, it should "
-"be considered internal to NumPy and manipulated via ``PyArrayDescr_*`` or "
-"``PyDataType*`` functions and macros. The size of this structure is subject "
-"to change across versions of NumPy. To ensure compatibility:"
+"The :c:type:`PyArray_Descr` structure lies at the heart of "
+"the :c:data:`PyArrayDescr_Type`. While it is described here for "
+"completeness, it should be considered internal to NumPy and manipulated via "
+"``PyArrayDescr_*`` or ``PyDataType*`` functions and macros. The size of this "
+"structure is subject to change across versions of NumPy. To ensure "
+"compatibility:"
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:267
-#: ../../../reference/c-api/types-and-structures.rst:971
+#: ../../../reference/c-api/types-and-structures.rst:988
 msgid "Never declare a non-pointer instance of the struct"
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:268
-#: ../../../reference/c-api/types-and-structures.rst:972
+#: ../../../reference/c-api/types-and-structures.rst:989
 msgid "Never perform pointer arithmetic"
 msgstr ""
 
@@ -343,7 +344,7 @@ msgid "Never use ``sizeof(PyArray_Descr)``"
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:271
-#: ../../../reference/c-api/types-and-structures.rst:975
+#: ../../../reference/c-api/types-and-structures.rst:992
 msgid "It has the following structure:"
 msgstr ""
 
@@ -383,9 +384,9 @@ msgid ""
 "elements of this array. For the builtin types, this points to the "
 "corresponding array scalar. For user-defined types, this should point to a "
 "user-defined typeobject. This typeobject can either inherit from array "
-"scalars or not. If it does not inherit from array scalars, then the :c:data:"
-"`NPY_USE_GETITEM` and :c:data:`NPY_USE_SETITEM` flags should be set in the "
-"``flags`` member."
+"scalars or not. If it does not inherit from array scalars, then "
+"the :c:data:`NPY_USE_GETITEM` and :c:data:`NPY_USE_SETITEM` flags should be "
+"set in the ``flags`` member."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:311
@@ -393,7 +394,7 @@ msgid ""
 "A character code indicating the kind of array (using the array interface "
 "typestring notation). A 'b' represents Boolean, a 'i' represents signed "
 "integer, a 'u' represents unsigned integer, 'f' represents floating point, "
-"'c' represents complex floating point, 'S' represents 8-bit zero-terminated "
+"'c' represents complex floating point, 'S' represents 8-bit null-padded "
 "bytes, 'U' represents 32-bit/character unicode string, and 'V' represents "
 "arbitrary."
 msgstr ""
@@ -504,8 +505,8 @@ msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:387
 msgid ""
-"Indicates that items of this data-type must be reference counted (using :c:"
-"func:`Py_INCREF` and :c:func:`Py_DECREF` )."
+"Indicates that items of this data-type must be reference counted "
+"(using :c:func:`Py_INCREF` and :c:func:`Py_DECREF` )."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:392
@@ -551,17 +552,17 @@ msgstr ""
 #: ../../../reference/c-api/types-and-structures.rst:430
 msgid ""
 "The bits that are inherited for the parent data-type if these bits are set "
-"in any field of the data-type. Currently ( :c:data:`NPY_NEEDS_INIT` \\| :c:"
-"data:`NPY_LIST_PICKLE` \\| :c:data:`NPY_ITEM_REFCOUNT` \\| :c:data:"
-"`NPY_NEEDS_PYAPI` )."
+"in any field of the data-type. Currently ( :c:data:`NPY_NEEDS_INIT` "
+"\\| :c:data:`NPY_LIST_PICKLE` \\| :c:data:`NPY_ITEM_REFCOUNT` "
+"\\| :c:data:`NPY_NEEDS_PYAPI` )."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:437
 msgid ""
-"Bits set for the object data-type: ( :c:data:`NPY_LIST_PICKLE` \\| :c:data:"
-"`NPY_USE_GETITEM` \\| :c:data:`NPY_ITEM_IS_POINTER` \\| :c:data:"
-"`NPY_ITEM_REFCOUNT` \\| :c:data:`NPY_NEEDS_INIT` \\| :c:data:"
-"`NPY_NEEDS_PYAPI`)."
+"Bits set for the object data-type: ( :c:data:`NPY_LIST_PICKLE` "
+"\\| :c:data:`NPY_USE_GETITEM` \\| :c:data:`NPY_ITEM_IS_POINTER` "
+"\\| :c:data:`NPY_ITEM_REFCOUNT` \\| :c:data:`NPY_NEEDS_INIT` "
+"\\| :c:data:`NPY_NEEDS_PYAPI`)."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:444
@@ -570,8 +571,8 @@ msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:449
 msgid ""
-"Equivalent to :c:func:`PyDataType_FLAGCHK` (*dtype*, :c:data:"
-"`NPY_ITEM_REFCOUNT`)."
+"Equivalent to :c:func:`PyDataType_FLAGCHK` "
+"(*dtype*, :c:data:`NPY_ITEM_REFCOUNT`)."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:455
@@ -683,14 +684,14 @@ msgstr ""
 msgid ""
 "These members are both pointers to functions to copy data from *src* to "
 "*dest* and *swap* if indicated. The value of arr is only used for flexible "
-"( :c:enumerator:`~NPY_TYPES.NPY_STRING`, :c:enumerator:`~NPY_TYPES."
-"NPY_UNICODE`, and :c:enumerator:`~NPY_TYPES.NPY_VOID` ) arrays (and is "
-"obtained from ``arr->descr->elsize`` ). The second function copies a single "
-"value, while the first loops over n values with the provided strides. These "
-"functions can deal with misbehaved *src* data. If *src* is NULL then no copy "
-"is performed. If *swap* is 0, then no byteswapping occurs. It is assumed "
-"that *dest* and *src* do not overlap. If they overlap, then use ``memmove`` "
-"(...) first followed by ``copyswap(n)`` with NULL valued ``src``."
+"( :c:enumerator:`~NPY_TYPES.NPY_STRING`, :c:enumerator:`~NPY_TYPES.NPY_UNICODE`, "
+"and :c:enumerator:`~NPY_TYPES.NPY_VOID` ) arrays (and is obtained from ``arr-"
+">descr->elsize`` ). The second function copies a single value, while the "
+"first loops over n values with the provided strides. These functions can "
+"deal with misbehaved *src* data. If *src* is NULL then no copy is performed. "
+"If *swap* is 0, then no byteswapping occurs. It is assumed that *dest* and "
+"*src* do not overlap. If they overlap, then use ``memmove`` (...) first "
+"followed by ``copyswap(n)`` with NULL valued ``src``."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:575
@@ -771,8 +772,8 @@ msgstr ""
 #: ../../../reference/c-api/types-and-structures.rst:655
 msgid ""
 "An array of function pointers to a particular sorting algorithms. A "
-"particular sorting algorithm is obtained using a key (so far :c:enumerator:"
-"`~NPY_SORTKIND.NPY_QUICKSORT`, :c:enumerator:`~NPY_SORTKIND.NPY_HEAPSORT`, "
+"particular sorting algorithm is obtained using a key (so "
+"far :c:enumerator:`~NPY_SORTKIND.NPY_QUICKSORT`, :c:enumerator:`~NPY_SORTKIND.NPY_HEAPSORT`, "
 "and :c:enumerator:`~NPY_SORTKIND.NPY_MERGESORT` are defined). These sorts "
 "are done in-place assuming contiguous and aligned data."
 msgstr ""
@@ -802,18 +803,19 @@ msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:687
 msgid ""
-"Either ``NULL`` or an array of :c:enumerator:`~NPY_SCALARKIND."
-"NPY_NSCALARKINDS` pointers. These pointers should each be either ``NULL`` or "
-"a pointer to an array of integers (terminated by :c:data:`NPY_NOTYPE`) "
-"indicating data-types that a scalar of this data-type of the specified kind "
-"can be cast to safely (this usually means without losing precision)."
+"Either ``NULL`` or an array "
+"of :c:enumerator:`~NPY_SCALARKIND.NPY_NSCALARKINDS` pointers. These pointers "
+"should each be either ``NULL`` or a pointer to an array of integers "
+"(terminated by :c:data:`NPY_NOTYPE`) indicating data-types that a scalar of "
+"this data-type of the specified kind can be cast to safely (this usually "
+"means without losing precision)."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:696
 msgid ""
-"Either ``NULL`` or an array of integers (terminated by :c:data:"
-"`NPY_NOTYPE` ) indicated data-types that this data-type can be cast to "
-"safely (this usually means without losing precision)."
+"Either ``NULL`` or an array of integers (terminated "
+"by :c:data:`NPY_NOTYPE` ) indicated data-types that this data-type can be "
+"cast to safely (this usually means without losing precision)."
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:704
@@ -1069,24 +1071,65 @@ msgstr ""
 #: ../../../reference/c-api/types-and-structures.rst:930
 msgid ""
 "Further, the following abstract DTypes are defined which cover both the "
-"builtin NumPy ones and the python ones, and users can in principle subclass "
-"from them (this does not inherit any DType specific functionality): * "
-"``PyArray_IntAbstractDType`` * ``PyArray_FloatAbstractDType`` * "
-"``PyArray_ComplexAbstractDType``"
+"builtin NumPy ones and the python ones, and users can subclass from them "
+"(this does not inherit any DType specific functionality):"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:934
+msgid "``PyArray_NumberAbstractDType``"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:935
+msgid "``PyArray_IntAbstractDType`` (``IntegerAbstractDType`` in Python)"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:936
+msgid "``PyArray_SignedIntegerAbstractDType``"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:937
+msgid "``PyArray_UnsignedIntegerAbstractDType``"
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:938
-msgid ""
-"As of NumPy 2.0, the *only* valid use for these DTypes is registering a "
-"promoter conveniently to e.g. match \"any integers\" (and subclass checks). "
-"Because of this, they are not exposed to Python."
+msgid "``PyArray_InexactAbstractDType``"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:944
+#: ../../../reference/c-api/types-and-structures.rst:939
+msgid "``PyArray_FloatAbstractDType``  (``FloatingAbstractDType`` in Python)"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:940
+msgid ""
+"``PyArray_ComplexAbstractDType`` (``ComplexFloatingAbstractDType`` in Python)"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:943
+msgid ""
+"The abstract DTypes can be used for promoter registration to for example "
+"match \"any integer\" broadly."
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:946
+msgid ""
+"A DType that sets the ``NPY_DT_NUMERIC`` flag without subclassing also "
+"passes the ``PyArray_NumberAbstractDType`` check, but subclassing is "
+"preferred and the flag is set automatically when you do."
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:951
+msgid ""
+"2.6 ``PyArray_NumberAbstractDType``, ``PyArray_SignedIntegerAbstractDType``, "
+"``PyArray_UnsignedIntegerAbstractDType``, and "
+"``PyArray_InexactAbstractDType`` are only available when "
+"``NPY_TARGET_VERSION`` is at least ``NPY_2_6_API_VERSION``."
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:961
 msgid "PyUFunc_Type and PyUFuncObject"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:948
+#: ../../../reference/c-api/types-and-structures.rst:965
 msgid ""
 "The ufunc object is implemented by creation of the :c:data:`PyUFunc_Type`. "
 "It is a very simple type that implements only basic getattribute behavior, "
@@ -1100,7 +1143,7 @@ msgid ""
 "you to define a ufunc using a single scalar function (*e.g.* atanh)."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:964
+#: ../../../reference/c-api/types-and-structures.rst:981
 msgid ""
 "The core of the ufunc is the :c:type:`PyUFuncObject` which contains all the "
 "information needed to call the underlying C-code loops that perform the "
@@ -1110,11 +1153,11 @@ msgid ""
 "ensure compatibility:"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:973
+#: ../../../reference/c-api/types-and-structures.rst:990
 msgid "Never use ``sizeof(PyUFuncObject)``"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:977
+#: ../../../reference/c-api/types-and-structures.rst:994
 msgid ""
 "typedef struct {\n"
 "    PyObject_HEAD\n"
@@ -1151,30 +1194,28 @@ msgid ""
 "} PyUFuncObject;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1019
+#: ../../../reference/c-api/types-and-structures.rst:1036
 msgid "The number of input arguments."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1023
+#: ../../../reference/c-api/types-and-structures.rst:1040
 msgid "The number of output arguments."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1027
+#: ../../../reference/c-api/types-and-structures.rst:1044
 msgid ""
-"The total number of arguments (*nin* + *nout*). This must be less than :c:"
-"data:`NPY_MAXARGS`."
+"The total number of arguments (*nin* + *nout*). This must be less "
+"than :c:data:`NPY_MAXARGS`."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1032
+#: ../../../reference/c-api/types-and-structures.rst:1049
 msgid ""
-"Either :c:data:`PyUFunc_One`, :c:data:`PyUFunc_Zero`, :c:data:"
-"`PyUFunc_MinusOne`, :c:data:`PyUFunc_None`, :c:data:"
-"`PyUFunc_ReorderableNone`, or :c:data:`PyUFunc_IdentityValue` to indicate "
-"the identity for this operation. It is only used for a reduce-like call on "
-"an empty array."
+"Either :c:data:`PyUFunc_One`, :c:data:`PyUFunc_Zero`, :c:data:`PyUFunc_MinusOne`, :c:data:`PyUFunc_None`, :c:data:`PyUFunc_ReorderableNone`, "
+"or :c:data:`PyUFunc_IdentityValue` to indicate the identity for this "
+"operation. It is only used for a reduce-like call on an empty array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1042
+#: ../../../reference/c-api/types-and-structures.rst:1059
 msgid ""
 "An array of function pointers --- one for each data type supported by the "
 "ufunc. This is the vector loop that is called to implement the underlying "
@@ -1189,7 +1230,7 @@ msgid ""
 "*extradata*. The size of this function pointer array is ntypes."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1059
+#: ../../../reference/c-api/types-and-structures.rst:1076
 msgid ""
 "Extra data to be passed to the 1-d vector loops or ``NULL`` if no extra-data "
 "is needed. This C-array must be the same size ( *i.e.* ntypes) as the "
@@ -1198,19 +1239,19 @@ msgid ""
 "to receive a pointer to the actual function to call."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1068
+#: ../../../reference/c-api/types-and-structures.rst:1085
 msgid ""
 "The number of supported data types for the ufunc. This number specifies how "
 "many different 1-d loops (of the builtin data types) are available."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1074
+#: ../../../reference/c-api/types-and-structures.rst:1091
 msgid ""
 "A string name for the ufunc. This is used dynamically to build the __doc\\__ "
 "attribute of ufuncs."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1079
+#: ../../../reference/c-api/types-and-structures.rst:1096
 msgid ""
 "An array of :math:`nargs \\times ntypes` 8-bit type_numbers which contains "
 "the type signature for the function for each of the supported (builtin) data "
@@ -1220,26 +1261,26 @@ msgid ""
 "mixed-type ufuncs are supported."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1089
+#: ../../../reference/c-api/types-and-structures.rst:1106
 msgid ""
 "Documentation for the ufunc. Should not contain the function signature as "
 "this is generated dynamically when __doc\\__ is retrieved."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1095
+#: ../../../reference/c-api/types-and-structures.rst:1112
 msgid ""
 "Any dynamically allocated memory. Currently, this is used for dynamic ufuncs "
 "created from a python function to store room for the types, data, and name "
 "members."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1101
+#: ../../../reference/c-api/types-and-structures.rst:1118
 msgid ""
 "For ufuncs dynamically created from python functions, this member holds a "
 "reference to the underlying Python function."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1106
+#: ../../../reference/c-api/types-and-structures.rst:1123
 msgid ""
 "A dictionary of user-defined 1-d vector loops (stored as CObject ptrs) for "
 "user-defined types. A loop may be registered by the user for any user-"
@@ -1247,89 +1288,90 @@ msgid ""
 "always larger than :c:data:`NPY_USERDEF`."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1114
+#: ../../../reference/c-api/types-and-structures.rst:1131
 msgid "0 for scalar ufuncs; 1 for generalized ufuncs"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1118
+#: ../../../reference/c-api/types-and-structures.rst:1135
 msgid "Number of distinct core dimension names in the signature"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1122
+#: ../../../reference/c-api/types-and-structures.rst:1139
 msgid "Number of core dimensions of each argument"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1126
+#: ../../../reference/c-api/types-and-structures.rst:1143
 msgid ""
 "Dimension indices in a flattened form; indices of argument ``k`` are stored "
 "in ``core_dim_ixs[core_offsets[k] : core_offsets[k] + core_numdims[k]]``"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1132
+#: ../../../reference/c-api/types-and-structures.rst:1149
 msgid ""
 "Position of 1st core dimension of each argument in ``core_dim_ixs``, "
 "equivalent to cumsum(``core_num_dims``)"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1137
+#: ../../../reference/c-api/types-and-structures.rst:1154
 msgid "Core signature string"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1141
+#: ../../../reference/c-api/types-and-structures.rst:1158
 msgid ""
 "A function which resolves the types and fills an array with the dtypes for "
 "the inputs and outputs"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1146
+#: ../../../reference/c-api/types-and-structures.rst:1163
 msgid "The function pointer type for :c:member:`type_resolver`"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1150
+#: ../../../reference/c-api/types-and-structures.rst:1167
 msgid "Override the default operand flags for each ufunc operand."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1154
+#: ../../../reference/c-api/types-and-structures.rst:1171
 msgid "Override the default nditer flags for the ufunc."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1156
+#: ../../../reference/c-api/types-and-structures.rst:1173
 msgid "Added in API version 0x0000000D"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1160
+#: ../../../reference/c-api/types-and-structures.rst:1177
 msgid ""
 "For each distinct core dimension, the possible :ref:`frozen <frozen>` size "
 "if :c:data:`UFUNC_CORE_DIM_SIZE_INFERRED` is ``0``"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1166
+#: ../../../reference/c-api/types-and-structures.rst:1183
 msgid ""
-"For each distinct core dimension, a set of flags ( :c:macro:"
-"`UFUNC_CORE_DIM_CAN_IGNORE` and :c:macro:`UFUNC_CORE_DIM_SIZE_INFERRED`)"
-msgstr ""
-
-#: ../../../reference/c-api/types-and-structures.rst:1172
-msgid ""
-"Identity for reduction, when :c:member:`PyUFuncObject.identity` is equal to :"
-"c:data:`PyUFunc_IdentityValue`."
-msgstr ""
-
-#: ../../../reference/c-api/types-and-structures.rst:1177
-msgid "if the dim name ends in ``?``"
-msgstr ""
-
-#: ../../../reference/c-api/types-and-structures.rst:1181
-msgid ""
-"if the dim size will be determined from the operands and not from a :ref:"
-"`frozen <frozen>` signature"
-msgstr ""
-
-#: ../../../reference/c-api/types-and-structures.rst:1185
-msgid "PyArrayIter_Type and PyArrayIterObject"
+"For each distinct core dimension, a set of flags "
+"( :c:macro:`UFUNC_CORE_DIM_CAN_IGNORE` "
+"and :c:macro:`UFUNC_CORE_DIM_SIZE_INFERRED`)"
 msgstr ""
 
 #: ../../../reference/c-api/types-and-structures.rst:1189
+msgid ""
+"Identity for reduction, when :c:member:`PyUFuncObject.identity` is equal "
+"to :c:data:`PyUFunc_IdentityValue`."
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:1194
+msgid "if the dim name ends in ``?``"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:1198
+msgid ""
+"if the dim size will be determined from the operands and not from "
+"a :ref:`frozen <frozen>` signature"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:1202
+msgid "PyArrayIter_Type and PyArrayIterObject"
+msgstr ""
+
+#: ../../../reference/c-api/types-and-structures.rst:1206
 msgid ""
 "This is an iterator object that makes it easy to loop over an N-dimensional "
 "array. It is the object returned from the flat attribute of an ndarray. It "
@@ -1340,7 +1382,7 @@ msgid ""
 "the next method and can be used anywhere an iterator can be used in Python."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1201
+#: ../../../reference/c-api/types-and-structures.rst:1218
 msgid ""
 "The C-structure corresponding to an object of :c:data:`PyArrayIter_Type` is "
 "the :c:type:`PyArrayIterObject`. The :c:type:`PyArrayIterObject` is used to "
@@ -1349,14 +1391,14 @@ msgid ""
 "adjusted in three basic ways: 1) advance to the \"next\" position in the "
 "array in a C-style contiguous fashion, 2) advance to an arbitrary N-"
 "dimensional coordinate in the array, and 3) advance to an arbitrary one-"
-"dimensional index into the array. The members of the :c:type:"
-"`PyArrayIterObject` structure are used in these calculations. Iterator "
-"objects keep their own dimension and strides information about an array. "
-"This can be adjusted as needed for \"broadcasting,\" or to loop over only "
-"specific dimensions."
+"dimensional index into the array. The members of "
+"the :c:type:`PyArrayIterObject` structure are used in these calculations. "
+"Iterator objects keep their own dimension and strides information about an "
+"array. This can be adjusted as needed for \"broadcasting,\" or to loop over "
+"only specific dimensions."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1214
+#: ../../../reference/c-api/types-and-structures.rst:1231
 msgid ""
 "typedef struct {\n"
 "    PyObject_HEAD\n"
@@ -1374,91 +1416,92 @@ msgid ""
 "} PyArrayIterObject;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1233
+#: ../../../reference/c-api/types-and-structures.rst:1250
 msgid ""
 ":math:`N-1` where :math:`N` is the number of dimensions in the underlying "
 "array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1238
+#: ../../../reference/c-api/types-and-structures.rst:1255
 msgid "The current 1-d index into the array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1242
+#: ../../../reference/c-api/types-and-structures.rst:1259
 msgid "The total size of the underlying array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1246
+#: ../../../reference/c-api/types-and-structures.rst:1263
 msgid "An :math:`N` -dimensional index into the array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1250
+#: ../../../reference/c-api/types-and-structures.rst:1267
 msgid "The size of the array minus 1 in each dimension."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1254
+#: ../../../reference/c-api/types-and-structures.rst:1271
 msgid ""
 "The strides of the array. How many bytes needed to jump to the next element "
 "in each dimension."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1259
+#: ../../../reference/c-api/types-and-structures.rst:1276
 msgid ""
 "How many bytes needed to jump from the end of a dimension back to its "
 "beginning. Note that ``backstrides[k] == strides[k] * dims_m1[k]``, but it "
 "is stored here as an optimization."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1265
+#: ../../../reference/c-api/types-and-structures.rst:1282
 msgid ""
 "This array is used in computing an N-d index from a 1-d index. It contains "
 "needed products of the dimensions."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1270
+#: ../../../reference/c-api/types-and-structures.rst:1287
 msgid ""
 "A pointer to the underlying ndarray this iterator was created to represent."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1275
+#: ../../../reference/c-api/types-and-structures.rst:1292
 msgid "This member points to an element in the ndarray indicated by the index."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1280
+#: ../../../reference/c-api/types-and-structures.rst:1297
 msgid ""
-"This flag is true if the underlying array is :c:data:"
-"`NPY_ARRAY_C_CONTIGUOUS`. It is used to simplify calculations when possible."
+"This flag is true if the underlying array "
+"is :c:data:`NPY_ARRAY_C_CONTIGUOUS`. It is used to simplify calculations "
+"when possible."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1285
+#: ../../../reference/c-api/types-and-structures.rst:1302
 msgid ""
 "How to use an array iterator on a C-level is explained more fully in later "
 "sections. Typically, you do not need to concern yourself with the internal "
 "structure of the iterator object, and merely interact with it through the "
-"use of the macros :c:func:`PyArray_ITER_NEXT` (it), :c:func:"
-"`PyArray_ITER_GOTO` (it, dest), or :c:func:`PyArray_ITER_GOTO1D` (it, "
-"index). All of these macros require the argument *it* to be a :c:expr:"
-"`PyArrayIterObject *`."
+"use of the macros :c:func:`PyArray_ITER_NEXT` "
+"(it), :c:func:`PyArray_ITER_GOTO` (it, dest), "
+"or :c:func:`PyArray_ITER_GOTO1D` (it, index). All of these macros require "
+"the argument *it* to be a :c:expr:`PyArrayIterObject *`."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1295
+#: ../../../reference/c-api/types-and-structures.rst:1312
 msgid "PyArrayMultiIter_Type and PyArrayMultiIterObject"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1299
+#: ../../../reference/c-api/types-and-structures.rst:1316
 msgid ""
 "This type provides an iterator that encapsulates the concept of "
 "broadcasting. It allows :math:`N` arrays to be broadcast together so that "
 "the loop progresses in C-style contiguous fashion over the broadcasted "
 "array. The corresponding C-structure is the :c:type:`PyArrayMultiIterObject` "
-"whose memory layout must begin any object, *obj*, passed in to the :c:func:"
-"`PyArray_Broadcast` (obj) function. Broadcasting is performed by adjusting "
-"array iterators so that each iterator represents the broadcasted shape and "
-"size, but has its strides adjusted so that the correct element from the "
-"array is used at each iteration."
+"whose memory layout must begin any object, *obj*, passed in to "
+"the :c:func:`PyArray_Broadcast` (obj) function. Broadcasting is performed by "
+"adjusting array iterators so that each iterator represents the broadcasted "
+"shape and size, but has its strides adjusted so that the correct element "
+"from the array is used at each iteration."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1313
+#: ../../../reference/c-api/types-and-structures.rst:1330
 msgid ""
 "typedef struct {\n"
 "    PyObject_HEAD\n"
@@ -1471,50 +1514,50 @@ msgid ""
 "} PyArrayMultiIterObject;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1332
+#: ../../../reference/c-api/types-and-structures.rst:1349
 msgid "The number of arrays that need to be broadcast to the same shape."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1336
+#: ../../../reference/c-api/types-and-structures.rst:1353
 msgid "The total broadcasted size."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1340
+#: ../../../reference/c-api/types-and-structures.rst:1357
 msgid "The current (1-d) index into the broadcasted result."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1344
+#: ../../../reference/c-api/types-and-structures.rst:1361
 msgid "The number of dimensions in the broadcasted result."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1348
+#: ../../../reference/c-api/types-and-structures.rst:1365
 msgid "The shape of the broadcasted result (only ``nd`` slots are used)."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1352
+#: ../../../reference/c-api/types-and-structures.rst:1369
 msgid ""
 "An array of iterator objects that holds the iterators for the arrays to be "
 "broadcast together. On return, the iterators are adjusted for broadcasting."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1357
+#: ../../../reference/c-api/types-and-structures.rst:1374
 msgid "PyArrayNeighborhoodIter_Type and PyArrayNeighborhoodIterObject"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1361
+#: ../../../reference/c-api/types-and-structures.rst:1378
 msgid ""
 "This is an iterator object that makes it easy to loop over an N-dimensional "
 "neighborhood."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1366
+#: ../../../reference/c-api/types-and-structures.rst:1383
 msgid ""
-"The C-structure corresponding to an object of :c:data:"
-"`PyArrayNeighborhoodIter_Type` is the :c:type:"
-"`PyArrayNeighborhoodIterObject`."
+"The C-structure corresponding to an object "
+"of :c:data:`PyArrayNeighborhoodIter_Type` is "
+"the :c:type:`PyArrayNeighborhoodIterObject`."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1370
+#: ../../../reference/c-api/types-and-structures.rst:1387
 msgid ""
 "typedef struct {\n"
 "    PyObject_HEAD\n"
@@ -1540,11 +1583,11 @@ msgid ""
 "} PyArrayNeighborhoodIterObject;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1397
+#: ../../../reference/c-api/types-and-structures.rst:1414
 msgid "ScalarArrayTypes"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1399
+#: ../../../reference/c-api/types-and-structures.rst:1416
 msgid ""
 "There is a Python type for each of the different built-in data types that "
 "can be present in the array. Most of these are simple wrappers around the "
@@ -1552,7 +1595,7 @@ msgid ""
 "ArrType_Type`` where ``{TYPE}`` can be"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1404
+#: ../../../reference/c-api/types-and-structures.rst:1421
 msgid ""
 "**Bool**, **Byte**, **Short**, **Int**, **Long**, **LongLong**, **UByte**, "
 "**UShort**, **UInt**, **ULong**, **ULongLong**, **Half**, **Float**, "
@@ -1561,23 +1604,23 @@ msgid ""
 "**Object**."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1410
+#: ../../../reference/c-api/types-and-structures.rst:1427
 msgid ""
 "These type names are part of the C-API and can therefore be created in "
 "extension C-code. There is also a ``PyIntpArrType_Type`` and a "
 "``PyUIntpArrType_Type`` that are simple substitutes for one of the integer "
 "types that can hold a pointer on the platform. The structure of these scalar "
-"objects is not exposed to C-code. The function :c:func:"
-"`PyArray_ScalarAsCtype` (..) can be used to extract the C-type value from "
-"the array scalar and the function :c:func:`PyArray_Scalar` (...) can be used "
-"to construct an array scalar from a C-value."
+"objects is not exposed to C-code. The "
+"function :c:func:`PyArray_ScalarAsCtype` (..) can be used to extract the C-"
+"type value from the array scalar and the function :c:func:`PyArray_Scalar` "
+"(...) can be used to construct an array scalar from a C-value."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1421
+#: ../../../reference/c-api/types-and-structures.rst:1438
 msgid "Other C-structures"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1423
+#: ../../../reference/c-api/types-and-structures.rst:1440
 msgid ""
 "A few new C-structures were found to be useful in the development of NumPy. "
 "These C-structures are used in at least one C-API call and are therefore "
@@ -1586,17 +1629,17 @@ msgid ""
 "useful C-Object."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1431
+#: ../../../reference/c-api/types-and-structures.rst:1448
 msgid "PyArray_Dims"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1435
+#: ../../../reference/c-api/types-and-structures.rst:1452
 msgid ""
 "This structure is very useful when shape and/or strides information is "
 "supposed to be interpreted. The structure is:"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1438
+#: ../../../reference/c-api/types-and-structures.rst:1455
 msgid ""
 "typedef struct {\n"
 "    npy_intp *ptr;\n"
@@ -1604,36 +1647,36 @@ msgid ""
 "} PyArray_Dims;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1445
+#: ../../../reference/c-api/types-and-structures.rst:1462
 msgid "The members of this structure are"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1449
+#: ../../../reference/c-api/types-and-structures.rst:1466
 msgid ""
 "A pointer to a list of (:c:type:`npy_intp`) integers which usually represent "
 "array shape or array strides."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1454
+#: ../../../reference/c-api/types-and-structures.rst:1471
 msgid ""
 "The length of the list of integers. It is assumed safe to access *ptr* [0] "
 "to *ptr* [len-1]."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1459
+#: ../../../reference/c-api/types-and-structures.rst:1476
 msgid "PyArray_Chunk"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1463
+#: ../../../reference/c-api/types-and-structures.rst:1480
 msgid ""
 "This is equivalent to the buffer object structure in Python up to the ptr "
-"member. On 32-bit platforms (*i.e.* if :c:data:`NPY_SIZEOF_INT` == :c:data:"
-"`NPY_SIZEOF_INTP`), the len member also matches an equivalent member of the "
-"buffer object. It is useful to represent a generic single-segment chunk of "
-"memory."
+"member. On 32-bit platforms (*i.e.* if :c:data:`NPY_SIZEOF_INT` "
+"== :c:data:`NPY_SIZEOF_INTP`), the len member also matches an equivalent "
+"member of the buffer object. It is useful to represent a generic single-"
+"segment chunk of memory."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1469
+#: ../../../reference/c-api/types-and-structures.rst:1486
 msgid ""
 "typedef struct {\n"
 "    PyObject_HEAD\n"
@@ -1644,54 +1687,54 @@ msgid ""
 "} PyArray_Chunk;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1479
+#: ../../../reference/c-api/types-and-structures.rst:1496
 msgid "The members are"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1489
+#: ../../../reference/c-api/types-and-structures.rst:1506
 msgid ""
 "The Python object this chunk of memory comes from. Needed so that memory can "
 "be accounted for properly."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1494
+#: ../../../reference/c-api/types-and-structures.rst:1511
 msgid "A pointer to the start of the single-segment chunk of memory."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1498
+#: ../../../reference/c-api/types-and-structures.rst:1515
 msgid "The length of the segment in bytes."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1502
+#: ../../../reference/c-api/types-and-structures.rst:1519
 msgid ""
 "Any data flags (*e.g.* :c:data:`NPY_ARRAY_WRITEABLE` ) that should be used "
 "to interpret the memory."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1507
+#: ../../../reference/c-api/types-and-structures.rst:1524
 msgid "PyArrayInterface"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1509
+#: ../../../reference/c-api/types-and-structures.rst:1526
 msgid ":ref:`arrays.interface`"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1513
+#: ../../../reference/c-api/types-and-structures.rst:1530
 msgid ""
 "The :c:type:`PyArrayInterface` structure is defined so that NumPy and other "
-"extension modules can use the rapid array interface protocol. The :obj:"
-"`~object.__array_struct__` method of an object that supports the rapid array "
-"interface protocol should return a :c:type:`PyCapsule` that contains a "
-"pointer to a :c:type:`PyArrayInterface` structure with the relevant details "
-"of the array. After the new array is created, the attribute should be "
-"``DECREF``'d which will free the :c:type:`PyArrayInterface` structure. "
-"Remember to ``INCREF`` the object (whose :obj:`~object.__array_struct__` "
-"attribute was retrieved) and point the base member of the new :c:type:"
-"`PyArrayObject` to this same object. In this way the memory for the array "
-"will be managed correctly."
+"extension modules can use the rapid array interface protocol. "
+"The :obj:`~object.__array_struct__` method of an object that supports the "
+"rapid array interface protocol should return a :c:type:`PyCapsule` that "
+"contains a pointer to a :c:type:`PyArrayInterface` structure with the "
+"relevant details of the array. After the new array is created, the attribute "
+"should be ``DECREF``'d which will free the :c:type:`PyArrayInterface` "
+"structure. Remember to ``INCREF`` the object "
+"(whose :obj:`~object.__array_struct__` attribute was retrieved) and point "
+"the base member of the new :c:type:`PyArrayObject` to this same object. In "
+"this way the memory for the array will be managed correctly."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1526
+#: ../../../reference/c-api/types-and-structures.rst:1543
 msgid ""
 "typedef struct {\n"
 "    int two;\n"
@@ -1706,15 +1749,15 @@ msgid ""
 "} PyArrayInterface;"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1542
+#: ../../../reference/c-api/types-and-structures.rst:1559
 msgid "the integer 2 as a sanity check."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1546
+#: ../../../reference/c-api/types-and-structures.rst:1563
 msgid "the number of dimensions in the array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1550
+#: ../../../reference/c-api/types-and-structures.rst:1567
 msgid ""
 "A character indicating what kind of array is present according to the "
 "typestring convention with 't' -> bitfield, 'b' -> Boolean, 'i' -> signed "
@@ -1723,39 +1766,39 @@ msgid ""
 "void."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1558
+#: ../../../reference/c-api/types-and-structures.rst:1575
 msgid "The number of bytes each item in the array requires."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1562
+#: ../../../reference/c-api/types-and-structures.rst:1579
 msgid ""
-"Any of the bits :c:data:`NPY_ARRAY_C_CONTIGUOUS` (1), :c:data:"
-"`NPY_ARRAY_F_CONTIGUOUS` (2), :c:data:`NPY_ARRAY_ALIGNED` (0x100), :c:data:"
-"`NPY_ARRAY_NOTSWAPPED` (0x200), or :c:data:`NPY_ARRAY_WRITEABLE` (0x400) to "
-"indicate something about the data. The :c:data:`NPY_ARRAY_ALIGNED`, :c:data:"
-"`NPY_ARRAY_C_CONTIGUOUS`, and :c:data:`NPY_ARRAY_F_CONTIGUOUS` flags can "
-"actually be determined from the other parameters. The flag :c:data:"
-"`NPY_ARR_HAS_DESCR` (0x800) can also be set to indicate to objects consuming "
-"the version 3 array interface that the descr member of the structure is "
-"present (it will be ignored by objects consuming version 2 of the array "
-"interface)."
+"Any of the bits :c:data:`NPY_ARRAY_C_CONTIGUOUS` "
+"(1), :c:data:`NPY_ARRAY_F_CONTIGUOUS` (2), :c:data:`NPY_ARRAY_ALIGNED` "
+"(0x100), :c:data:`NPY_ARRAY_NOTSWAPPED` (0x200), "
+"or :c:data:`NPY_ARRAY_WRITEABLE` (0x400) to indicate something about the "
+"data. The :c:data:`NPY_ARRAY_ALIGNED`, :c:data:`NPY_ARRAY_C_CONTIGUOUS`, "
+"and :c:data:`NPY_ARRAY_F_CONTIGUOUS` flags can actually be determined from "
+"the other parameters. The flag :c:data:`NPY_ARR_HAS_DESCR` (0x800) can also "
+"be set to indicate to objects consuming the version 3 array interface that "
+"the descr member of the structure is present (it will be ignored by objects "
+"consuming version 2 of the array interface)."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1576
+#: ../../../reference/c-api/types-and-structures.rst:1593
 msgid "An array containing the size of the array in each dimension."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1580
+#: ../../../reference/c-api/types-and-structures.rst:1597
 msgid ""
 "An array containing the number of bytes to jump to get to the next element "
 "in each dimension."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1585
+#: ../../../reference/c-api/types-and-structures.rst:1602
 msgid "A pointer *to* the first element of the array."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1589
+#: ../../../reference/c-api/types-and-structures.rst:1606
 msgid ""
 "A Python object describing the data-type in more detail (same as the *descr* "
 "key in :obj:`~object.__array_interface__`). This can be ``NULL`` if "
@@ -1763,11 +1806,11 @@ msgid ""
 "ignored unless :c:data:`NPY_ARR_HAS_DESCR` flag is on in *flags*."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1597
+#: ../../../reference/c-api/types-and-structures.rst:1614
 msgid "Internally used structures"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1599
+#: ../../../reference/c-api/types-and-structures.rst:1616
 msgid ""
 "Internally, the code uses some additional Python objects primarily for "
 "memory management. These types are not accessible directly from Python, and "
@@ -1775,21 +1818,21 @@ msgid ""
 "and assistance in understanding the code."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1606
+#: ../../../reference/c-api/types-and-structures.rst:1623
 msgid ""
 "A simple linked-list of C-structures containing the information needed to "
 "define a 1-d loop for a ufunc for every defined signature of a user-defined "
 "data-type."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1612
+#: ../../../reference/c-api/types-and-structures.rst:1629
 msgid ""
 "Advanced indexing is handled with this Python type. It is simply a loose "
 "wrapper around the C-structure containing the variables needed for advanced "
 "array indexing."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1618
+#: ../../../reference/c-api/types-and-structures.rst:1635
 msgid ""
 "The C-structure associated with :c:var:`PyArrayMapIter_Type`. This structure "
 "is useful if you are trying to understand the advanced-index mapping code. "
@@ -1798,11 +1841,11 @@ msgid ""
 "it takes advantage of reference- counted memory management."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1627
+#: ../../../reference/c-api/types-and-structures.rst:1644
 msgid "NumPy C-API and C complex"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1628
+#: ../../../reference/c-api/types-and-structures.rst:1645
 msgid ""
 "When you use the NumPy C-API, you will have access to complex real "
 "declarations ``npy_cdouble`` and ``npy_cfloat``, which are declared in terms "
@@ -1813,19 +1856,19 @@ msgid ""
 "``double I;`` in their code will result in an obscure compiler error like"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1640
+#: ../../../reference/c-api/types-and-structures.rst:1657
 msgid "This error can be avoided  by adding::"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1642
+#: ../../../reference/c-api/types-and-structures.rst:1659
 msgid "#undef I"
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1644
+#: ../../../reference/c-api/types-and-structures.rst:1661
 msgid "to your code."
 msgstr ""
 
-#: ../../../reference/c-api/types-and-structures.rst:1646
+#: ../../../reference/c-api/types-and-structures.rst:1663
 msgid ""
 "The inclusion of ``complex.h`` was new in NumPy 2, so that code defining a "
 "different ``I`` may not have required the ``#undef I`` on older versions. "
