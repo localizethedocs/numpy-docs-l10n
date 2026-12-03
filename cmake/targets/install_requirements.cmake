@@ -279,7 +279,7 @@ message("")
 restore_cmake_message_indent()
 
 
-message(STATUS "Running 'pip install' command to install 'doc_requirements.txt'...")
+message(STATUS "Running 'python -m pip install' command to install the requirements...")
 if (CMAKE_HOST_LINUX)
     set(ENV_PATH                "${PROJ_CONDA_DIR}/bin:$ENV{PATH}")
     set(ENV_LD_LIBRARY_PATH     "${PROJ_CONDA_DIR}/lib:$ENV{LD_LIBRARY_PATH}")
@@ -296,33 +296,33 @@ else()
     message(FATAL_ERROR "Invalid OS platform. (${CMAKE_HOST_SYSTEM_NAME})")
 endif()
 if     (VERSION MATCHES "^(main)$")
-    set(PIP_INSTALL_EXTRA_ARGS  --pre --extra-index-url=https://pypi.anaconda.org/scientific-python-nightly-wheels/simple)
-    set(REQUIREMENTS_TXT_PATH   "${PROJ_OUT_REPO_DIR}/requirements/doc_requirements.txt")
+    set(PIP_INSTALL_EXTRA_ARGS      --pre --extra-index-url=https://pypi.anaconda.org/scientific-python-nightly-wheels/simple)
+    set(PIP_INSTALL_GROUP_ARGS      --group=doc)
+    set(PIP_INSTALL_REQUIRE_ARGS    "")
 elseif (VERSION MATCHES "^([0-9]+)$"      AND
         VERSION VERSION_LESS_EQUAL    "2" AND
         VERSION VERSION_GREATER_EQUAL "2")
-    set(PIP_INSTALL_EXTRA_ARGS  "")
-    set(REQUIREMENTS_TXT_PATH   "${PROJ_OUT_REPO_DIR}/requirements/doc_requirements.txt")
+    set(PIP_INSTALL_EXTRA_ARGS      "")
+    set(PIP_INSTALL_GROUP_ARGS      --group=doc)
+    set(PIP_INSTALL_REQUIRE_ARGS    "")
 elseif (VERSION MATCHES "^([0-9]+)$"      AND
         VERSION VERSION_LESS_EQUAL    "1" AND
         VERSION VERSION_GREATER_EQUAL "1")
-    set(PIP_INSTALL_EXTRA_ARGS  "")
-    set(REQUIREMENTS_TXT_PATH   "${PROJ_OUT_REPO_DIR}/doc_requirements.txt")
+    set(PIP_INSTALL_EXTRA_ARGS      "")
+    set(PIP_INSTALL_GROUP_ARGS      "")
+    set(PIP_INSTALL_REQUIRE_ARGS    --requirement=${PROJ_OUT_REPO_DIR}/doc_requirements.txt)
 else()
     message(FATAL_ERROR "Invalid VERSION value. (${VERSION})")
 endif()
-file(READ "${REQUIREMENTS_TXT_PATH}"  REQUIREMENTS_TXT_CNT)
 remove_cmake_message_indent()
-message("")
-message("${REQUIREMENTS_TXT_PATH}")
-message("${REQUIREMENTS_TXT_CNT}")
 message("")
 execute_process(
     COMMAND ${CMAKE_COMMAND} -E env
             ${ENV_VARS_OF_SYSTEM}
             ${Python_EXECUTABLE} -m pip install
             ${PIP_INSTALL_EXTRA_ARGS}
-            --requirement=${REQUIREMENTS_TXT_PATH}
+            ${PIP_INSTALL_GROUP_ARGS}
+            ${PIP_INSTALL_REQUIRE_ARGS}
             --progress-bar=off
             --verbose
     WORKING_DIRECTORY ${PROJ_OUT_REPO_DIR}
