@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,7 +32,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:8
+#: of numpy.ma.core.frombuffer:7
 msgid "**buffer**"
 msgstr ""
 
@@ -47,7 +47,7 @@ msgid "An object that exposes the buffer interface."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:11
+#: of numpy.ma.core.frombuffer:10
 msgid "**dtype**"
 msgstr ""
 
@@ -62,7 +62,7 @@ msgid "Data-type of the returned array.  Default is `numpy.float64`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:14
+#: of numpy.ma.core.frombuffer:13
 msgid "**count**"
 msgstr ""
 
@@ -77,7 +77,7 @@ msgid "Number of items to read. ``-1`` means all data in the buffer."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:17
+#: of numpy.ma.core.frombuffer:16
 msgid "**offset**"
 msgstr ""
 
@@ -87,7 +87,7 @@ msgid "Start reading the buffer from this offset (in bytes); default: 0."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:28
+#: of numpy.ma.core.frombuffer:19
 msgid "**like**"
 msgstr ""
 
@@ -111,51 +111,51 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:39
+#: of numpy.ma.core.frombuffer:30
 msgid "out: MaskedArray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:44
+#: of numpy.ma.core.frombuffer:42
 msgid ":obj:`ndarray.tobytes`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:45
+#: of numpy.ma.core.frombuffer:43
 msgid ""
 "Inverse of this operation, construct Python bytes from the raw data bytes in "
 "the array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:49
+#: of numpy.ma.core.frombuffer:47
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:50
+#: of numpy.ma.core.frombuffer:48
 msgid ""
 "If the buffer has data that is not in machine byte-order, this should be "
 "specified as part of the data-type, e.g.::"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:53
+#: of numpy.ma.core.frombuffer:51
 msgid ""
 ">>> dt = np.dtype(np.int_)\n"
 ">>> dt = dt.newbyteorder('>')\n"
-">>> np.frombuffer(buf, dtype=dt) "
+">>> np.frombuffer(buf, dtype=dt)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:57
+#: of numpy.ma.core.frombuffer:55
 msgid ""
 "The data of the resulting array will not be byteswapped, but will be "
 "interpreted correctly."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:60
+#: of numpy.ma.core.frombuffer:58
 msgid ""
 "This function creates a view into the original object.  This should be safe "
 "in general, but it may make sense to copy the result when the original "
@@ -163,23 +163,23 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
-#: of numpy.ma.core.frombuffer:66
+#: of numpy.ma.core.frombuffer:64
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/ma/core.py:docstring
 #: of numpy.ma.core.frombuffer:-1
 msgid ""
-"<div id=\"5a40269e-d969-4170-9341-bc651bb2e2d7\" "
+"<div id=\"92d59a5b-c383-4f79-b5c5-f961525f0f12\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('8e4fcbcb-c0b4-4280-"
-"af1f-1f2e6c16db9a','5a40269e-d969-4170-9341-bc651bb2e2d7')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('25e12f2e-ff30-4093-"
+"a399-29b8b710fe23','92d59a5b-c383-4f79-b5c5-f961525f0f12')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('8e4fcbcb-c0b4-4280-"
-"af1f-1f2e6c16db9a','5a40269e-d969-4170-9341-bc651bb2e2d7')\">Open In Tab</"
-"button></div><div id=\"186842bf-7f6a-4cb0-93f6-7d3b45661797\" "
+"onclick=\"window.openInNewTab('25e12f2e-ff30-4093-"
+"a399-29b8b710fe23','92d59a5b-c383-4f79-b5c5-f961525f0f12')\">Open In Tab</"
+"button></div><div id=\"9f4b62fa-744f-4c2d-a99d-e04a82ad0209\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

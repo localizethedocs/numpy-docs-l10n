@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,7 +37,7 @@ msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:9
+#: of numpy.percentile:8
 msgid "**a**"
 msgstr "**a**"
 
@@ -52,7 +52,7 @@ msgid "Input array or object that can be converted to an array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:13
+#: of numpy.percentile:11
 msgid "**q**"
 msgstr ""
 
@@ -69,7 +69,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:18
+#: of numpy.percentile:15
 msgid "**axis**"
 msgstr "**axis**"
 
@@ -86,7 +86,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:23
+#: of numpy.percentile:20
 msgid "**out**"
 msgstr "**out**"
 
@@ -104,7 +104,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:28
+#: of numpy.percentile:25
 msgid "**overwrite_input**"
 msgstr ""
 
@@ -122,7 +122,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:56
+#: of numpy.percentile:30
 msgid "**method**"
 msgstr ""
 
@@ -214,18 +214,11 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.percentile:54
-msgid ""
-"This argument was previously called \"interpolation\" and only offered the "
-"\"linear\" default and last four options."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:61
 msgid "**keepdims**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:59
+#: of numpy.percentile:55
 msgid ""
 "If this is set to True, the axes which are reduced are left in the result as "
 "dimensions with size one. With this option, the result will broadcast "
@@ -233,7 +226,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:75
+#: of numpy.percentile:59
 msgid "**weights**"
 msgstr ""
 
@@ -243,7 +236,7 @@ msgid "array_like, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:64
+#: of numpy.percentile:60
 msgid ""
 "An array of weights associated with the values in `a`. Each value in `a` "
 "contributes to the percentile according to its associated weight. The "
@@ -259,7 +252,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:93
+#: of numpy.percentile:75
 msgid "**percentile**"
 msgstr ""
 
@@ -269,54 +262,53 @@ msgid "scalar or ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:80
+#: of numpy.percentile:76
 msgid ""
 "If `q` is a single percentile and `axis=None`, then the result is a scalar. "
 "If multiple percentiles are given, first axis of the result corresponds to "
 "the percentiles. The other axes are the axes that remain after the reduction "
-"of `a`. If the input contains integers or floats smaller than ``float64``, "
-"the output data-type is ``float64``. Otherwise, the output data-type is the "
-"same as that of the input. If `out` is specified, that array is returned "
-"instead."
+"of `a`. If the input contains integers, the output data-type is ``float64``. "
+"Otherwise, the output data-type is the same as that of the input. If `out` "
+"is specified, that array is returned instead."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:98
+#: of numpy.percentile:93
 msgid ":obj:`mean`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:100
+#: of numpy.percentile:95
 msgid ":obj:`median`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:101
+#: of numpy.percentile:96
 msgid "equivalent to ``percentile(..., 50)``"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:102
+#: of numpy.percentile:97
 msgid ":obj:`nanpercentile`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:104
+#: of numpy.percentile:99
 msgid ":obj:`quantile`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:105
+#: of numpy.percentile:100
 msgid "equivalent to percentile, except q in the range [0, 1]."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:109
+#: of numpy.percentile:104
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:110
+#: of numpy.percentile:105
 msgid ""
 "The behavior of `numpy.percentile` with percentage `q` is that of "
 "`numpy.quantile` with argument ``q/100``. For more information, please see "
@@ -324,29 +316,29 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:115
+#: of numpy.percentile:110
 msgid "References"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:116
+#: of numpy.percentile:111
 msgid ""
 "R. J. Hyndman and Y. Fan, \"Sample quantiles in statistical packages,\" The "
 "American Statistician, 50(4), pp. 361-365, 1996"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:122
+#: of numpy.percentile:117
 msgid "[R08bde0ebf37b-1]_"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:125
+#: of numpy.percentile:120
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:157
+#: of numpy.percentile:152
 msgid "The different methods can be visualized graphically:"
 msgstr ""
 
@@ -384,21 +376,23 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:191
+#: of numpy.percentile:186
 msgid ""
-"<div id=\"2dbe8f89-09ca-4f0e-8ade-db5cfda31284\" "
+"<div id=\"5dc63d58-ca6a-4577-8404-dfe45e5c5682\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('94ba8d50-676f-439a-9f46-691cc933815f','2dbe8f89-09ca-4f0e-8ade-"
-"db5cfda31284')\">Go Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('94ba8d50-676f-439a-9f46-691cc933815f','2dbe8f89-09ca-4f0e-8ade-"
-"db5cfda31284')\">Open In Tab</button></div><div id=\"a6710426-cc0f-4d07-a1b9-"
-"ffa8ded7fa29\" class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
+"onclick=\"window.tryExamplesHideIframe('0ea71bc7-fe02-46ae-"
+"be90-0ca8485440c1','5dc63d58-ca6a-4577-8404-dfe45e5c5682')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('0ea71bc7-fe02-46ae-"
+"be90-0ca8485440c1','5dc63d58-ca6a-4577-8404-dfe45e5c5682')\">Open In Tab</"
+"button></div><div id=\"f0d94a38-0315-425d-9b66-d0ae2d5fca27\" "
+"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.percentile:191
+#: of numpy.percentile:186
 msgid ""
 "<script>document.addEventListener(\"DOMContentLoaded\", function() "
 "{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"

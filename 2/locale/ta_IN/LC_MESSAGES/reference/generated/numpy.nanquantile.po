@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,7 +34,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:11
+#: of numpy.nanquantile:9
 msgid "**a**"
 msgstr ""
 
@@ -51,7 +51,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:15
+#: of numpy.nanquantile:13
 msgid "**q**"
 msgstr ""
 
@@ -68,7 +68,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:20
+#: of numpy.nanquantile:17
 msgid "**axis**"
 msgstr ""
 
@@ -85,7 +85,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:25
+#: of numpy.nanquantile:22
 msgid "**out**"
 msgstr ""
 
@@ -103,7 +103,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:30
+#: of numpy.nanquantile:27
 msgid "**overwrite_input**"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:58
+#: of numpy.nanquantile:32
 msgid "**method**"
 msgstr ""
 
@@ -213,18 +213,11 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.nanquantile:56
-msgid ""
-"This argument was previously called \"interpolation\" and only offered the "
-"\"linear\" default and last four options."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:69
 msgid "**keepdims**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:61
+#: of numpy.nanquantile:57
 msgid ""
 "If this is set to True, the axes which are reduced are left in the result as "
 "dimensions with size one. With this option, the result will broadcast "
@@ -232,7 +225,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:65
+#: of numpy.nanquantile:61
 msgid ""
 "If this is anything but the default value it will be passed through (in the "
 "special case of an empty array) to the `mean` function of the underlying "
@@ -241,7 +234,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:82
+#: of numpy.nanquantile:67
 msgid "**weights**"
 msgstr ""
 
@@ -251,7 +244,7 @@ msgid "array_like, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:72
+#: of numpy.nanquantile:68
 msgid ""
 "An array of weights associated with the values in `a`. Each value in `a` "
 "contributes to the quantile according to its associated weight. The weights "
@@ -267,7 +260,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:100
+#: of numpy.nanquantile:82
 msgid "**quantile**"
 msgstr ""
 
@@ -277,94 +270,93 @@ msgid "scalar or ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:87
+#: of numpy.nanquantile:83
 msgid ""
 "If `q` is a single probability and `axis=None`, then the result is a scalar. "
 "If multiple probability levels are given, first axis of the result "
 "corresponds to the quantiles. The other axes are the axes that remain after "
-"the reduction of `a`. If the input contains integers or floats smaller than "
-"``float64``, the output data-type is ``float64``. Otherwise, the output data-"
-"type is the same as that of the input. If `out` is specified, that array is "
-"returned instead."
+"the reduction of `a`. If the input contains integers, the output data-type "
+"is ``float64``. Otherwise, the output data-type is the same as that of the "
+"input. If `out` is specified, that array is returned instead."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:105
+#: of numpy.nanquantile:100
 msgid ":obj:`quantile`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:107
-msgid ":obj:`nanmean`, :obj:`nanmedian`"
+#: of numpy.nanquantile:102
+msgid ":obj:`nanmean`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:109
+#: of numpy.nanquantile:104
 msgid ":obj:`nanmedian`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:110
+#: of numpy.nanquantile:105
 msgid "equivalent to ``nanquantile(..., 0.5)``"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:111
+#: of numpy.nanquantile:106
 msgid ":obj:`nanpercentile`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:112
+#: of numpy.nanquantile:107
 msgid "same as nanquantile, but with q in the range [0, 100]."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:116
+#: of numpy.nanquantile:111
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:117
+#: of numpy.nanquantile:112
 msgid ""
 "The behavior of `numpy.nanquantile` is the same as that of `numpy.quantile` "
 "(ignoring nan values). For more information, please see `numpy.quantile`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:122
+#: of numpy.nanquantile:117
 msgid "References"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:123
+#: of numpy.nanquantile:118
 msgid ""
 "R. J. Hyndman and Y. Fan, \"Sample quantiles in statistical packages,\" The "
 "American Statistician, 50(4), pp. 361-365, 1996"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:129
+#: of numpy.nanquantile:124
 msgid "[R02de30f409d2-1]_"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanquantile:132
+#: of numpy.nanquantile:127
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.nanquantile:-1
 msgid ""
-"<div id=\"53f0d57b-561a-4086-a28e-334dcb8dde36\" "
+"<div id=\"403458f6-d749-4248-b61f-eb325460be6d\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('ff6c51e4-8783-4c22-8112-"
-"e4d073f11434','53f0d57b-561a-4086-a28e-334dcb8dde36')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('ff6c51e4-8783-4c22-8112-"
-"e4d073f11434','53f0d57b-561a-4086-a28e-334dcb8dde36')\">Open In Tab</"
-"button></div><div id=\"ac8c7c1b-ed4c-40a5-a7de-dafc8d470568\" "
+"onclick=\"window.tryExamplesHideIframe('ae141a1f-5dd0-4053-9981-4a1de71d516f','403458f6-"
+"d749-4248-b61f-eb325460be6d')\">Go Back</button><button "
+"class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('ae141a1f-5dd0-4053-9981-4a1de71d516f','403458f6-"
+"d749-4248-b61f-eb325460be6d')\">Open In Tab</button></div><div "
+"id=\"bdae83fb-9fb5-461d-8726-8eac3b25f95d\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

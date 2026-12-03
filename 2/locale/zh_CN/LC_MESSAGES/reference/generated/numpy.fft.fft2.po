@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -41,7 +41,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:12
+#: of numpy.fft.fft2:11
 msgid "**a**"
 msgstr ""
 
@@ -56,7 +56,7 @@ msgid "Input array, can be complex"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:37
+#: of numpy.fft.fft2:14
 msgid "**s**"
 msgstr ""
 
@@ -100,7 +100,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:48
+#: of numpy.fft.fft2:39
 msgid "**axes**"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:57
+#: of numpy.fft.fft2:50
 msgid "**norm**"
 msgstr ""
 
@@ -139,12 +139,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:57
-msgid "The \"backward\", \"forward\" values were added."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:66 numpy.fft.fft2:75
+#: of numpy.fft.fft2:55 numpy.fft.fft2:66
 msgid "**out**"
 msgstr ""
 
@@ -154,11 +149,11 @@ msgid "complex ndarray, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:60
+#: of numpy.fft.fft2:56
 msgid ""
 "If provided, the result will be placed in this array. It should be of the "
-"appropriate shape and dtype for all axes (and hence only the last axis can "
-"have ``s`` not equal to the shape at that axis)."
+"appropriate shape and dtype for the final result (i.e., taking into account "
+"``s``, if given)."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
@@ -172,7 +167,7 @@ msgid "complex ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:71
+#: of numpy.fft.fft2:67
 msgid ""
 "The truncated or zero-padded input, transformed along the axes indicated by "
 "`axes`, or the last two axes if `axes` is not given."
@@ -184,93 +179,93 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:81
+#: of numpy.fft.fft2:75
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:80
+#: of numpy.fft.fft2:76
 msgid ""
 "If `s` and `axes` have different length, or `axes` not given and ``len(s) != "
 "2``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:86
+#: of numpy.fft.fft2:79
 msgid "IndexError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:84
+#: of numpy.fft.fft2:80
 msgid "If an element of `axes` is larger than than the number of axes of `a`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:91
+#: of numpy.fft.fft2:87
 msgid ":obj:`numpy.fft`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:92
+#: of numpy.fft.fft2:88
 msgid ""
 "Overall view of discrete Fourier transforms, with definitions and "
 "conventions used."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:93
+#: of numpy.fft.fft2:89
 msgid ":obj:`ifft2`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:94
+#: of numpy.fft.fft2:90
 msgid "The inverse two-dimensional FFT."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:95
+#: of numpy.fft.fft2:91
 msgid ":obj:`fft`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:96
+#: of numpy.fft.fft2:92
 msgid "The one-dimensional FFT."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:97
+#: of numpy.fft.fft2:93
 msgid ":obj:`fftn`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:98
+#: of numpy.fft.fft2:94
 msgid "The *n*-dimensional FFT."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:99
+#: of numpy.fft.fft2:95
 msgid ":obj:`fftshift`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:100
+#: of numpy.fft.fft2:96
 msgid ""
 "Shifts zero-frequency terms to the center of the array. For two-dimensional "
 "input, swaps first and third quadrants, and second and fourth quadrants."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:104
+#: of numpy.fft.fft2:100
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:105
+#: of numpy.fft.fft2:101
 msgid "`fft2` is just `fftn` with a different default for `axes`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:107
+#: of numpy.fft.fft2:103
 msgid ""
 "The output, analogously to `fft`, contains the term for zero frequency in "
 "the low-order corner of the transformed axes, the positive frequency terms "
@@ -280,30 +275,30 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:113
+#: of numpy.fft.fft2:109
 msgid ""
 "See `fftn` for details and a plotting example, and `numpy.fft` for "
 "definitions and conventions used."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.fft2:118
+#: of numpy.fft.fft2:114
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
 #: of numpy.fft.fft2:-1
 msgid ""
-"<div id=\"c657f863-394a-4db5-9bc5-4a9ebed1987c\" "
+"<div id=\"7838edac-f4a4-483a-bdc7-adb9936ae3c3\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('eb70c5d3-2344-41d1-"
-"b3de-98ff118a88b3','c657f863-394a-4db5-9bc5-4a9ebed1987c')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('7ef37734-d143-49b5-"
+"a93e-67837a5eb800','7838edac-f4a4-483a-bdc7-adb9936ae3c3')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('eb70c5d3-2344-41d1-"
-"b3de-98ff118a88b3','c657f863-394a-4db5-9bc5-4a9ebed1987c')\">Open In Tab</"
-"button></div><div id=\"cd69385e-dd9b-48e7-831e-5a00735e5f0f\" "
+"onclick=\"window.openInNewTab('7ef37734-d143-49b5-"
+"a93e-67837a5eb800','7838edac-f4a4-483a-bdc7-adb9936ae3c3')\">Open In Tab</"
+"button></div><div id=\"3acda954-a195-4324-9463-e18896abc211\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

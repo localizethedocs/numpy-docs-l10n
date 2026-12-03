@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,7 +33,7 @@ msgstr ""
 msgid "Returns"
 msgstr "回傳值"
 
-#: ../../../../docstring of numpy.random.PCG64DXSM.state:22
+#: ../../../../docstring of numpy.random.PCG64DXSM.state:10
 msgid "**state**"
 msgstr ""
 
@@ -44,5 +44,8 @@ msgstr ""
 #: ../../../../docstring of numpy.random.PCG64DXSM.state:11
 msgid ""
 "Dictionary containing the information required to describe the state of the "
-"PRNG"
+"PRNG. The returned dictionary is a new object, not a view of the generator's "
+"internal state: later changes to the generator do not affect it, and "
+"modifying it does not affect the generator, so it can be stored and passed "
+"back to the setter without copying."
 msgstr ""

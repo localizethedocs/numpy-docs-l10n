@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -43,7 +43,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:14
+#: of numpy.linalg.tensordot:13
 msgid "**a, b**"
 msgstr ""
 
@@ -58,7 +58,7 @@ msgid "Tensors to \"dot\"."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:24
+#: of numpy.linalg.tensordot:16
 msgid "**axes**"
 msgstr ""
 
@@ -84,17 +84,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:27
-msgid "**Returns**"
+#: of numpy.linalg.tensordot:0
+msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
 #: of numpy.linalg.tensordot:30
-msgid "**-------**"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:42
 msgid "**output**"
 msgstr ""
 
@@ -104,42 +99,42 @@ msgid "ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:33
+#: of numpy.linalg.tensordot:31
 msgid "The tensor dot product of the input."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:47
+#: of numpy.linalg.tensordot:42
 msgid ":obj:`dot`, :obj:`einsum`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:51
+#: of numpy.linalg.tensordot:46
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:55
+#: of numpy.linalg.tensordot:47
 msgid "Three common use cases are:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:53
+#: of numpy.linalg.tensordot:48
 msgid "``axes = 0`` : tensor product :math:`a\\otimes b`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:54
+#: of numpy.linalg.tensordot:49
 msgid "``axes = 1`` : tensor dot product :math:`a\\cdot b`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:55
+#: of numpy.linalg.tensordot:50
 msgid "``axes = 2`` : (default) tensor double contraction :math:`a:b`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:57
+#: of numpy.linalg.tensordot:52
 msgid ""
 "When `axes` is integer_like, the sequence of axes for evaluation will be: "
 "from the -Nth axis to the -1th axis in `a`, and from the 0th axis to (N-1)th "
@@ -149,7 +144,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:65
+#: of numpy.linalg.tensordot:60
 msgid ""
 "When there is more than one axis to sum over - and they are not the last "
 "(first) axes of `a` (`b`) - the argument `axes` should consist of two "
@@ -159,7 +154,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:71
+#: of numpy.linalg.tensordot:66
 msgid ""
 "For example, if ``a.shape == (2, 3, 4)`` and ``b.shape == (3, 4, 5)``, then "
 "``axes=([1, 2], [0, 1])`` sums over the ``(3, 4)`` dimensions of both arrays "
@@ -167,57 +162,57 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:75
+#: of numpy.linalg.tensordot:70
 msgid ""
 "Each summation axis corresponds to a distinct contraction index; repeating "
 "an axis (for example ``axes=([1, 1], [0, 0])``) is invalid."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:78
+#: of numpy.linalg.tensordot:73
 msgid ""
 "The shape of the result consists of the non-contracted axes of the first "
 "tensor, followed by the non-contracted axes of the second."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:83
+#: of numpy.linalg.tensordot:78
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:88
+#: of numpy.linalg.tensordot:83
 msgid "An example on integer_like:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:105
+#: of numpy.linalg.tensordot:100
 msgid "An example on array_like:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:119
+#: of numpy.linalg.tensordot:114
 msgid "A slower but equivalent way of computing the same..."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
-#: of numpy.linalg.tensordot:134
+#: of numpy.linalg.tensordot:129
 msgid "An extended example taking advantage of the overloading of + and \\*:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/linalg/__init__.py:docstring
 #: of numpy.linalg.tensordot:-1
 msgid ""
-"<div id=\"5286f47d-80fb-49f0-aced-aee6e13877e8\" "
+"<div id=\"a00ced54-bd86-49a0-8208-5dc9ebf89929\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('cad8d9e5-56c6-41bd-9867-"
-"ead16ba0e177','5286f47d-80fb-49f0-aced-aee6e13877e8')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('59a5da65-2295-4455-9b6c-"
+"d09f90a3453f','a00ced54-bd86-49a0-8208-5dc9ebf89929')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('cad8d9e5-56c6-41bd-9867-"
-"ead16ba0e177','5286f47d-80fb-49f0-aced-aee6e13877e8')\">Open In Tab</"
-"button></div><div id=\"26ea8a73-7619-4001-931d-c21a097f666d\" "
+"onclick=\"window.openInNewTab('59a5da65-2295-4455-9b6c-"
+"d09f90a3453f','a00ced54-bd86-49a0-8208-5dc9ebf89929')\">Open In Tab</"
+"button></div><div id=\"254c83cc-e02b-4078-852b-119b1bf559e6\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -33,27 +33,55 @@ msgid ""
 "subclass."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:16
-msgid "ndarrays and object creation"
+#: ../../../user/basics.subclassing.rst:17
+msgid ":ref:`special-attributes-and-methods`"
 msgstr ""
 
 #: ../../../user/basics.subclassing.rst:18
+msgid ""
+"Reference documentation for ``__array_finalize__``, ``__array_wrap__``, "
+"``__array_priority__`` and the other special attributes and methods used "
+"here."
+msgstr ""
+
+#: ../../../user/basics.subclassing.rst:21
+msgid ":ref:`basics.interoperability`"
+msgstr ""
+
+#: ../../../user/basics.subclassing.rst:22
+msgid ""
+"How subclassing compares to the other ways of making a type work with NumPy."
+msgstr ""
+
+#: ../../../user/basics.subclassing.rst:24
+msgid ":ref:`specific-array-subtyping`"
+msgstr ""
+
+#: ../../../user/basics.subclassing.rst:25
+msgid "Notes on sub-typing ndarray in C."
+msgstr ""
+
+#: ../../../user/basics.subclassing.rst:28
+msgid "ndarrays and object creation"
+msgstr ""
+
+#: ../../../user/basics.subclassing.rst:30
 msgid ""
 "Subclassing ndarray is complicated by the fact that new instances of ndarray "
 "classes can come about in three different ways.  These are:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:21
+#: ../../../user/basics.subclassing.rst:33
 msgid ""
 "Explicit constructor call - as in ``MySubClass(params)``.  This is the usual "
 "route to Python instance creation."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:23
+#: ../../../user/basics.subclassing.rst:35
 msgid "View casting - casting an existing ndarray as a given subclass"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:24
+#: ../../../user/basics.subclassing.rst:36
 msgid ""
 "New from template - creating a new instance from a template instance. "
 "Examples include returning slices from a subclassed array, creating return "
@@ -61,18 +89,18 @@ msgid ""
 "more details"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:29
+#: ../../../user/basics.subclassing.rst:41
 msgid ""
 "The last two are characteristics of ndarrays - in order to support things "
 "like array slicing.  The complications of subclassing ndarray are due to the "
 "mechanisms numpy has to support these latter two routes of instance creation."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:35
+#: ../../../user/basics.subclassing.rst:47
 msgid "When to use subclassing"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:37
+#: ../../../user/basics.subclassing.rst:49
 msgid ""
 "Besides the additional complexities of subclassing a NumPy array, subclasses "
 "can run into unexpected behaviour because some functions may convert the "
@@ -81,13 +109,13 @@ msgid ""
 "methods or functions you have not explicitly tested."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:44
+#: ../../../user/basics.subclassing.rst:56
 msgid ""
 "On the other hand, compared to other interoperability approaches, "
 "subclassing can be useful because many things will \"just work\"."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:47
+#: ../../../user/basics.subclassing.rst:59
 msgid ""
 "This means that subclassing can be a convenient approach and for a long time "
 "it was also often the only available approach. However, NumPy now provides "
@@ -97,11 +125,11 @@ msgid ""
 "subclassing."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:54
+#: ../../../user/basics.subclassing.rst:66
 msgid "Subclassing can be a good fit if:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:56
+#: ../../../user/basics.subclassing.rst:68
 msgid ""
 "you are less worried about maintainability or users other than yourself: "
 "Subclass will be faster to implement and additional interoperability can be "
@@ -109,7 +137,7 @@ msgid ""
 "issue."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:60
+#: ../../../user/basics.subclassing.rst:72
 msgid ""
 "you do not think it is problematic if the subclass information is ignored or "
 "lost silently.  An example is ``np.memmap`` where \"forgetting\" about data "
@@ -120,14 +148,14 @@ msgid ""
 "interoperability protocols."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:68
+#: ../../../user/basics.subclassing.rst:80
 msgid ""
 "Note that also subclass authors may wish to study :ref:`Interoperability "
 "with NumPy <basics.interoperability>` to support more complex use-cases or "
 "work around the surprising behavior."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:72
+#: ../../../user/basics.subclassing.rst:84
 msgid ""
 "``astropy.units.Quantity`` and ``xarray`` are examples for array-like "
 "objects that interoperate well with NumPy.  Astropy's ``Quantity`` is an "
@@ -135,22 +163,22 @@ msgid ""
 "protocols."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:80
+#: ../../../user/basics.subclassing.rst:92
 msgid "View casting"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:82
+#: ../../../user/basics.subclassing.rst:94
 msgid ""
 "*View casting* is the standard ndarray mechanism by which you take an "
 "ndarray of any subclass, and return a view of the array as another "
 "(specified) subclass:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:99
+#: ../../../user/basics.subclassing.rst:111
 msgid "Creating new from template"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:101
+#: ../../../user/basics.subclassing.rst:113
 msgid ""
 "New instances of an ndarray subclass can also come about by a very similar "
 "mechanism to :ref:`view-casting`, when numpy finds it needs to create a new "
@@ -158,25 +186,25 @@ msgid ""
 "happen is when you are taking slices of subclassed arrays. For example:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:113
+#: ../../../user/basics.subclassing.rst:125
 msgid ""
 "The slice is a *view* onto the original ``c_arr`` data.  So, when we take a "
 "view from the ndarray, we return a new ndarray, of the same class, that "
 "points to the data in the original."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:117
+#: ../../../user/basics.subclassing.rst:129
 msgid ""
 "There are other points in the use of ndarrays where we need such views, such "
 "as copying arrays (``c_arr.copy()``), creating ufunc output arrays (see "
 "also :ref:`array-wrap`), and reducing methods (like ``c_arr.mean()``)."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:123
+#: ../../../user/basics.subclassing.rst:135
 msgid "Relationship of view casting and new-from-template"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:125
+#: ../../../user/basics.subclassing.rst:137
 msgid ""
 "These paths both use the same machinery.  We make the distinction here, "
 "because they result in different input to your methods.  "
@@ -187,11 +215,11 @@ msgid ""
 "that are particular to your subclass."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:134
+#: ../../../user/basics.subclassing.rst:146
 msgid "Implications for subclassing"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:136
+#: ../../../user/basics.subclassing.rst:148
 msgid ""
 "If we subclass ndarray, we need to deal not only with explicit construction "
 "of our array type, but also :ref:`view-casting` or :ref:`new-from-"
@@ -199,13 +227,13 @@ msgid ""
 "that makes subclassing slightly non-standard."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:141
+#: ../../../user/basics.subclassing.rst:153
 msgid ""
 "There are two aspects to the machinery that ndarray uses to support views "
 "and new-from-template in subclasses."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:144
+#: ../../../user/basics.subclassing.rst:156
 msgid ""
 "The first is the use of the ``ndarray.__new__`` method for the main work of "
 "object initialization, rather then the more usual ``__init__`` method.  The "
@@ -213,11 +241,11 @@ msgid ""
 "to clean up after the creation of views and new instances from templates."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:151
+#: ../../../user/basics.subclassing.rst:163
 msgid "A brief Python primer on ``__new__`` and ``__init__``"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:153
+#: ../../../user/basics.subclassing.rst:165
 msgid ""
 "``__new__`` is a standard Python method, and, if present, is called before "
 "``__init__`` when we create a class instance. See the `python __new__ "
@@ -225,15 +253,15 @@ msgid ""
 "datamodel.html#object.__new__>`_ for more detail."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:158
+#: ../../../user/basics.subclassing.rst:170
 msgid "For example, consider the following Python code:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:170
+#: ../../../user/basics.subclassing.rst:182
 msgid "meaning that we get:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:178
+#: ../../../user/basics.subclassing.rst:190
 msgid ""
 "When we call ``C('hello')``, the ``__new__`` method gets its own class as "
 "first argument, and the passed argument, which is the string ``'hello'``.  "
@@ -242,7 +270,7 @@ msgid ""
 "(now a class instance), and the passed arguments following."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:185
+#: ../../../user/basics.subclassing.rst:197
 msgid ""
 "As you can see, the object can be initialized in the ``__new__`` method or "
 "the ``__init__`` method, or both, and in fact ndarray does not have an "
@@ -250,31 +278,18 @@ msgid ""
 "``__new__`` method."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:190
+#: ../../../user/basics.subclassing.rst:202
 msgid ""
 "Why use ``__new__`` rather than just the usual ``__init__``?  Because in "
 "some cases, as for ndarray, we want to be able to return an object of some "
 "other class.  Consider the following:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:194
-msgid ""
-"class D(C):\n"
-"    def __new__(cls, *args):\n"
-"        print('D cls is:', cls)\n"
-"        print('D args in __new__:', args)\n"
-"        return C.__new__(C, *args)\n"
-"\n"
-"    def __init__(self, *args):\n"
-"        # we never get here\n"
-"        print('In D __init__')"
-msgstr ""
-
-#: ../../../user/basics.subclassing.rst:206
+#: ../../../user/basics.subclassing.rst:215
 msgid "meaning that:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:216
+#: ../../../user/basics.subclassing.rst:225
 msgid ""
 "The definition of ``C`` is the same as before, but for ``D``, the "
 "``__new__`` method returns an instance of class ``C`` rather than ``D``.  "
@@ -283,24 +298,24 @@ msgid ""
 "in which it is defined, the ``__init__`` method of that class is not called."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:223
+#: ../../../user/basics.subclassing.rst:232
 msgid ""
 "This is how subclasses of the ndarray class are able to return views that "
 "preserve the class type.  When taking a view, the standard ndarray machinery "
 "creates the new ndarray object with something like::"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:228
+#: ../../../user/basics.subclassing.rst:237
 msgid "obj = ndarray.__new__(subtype, shape, ..."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:230
+#: ../../../user/basics.subclassing.rst:239
 msgid ""
 "where ``subtype`` is the subclass.  Thus the returned view is of the same "
 "class as the subclass, rather than being of class ``ndarray``."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:233
+#: ../../../user/basics.subclassing.rst:242
 msgid ""
 "That solves the problem of returning views of the same type, but now we have "
 "a new problem.  The machinery of ndarray can set the class this way, in its "
@@ -311,36 +326,36 @@ msgid ""
 "signature)."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:242
+#: ../../../user/basics.subclassing.rst:251
 msgid "The role of ``__array_finalize__``"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:244
+#: ../../../user/basics.subclassing.rst:253
 msgid ""
 "``__array_finalize__`` is the mechanism that numpy provides to allow "
 "subclasses to handle the various ways that new instances get created."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:247
+#: ../../../user/basics.subclassing.rst:256
 msgid "Remember that subclass instances can come about in these three ways:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:249
+#: ../../../user/basics.subclassing.rst:258
 msgid ""
 "explicit constructor call (``obj = MySubClass(params)``).  This will call "
 "the usual sequence of ``MySubClass.__new__`` then (if it exists) "
 "``MySubClass.__init__``."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:252
+#: ../../../user/basics.subclassing.rst:261
 msgid ":ref:`view-casting`"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:253
+#: ../../../user/basics.subclassing.rst:262
 msgid ":ref:`new-from-template`"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:255
+#: ../../../user/basics.subclassing.rst:264
 msgid ""
 "Our ``MySubClass.__new__`` method only gets called in the case of the "
 "explicit constructor call, so we can't rely on ``MySubClass.__new__`` or "
@@ -350,7 +365,7 @@ msgid ""
 "creation housekeeping usually goes."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:262
+#: ../../../user/basics.subclassing.rst:271
 msgid ""
 "For the explicit constructor call, our subclass will need to create a new "
 "ndarray instance of its own class.  In practice this means that we, the "
@@ -360,56 +375,36 @@ msgid ""
 "below)"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:268
+#: ../../../user/basics.subclassing.rst:277
 msgid ""
 "For view casting and new-from-template, the equivalent of "
 "``ndarray.__new__(MySubClass,...`` is called, at the C level."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:271
+#: ../../../user/basics.subclassing.rst:280
 msgid ""
 "The arguments that ``__array_finalize__`` receives differ for the three "
 "methods of instance creation above."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:274
+#: ../../../user/basics.subclassing.rst:283
 msgid ""
 "The following code allows us to look at the call sequences and arguments:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:276
-msgid ""
-"import numpy as np\n"
-"\n"
-"class C(np.ndarray):\n"
-"    def __new__(cls, *args, **kwargs):\n"
-"        print('In __new__ with class %s' % cls)\n"
-"        return super().__new__(cls, *args, **kwargs)\n"
-"\n"
-"    def __init__(self, *args, **kwargs):\n"
-"        # in practice you probably will not need or want an __init__\n"
-"        # method for your subclass\n"
-"        print('In __init__ with class %s' % self.__class__)\n"
-"\n"
-"    def __array_finalize__(self, obj):\n"
-"        print('In array_finalize:')\n"
-"        print('   self type is %s' % type(self))\n"
-"        print('   obj type is %s' % type(obj))"
-msgstr ""
-
-#: ../../../user/basics.subclassing.rst:296
+#: ../../../user/basics.subclassing.rst:300
 msgid "Now:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:317
+#: ../../../user/basics.subclassing.rst:321
 msgid "The signature of ``__array_finalize__`` is::"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:319
+#: ../../../user/basics.subclassing.rst:323
 msgid "def __array_finalize__(self, obj):"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:321
+#: ../../../user/basics.subclassing.rst:325
 msgid ""
 "One sees that the ``super`` call, which goes to ``ndarray.__new__``, passes "
 "``__array_finalize__`` the new object, of our own class (``self``) as well "
@@ -419,89 +414,42 @@ msgid ""
 "creation methods:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:328
+#: ../../../user/basics.subclassing.rst:332
 msgid "When called from the explicit constructor, ``obj`` is ``None``"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:329
+#: ../../../user/basics.subclassing.rst:333
 msgid ""
 "When called from view casting, ``obj`` can be an instance of any subclass of "
 "ndarray, including our own."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:331
+#: ../../../user/basics.subclassing.rst:335
 msgid ""
 "When called in new-from-template, ``obj`` is another instance of our own "
 "subclass, that we might use to update the new ``self`` instance."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:334
+#: ../../../user/basics.subclassing.rst:338
 msgid ""
 "Because ``__array_finalize__`` is the only method that always sees new "
 "instances being created, it is the sensible place to fill in instance "
 "defaults for new object attributes, among other tasks."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:338
+#: ../../../user/basics.subclassing.rst:342
 msgid "This may be clearer with an example."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:341
+#: ../../../user/basics.subclassing.rst:345
 msgid "Simple example - adding an extra attribute to ndarray"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:343
-msgid ""
-"import numpy as np\n"
-"\n"
-"class InfoArray(np.ndarray):\n"
-"\n"
-"    def __new__(subtype, shape, dtype=np.float64, buffer=None, offset=0,\n"
-"                strides=None, order=None, info=None):\n"
-"        # Create the ndarray instance of our type, given the usual\n"
-"        # ndarray input arguments.  This will call the standard\n"
-"        # ndarray constructor, but return an object of our type.\n"
-"        # It also triggers a call to InfoArray.__array_finalize__\n"
-"        obj = super().__new__(subtype, shape, dtype,\n"
-"                              buffer, offset, strides, order)\n"
-"        # set the new 'info' attribute to the value passed\n"
-"        obj.info = info\n"
-"        # Finally, we must return the newly created object:\n"
-"        return obj\n"
-"\n"
-"    def __array_finalize__(self, obj):\n"
-"        # ``self`` is a new object resulting from\n"
-"        # ndarray.__new__(InfoArray, ...), therefore it only has\n"
-"        # attributes that the ndarray.__new__ constructor gave it -\n"
-"        # i.e. those of a standard ndarray.\n"
-"        #\n"
-"        # We could have got to the ndarray.__new__ call in 3 ways:\n"
-"        # From an explicit constructor - e.g. InfoArray():\n"
-"        #    obj is None\n"
-"        #    (we're in the middle of the InfoArray.__new__\n"
-"        #    constructor, and self.info will be set when we return to\n"
-"        #    InfoArray.__new__)\n"
-"        if obj is None: return\n"
-"        # From view casting - e.g arr.view(InfoArray):\n"
-"        #    obj is arr\n"
-"        #    (type(obj) can be InfoArray)\n"
-"        # From new-from-template - e.g infoarr[:3]\n"
-"        #    type(obj) is InfoArray\n"
-"        #\n"
-"        # Note that it is here, rather than in the __new__ method,\n"
-"        # that we set the default value for 'info', because this\n"
-"        # method sees all creation of default objects - with the\n"
-"        # InfoArray.__new__ constructor, but also with\n"
-"        # arr.view(InfoArray).\n"
-"        self.info = getattr(obj, 'info', None)\n"
-"        # We do not need to return anything"
-msgstr ""
-
-#: ../../../user/basics.subclassing.rst:390
+#: ../../../user/basics.subclassing.rst:389
 msgid "Using the object looks like this:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:412
+#: ../../../user/basics.subclassing.rst:411
 msgid ""
 "This class isn't very useful, because it has the same constructor as the "
 "bare ndarray object, including passing in buffers and shapes and so on. We "
@@ -509,46 +457,25 @@ msgid ""
 "ndarray from the usual numpy calls to ``np.array`` and return an object."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:419
+#: ../../../user/basics.subclassing.rst:418
 msgid "Slightly more realistic example - attribute added to existing array"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:421
+#: ../../../user/basics.subclassing.rst:420
 msgid ""
 "Here is a class that takes a standard ndarray that already exists, casts as "
 "our type, and adds an extra attribute."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:424
-msgid ""
-"import numpy as np\n"
-"\n"
-"class RealisticInfoArray(np.ndarray):\n"
-"\n"
-"    def __new__(cls, input_array, info=None):\n"
-"        # Input array is an already formed ndarray instance\n"
-"        # We first cast to be our class type\n"
-"        obj = np.asarray(input_array).view(cls)\n"
-"        # add the new attribute to the created instance\n"
-"        obj.info = info\n"
-"        # Finally, we must return the newly created object:\n"
-"        return obj\n"
-"\n"
-"    def __array_finalize__(self, obj):\n"
-"        # see InfoArray.__array_finalize__ for comments\n"
-"        if obj is None: return\n"
-"        self.info = getattr(obj, 'info', None)"
-msgstr ""
-
-#: ../../../user/basics.subclassing.rst:445
+#: ../../../user/basics.subclassing.rst:439
 msgid "So:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:462
+#: ../../../user/basics.subclassing.rst:456
 msgid "``__array_ufunc__`` for ufuncs"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:464
+#: ../../../user/basics.subclassing.rst:458
 msgid ""
 "A subclass can override what happens when executing numpy ufuncs on it by "
 "overriding the default ``ndarray.__array_ufunc__`` method. This method is "
@@ -557,19 +484,19 @@ msgid ""
 "implemented."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:470
+#: ../../../user/basics.subclassing.rst:464
 msgid "The signature of ``__array_ufunc__`` is::"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:472
+#: ../../../user/basics.subclassing.rst:466
 msgid "def __array_ufunc__(self, ufunc, method, *inputs, **kwargs):"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:474
+#: ../../../user/basics.subclassing.rst:468
 msgid "*ufunc* is the ufunc object that was called."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:475
+#: ../../../user/basics.subclassing.rst:469
 msgid ""
 "*method* is a string indicating how the Ufunc was called, either "
 "``\"__call__\"`` to indicate it was called directly, or one of "
@@ -577,17 +504,17 @@ msgid ""
 "``\"reduceat\"``, ``\"outer\"``, or ``\"at\"``."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:479
+#: ../../../user/basics.subclassing.rst:473
 msgid "*inputs* is a tuple of the input arguments to the ``ufunc``"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:480
+#: ../../../user/basics.subclassing.rst:474
 msgid ""
 "*kwargs* contains any optional or keyword arguments passed to the function. "
 "This includes any ``out`` arguments, which are always contained in a tuple."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:484
+#: ../../../user/basics.subclassing.rst:478
 msgid ""
 "A typical implementation would convert any inputs or outputs that are "
 "instances of one's own class, pass everything on to a superclass using "
@@ -596,63 +523,7 @@ msgid ""
 "``_core/tests/test_umath.py``, is the following."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:491
-msgid ""
-"input numpy as np\n"
-"\n"
-"class A(np.ndarray):\n"
-"    def __array_ufunc__(self, ufunc, method, *inputs, out=None, **kwargs):\n"
-"        args = []\n"
-"        in_no = []\n"
-"        for i, input_ in enumerate(inputs):\n"
-"            if isinstance(input_, A):\n"
-"                in_no.append(i)\n"
-"                args.append(input_.view(np.ndarray))\n"
-"            else:\n"
-"                args.append(input_)\n"
-"\n"
-"        outputs = out\n"
-"        out_no = []\n"
-"        if outputs:\n"
-"            out_args = []\n"
-"            for j, output in enumerate(outputs):\n"
-"                if isinstance(output, A):\n"
-"                    out_no.append(j)\n"
-"                    out_args.append(output.view(np.ndarray))\n"
-"                else:\n"
-"                    out_args.append(output)\n"
-"            kwargs['out'] = tuple(out_args)\n"
-"        else:\n"
-"            outputs = (None,) * ufunc.nout\n"
-"\n"
-"        info = {}\n"
-"        if in_no:\n"
-"            info['inputs'] = in_no\n"
-"        if out_no:\n"
-"            info['outputs'] = out_no\n"
-"\n"
-"        results = super().__array_ufunc__(ufunc, method, *args, **kwargs)\n"
-"        if results is NotImplemented:\n"
-"            return NotImplemented\n"
-"\n"
-"        if method == 'at':\n"
-"            if isinstance(inputs[0], A):\n"
-"                inputs[0].info = info\n"
-"            return\n"
-"\n"
-"        if ufunc.nout == 1:\n"
-"            results = (results,)\n"
-"\n"
-"        results = tuple((np.asarray(result).view(A)\n"
-"                         if output is None else output)\n"
-"                        for result, output in zip(results, outputs))\n"
-"        if results and isinstance(results[0], A):\n"
-"            results[0].info = info\n"
-"\n"
-"        return results[0] if len(results) == 1 else results"
-msgstr ""
-
-#: ../../../user/basics.subclassing.rst:546
+#: ../../../user/basics.subclassing.rst:530
 msgid ""
 "So, this class does not actually do anything interesting: it just converts "
 "any instances of its own to regular ndarray (otherwise, we'd get infinite "
@@ -660,7 +531,7 @@ msgid ""
 "outputs it converted. Hence, e.g.,"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:567
+#: ../../../user/basics.subclassing.rst:551
 msgid ""
 "Note that another approach would be to use ``getattr(ufunc, methods)"
 "(*inputs, **kwargs)`` instead of the ``super`` call. For this example, the "
@@ -675,7 +546,7 @@ msgid ""
 "or does not and returns `NotImplemented`, raising a ``TypeError``."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:579
+#: ../../../user/basics.subclassing.rst:563
 msgid ""
 "If instead, we replace our ``super`` call with ``getattr(ufunc, method)``, "
 "we effectively do ``np.add(a.view(np.ndarray), b)``. Again, "
@@ -686,7 +557,7 @@ msgid ""
 "implement ``MaskedArray`` using ``__array_ufunc__``."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:587
+#: ../../../user/basics.subclassing.rst:571
 msgid ""
 "As a final note: if the ``super`` route is suited to a given class, an "
 "advantage of using it is that it helps in constructing class hierarchies. "
@@ -699,11 +570,11 @@ msgid ""
 "``ndarray.__array_ufunc__``, thus allowing ``A`` and ``B`` to collaborate."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:600
+#: ../../../user/basics.subclassing.rst:584
 msgid "``__array_wrap__`` for ufuncs and other functions"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:602
+#: ../../../user/basics.subclassing.rst:586
 msgid ""
 "Prior to numpy 1.13, the behaviour of ufuncs could only be tuned using "
 "``__array_wrap__`` and ``__array_prepare__`` (the latter is now removed). "
@@ -714,7 +585,7 @@ msgid ""
 "present time is still needed for full functionality."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:610
+#: ../../../user/basics.subclassing.rst:594
 msgid ""
 "Conceptually, ``__array_wrap__`` \"wraps up the action\" in the sense of "
 "allowing a subclass to set the type of the return value and update "
@@ -723,37 +594,11 @@ msgid ""
 "some print statements:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:616
-msgid ""
-"import numpy as np\n"
-"\n"
-"class MySubClass(np.ndarray):\n"
-"\n"
-"    def __new__(cls, input_array, info=None):\n"
-"        obj = np.asarray(input_array).view(cls)\n"
-"        obj.info = info\n"
-"        return obj\n"
-"\n"
-"    def __array_finalize__(self, obj):\n"
-"        print('In __array_finalize__:')\n"
-"        print('   self is %s' % repr(self))\n"
-"        print('   obj is %s' % repr(obj))\n"
-"        if obj is None: return\n"
-"        self.info = getattr(obj, 'info', None)\n"
-"\n"
-"    def __array_wrap__(self, out_arr, context=None, return_scalar=False):\n"
-"        print('In __array_wrap__:')\n"
-"        print('   self is %s' % repr(self))\n"
-"        print('   arr is %s' % repr(out_arr))\n"
-"        # then just call the parent\n"
-"        return super().__array_wrap__(self, out_arr, context, return_scalar)"
-msgstr ""
-
-#: ../../../user/basics.subclassing.rst:641
+#: ../../../user/basics.subclassing.rst:619
 msgid "We run a ufunc on an instance of our new array:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:660
+#: ../../../user/basics.subclassing.rst:638
 msgid ""
 "Note that the ufunc (``np.add``) has called the ``__array_wrap__`` method "
 "with arguments ``self`` as ``obj``, and ``out_arr`` as the (ndarray) result "
@@ -763,37 +608,38 @@ msgid ""
 "attribute.  This has all happened at the C level."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:667
+#: ../../../user/basics.subclassing.rst:645
 msgid "But, we could do anything we wanted:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:669
+#: ../../../user/basics.subclassing.rst:658
 msgid ""
-"class SillySubClass(np.ndarray):\n"
-"\n"
-"    def __array_wrap__(self, arr, context=None, return_scalar=False):\n"
-"        return 'I lost your data'"
+"By defining a specific ``__array_wrap__`` method for our subclass, we can "
+"tweak the output from ufuncs. Though, as seen above, it is possible to do "
+"otherwise, ``__array_wrap__`` should return an instance of its containing "
+"class.  See the masked array subclass for an implementation.  The full "
+"signature, including what ufuncs pass as *context*, is documented in the "
+"reference entry for :obj:`~numpy.class.__array_wrap__`."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:683
+#: ../../../user/basics.subclassing.rst:666
 msgid ""
-"So, by defining a specific ``__array_wrap__`` method for our subclass, we "
-"can tweak the output from ufuncs. The ``__array_wrap__`` method requires "
-"``self``, then an argument - which is the result of the ufunc or another "
-"NumPy function - and an optional parameter *context*. This parameter is "
-"passed by ufuncs as a 3-element tuple: (name of the ufunc, arguments of the "
-"ufunc, domain of the ufunc), but is not passed by other numpy functions. "
-"Though, as seen above, it is possible to do otherwise, ``__array_wrap__`` "
-"should return an instance of its containing class.  See the masked array "
-"subclass for an implementation. ``__array_wrap__`` is always passed a NumPy "
-"array which may or may not be a subclass (usually of the caller)."
+"Which ``__array_wrap__`` gets called when a ufunc receives inputs of several "
+"different subclasses is decided by "
+"the :obj:`~numpy.class.__array_priority__` attribute: the input with the "
+"highest priority wins, and on a tie the first such input is used. The "
+"default for both ndarray and its subclasses is ``0.0``, so a subclass that "
+"should take precedence over others needs to set a larger value (for "
+"example, :class:`~numpy.matrix` uses ``10.0``).  See :ref:`ufuncs-output-"
+"type` for the full rule.  If an ``out`` argument is passed, its "
+"``__array_wrap__`` is used instead of any input's."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:698
+#: ../../../user/basics.subclassing.rst:678
 msgid "Extra gotchas - custom ``__del__`` methods and ndarray.base"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:700
+#: ../../../user/basics.subclassing.rst:680
 msgid ""
 "One of the problems that ndarray solves is keeping track of memory ownership "
 "of ndarrays and their views.  Consider the case where we have created an "
@@ -802,14 +648,14 @@ msgid ""
 "came from for a particular array or view, with the ``base`` attribute:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:723
+#: ../../../user/basics.subclassing.rst:703
 msgid ""
 "In general, if the array owns its own memory, as for ``arr`` in this case, "
 "then ``arr.base`` will be None - there are some exceptions to this - see the "
 "numpy book for more details."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:727
+#: ../../../user/basics.subclassing.rst:707
 msgid ""
 "The ``base`` attribute is useful in being able to tell whether we have a "
 "view or the original array.  This in turn can be useful if we need to know "
@@ -819,11 +665,11 @@ msgid ""
 "have a look at the ``memmap`` class in ``numpy._core``."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:736
+#: ../../../user/basics.subclassing.rst:716
 msgid "Subclassing and downstream compatibility"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:738
+#: ../../../user/basics.subclassing.rst:718
 msgid ""
 "When sub-classing ``ndarray`` or creating duck-types that mimic the "
 "``ndarray`` interface, it is your responsibility to decide how aligned your "
@@ -834,20 +680,20 @@ msgid ""
 "coercing the arguments to a numpy array."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:745
+#: ../../../user/basics.subclassing.rst:725
 msgid ""
 "For example, if you want your sub-class or duck-type to be compatible with "
 "numpy's ``sum`` function, the method signature for this object's ``sum`` "
 "method should be the following:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:749
+#: ../../../user/basics.subclassing.rst:729
 msgid ""
 "def sum(self, axis=None, dtype=None, out=None, keepdims=False):\n"
-"..."
+"    ..."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:754
+#: ../../../user/basics.subclassing.rst:734
 msgid ""
 "This is the exact same method signature for ``np.sum``, so now if a user "
 "calls ``np.sum`` on this object, numpy will call the object's own ``sum`` "
@@ -856,26 +702,26 @@ msgid ""
 "each other."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:759
+#: ../../../user/basics.subclassing.rst:739
 msgid ""
 "If, however, you decide to deviate from this signature and do something like "
 "this:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:761
+#: ../../../user/basics.subclassing.rst:741
 msgid ""
 "def sum(self, axis=None, dtype=None):\n"
-"..."
+"    ..."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:766
+#: ../../../user/basics.subclassing.rst:746
 msgid ""
 "This object is no longer compatible with ``np.sum`` because if you call "
 "``np.sum``, it will pass in unexpected arguments ``out`` and ``keepdims``, "
 "causing a TypeError to be raised."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:770
+#: ../../../user/basics.subclassing.rst:750
 msgid ""
 "If you wish to maintain compatibility with numpy and its subsequent versions "
 "(which might add new keyword arguments) but do not want to surface all of "
@@ -883,13 +729,13 @@ msgid ""
 "example:"
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:774
+#: ../../../user/basics.subclassing.rst:754
 msgid ""
 "def sum(self, axis=None, dtype=None, **unused_kwargs):\n"
-"..."
+"    ..."
 msgstr ""
 
-#: ../../../user/basics.subclassing.rst:779
+#: ../../../user/basics.subclassing.rst:759
 msgid ""
 "This object is now compatible with ``np.sum`` again because any extraneous "
 "arguments (i.e. keywords that are not ``axis`` or ``dtype``) will be hidden "

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,8 +72,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.reduceat:16
 msgid ""
-"The shape of the output depends on the size of `indices`, and may be larger "
-"than `array` (this happens if ``len(indices) > array.shape[axis]``)."
+"The shape of the output depends on the size of ``indices``, and may be "
+"larger than ``array`` (this happens if ``len(indices) > array.shape[axis]``)."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -82,7 +82,7 @@ msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:22
+#: of numpy.ufunc.reduceat:21
 msgid "**array**"
 msgstr "**array**"
 
@@ -97,7 +97,7 @@ msgid "The array to act on."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:26
+#: of numpy.ufunc.reduceat:24
 msgid "**indices**"
 msgstr "**indices**"
 
@@ -108,7 +108,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:29
+#: of numpy.ufunc.reduceat:28
 msgid "**axis**"
 msgstr "**axis**"
 
@@ -123,7 +123,7 @@ msgid "The axis along which to apply the reduceat."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:35
+#: of numpy.ufunc.reduceat:31
 msgid "**dtype**"
 msgstr "**dtype**"
 
@@ -142,7 +142,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:44
+#: of numpy.ufunc.reduceat:37
 msgid "**out**"
 msgstr "**out**"
 
@@ -157,7 +157,9 @@ msgid ""
 "Location into which the result is stored. If not provided or None, a freshly-"
 "allocated array is returned. For consistency with ``ufunc.__call__``, if "
 "passed as a keyword argument, can be Ellipses (``out=...``, which has the "
-"same effect as None as an array is always returned), or a 1-element tuple."
+"same effect as None as an array is always returned), or a tuple with one "
+"entry per output. For a ufunc with a single output, a 1-element tuple is "
+"also accepted."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -166,64 +168,76 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:57
+#: of numpy.ufunc.reduceat:50
 msgid "**r**"
 msgstr "**r**"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.reduceat:-1
-msgid "ndarray"
-msgstr "ndarray"
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:49
-msgid "The reduced values. If `out` was supplied, `r` is a reference to `out`."
+msgid "ndarray or tuple of ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:60
+#: of numpy.ufunc.reduceat:51
+msgid ""
+"The reduced values. If `out` was supplied, `r` is a reference to `out`. For "
+"a ufunc with more than one output whose loop implementation registers a "
+"reduction loop, `r` is instead a tuple with one array per output."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.reduceat:64
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:61
+#: of numpy.ufunc.reduceat:65
+msgid ""
+"``reduceat`` normally only supports ufuncs with a single output. A ufunc "
+"with more than one output can still be used if its loop implementation "
+"registers a dedicated reduction loop. Otherwise, calling it raises a "
+"``TypeError``."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.reduceat:70
 msgid "A descriptive example:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:63
+#: of numpy.ufunc.reduceat:72
 msgid ""
-"If `array` is 1-D, the function `ufunc.accumulate(array)` is the same as "
-"``ufunc.reduceat(array, indices)[::2]`` where `indices` is "
+"If ``array`` is 1-D, the function ``ufunc.accumulate(array)`` is the same as "
+"``ufunc.reduceat(array, indices)[::2]`` where ``indices`` is "
 "``range(len(array) - 1)`` with a zero placed in every other element: "
 "``indices = zeros(2 * len(array) - 1)``, ``indices[1::2] = range(1, "
 "len(array))``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:70
+#: of numpy.ufunc.reduceat:79
 msgid ""
-"Don't be fooled by this attribute's name: `reduceat(array)` is not "
-"necessarily smaller than `array`."
+"Don't be fooled by this attribute's name: ``reduceat(array)`` is not "
+"necessarily smaller than ``array``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:75
+#: of numpy.ufunc.reduceat:84
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:80
+#: of numpy.ufunc.reduceat:89
 msgid "To take the running sum of four successive values:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:86
+#: of numpy.ufunc.reduceat:95
 msgid "A 2-D example:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:97
+#: of numpy.ufunc.reduceat:106
 msgid ""
 "# reduce such that the result has the following five rows:\n"
 "# [row1 + row2 + row3]\n"
@@ -234,7 +248,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduceat:113
+#: of numpy.ufunc.reduceat:122
 msgid ""
 "# reduce such that result has the following two columns:\n"
 "# [col1 * col2 * col3, col4]"
@@ -243,16 +257,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.reduceat:-1
 msgid ""
-"<div id=\"70a99ce6-183c-4e79-8448-04a13eac5cea\" "
+"<div id=\"2755e527-8d5e-4678-9f49-8655308f6bed\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('d6ecd626-ffa3-4385-"
-"b00c-9925677b4365','70a99ce6-183c-4e79-8448-04a13eac5cea')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('53ba1047-72c9-4387-"
+"bf40-06871e7bf3b2','2755e527-8d5e-4678-9f49-8655308f6bed')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('d6ecd626-ffa3-4385-"
-"b00c-9925677b4365','70a99ce6-183c-4e79-8448-04a13eac5cea')\">Open In Tab</"
-"button></div><div id=\"da216103-80b8-43e8-bc81-2c3f8eb353a8\" "
+"onclick=\"window.openInNewTab('53ba1047-72c9-4387-"
+"bf40-06871e7bf3b2','2755e527-8d5e-4678-9f49-8655308f6bed')\">Open In Tab</"
+"button></div><div id=\"dc13455b-bf99-4f21-abae-e51557117a81\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -262,3 +276,6 @@ msgid ""
 "<script>document.addEventListener(\"DOMContentLoaded\", function() "
 "{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""
+
+#~ msgid "ndarray"
+#~ msgstr "ndarray"

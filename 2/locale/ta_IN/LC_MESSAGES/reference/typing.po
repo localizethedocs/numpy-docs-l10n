@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,7 @@ msgid "Typing (:mod:`numpy.typing`)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:7
+#: of numpy.typing:5
 msgid ""
 "Large parts of the NumPy API have :pep:`484`-style type annotations. In "
 "addition a number of type aliases are available to users, most prominently "
@@ -31,92 +31,27 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:11
+#: of numpy.typing:9
 msgid "`ArrayLike`: objects that can be converted to arrays"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:12
+#: of numpy.typing:10
 msgid "`DTypeLike`: objects that can be converted to dtypes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:17
-msgid "Mypy plugin"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:1
-msgid ""
-"A mypy_ plugin for managing a number of platform-specific annotations. Its "
-"functionality can be split into three distinct parts:"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:4
-msgid ""
-"Assigning the (platform-dependent) precisions of certain `~numpy.number` "
-"subclasses, including the likes of `~numpy.int_`, `~numpy.intp` and "
-"`~numpy.longlong`. See the documentation on :ref:`scalar types "
-"<arrays.scalars.built-in>` for a comprehensive overview of the affected "
-"classes. Without the plugin the precision of all relevant classes will be "
-"inferred as `~typing.Any`."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:10
-msgid ""
-"Removing all extended-precision `~numpy.number` subclasses that are "
-"unavailable for the platform in question. Most notably this includes the "
-"likes of `~numpy.float128` and `~numpy.complex256`. Without the plugin *all* "
-"extended-precision types will, as far as mypy is concerned, be available to "
-"all platforms."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:15
-msgid ""
-"Assigning the (platform-dependent) precision of `~numpy.ctypeslib.c_intp`. "
-"Without the plugin the type will default to `ctypes.c_int64`."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:20
-msgid ""
-"The :mod:`numpy.typing.mypy_plugin` entry-point is deprecated in favor of "
-"platform-agnostic static type inference. Remove ``numpy.typing.mypy_plugin`` "
-"from the ``plugins`` section of your mypy configuration; if that surfaces "
-"new errors, please open an issue with a minimal reproducer."
+#: of numpy.typing:12
+msgid "See the :ref:`user guide on static typing <basics.typing>`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:196 numpy.typing:232 numpy.typing:255
-#: numpy.typing.NBitBase:29
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: numpy.typing.mypy_plugin:28
-msgid "Examples"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:29
-msgid ""
-"To enable the plugin, one must add it to their mypy `configuration file`_:"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/mypy_plugin.py:docstring
-#: of numpy.typing.mypy_plugin:31
-msgid ""
-"[mypy]\n"
-"plugins = numpy.typing.mypy_plugin"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:26
+#: of numpy.typing:19
 msgid "Differences from the runtime NumPy API"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:28
+#: of numpy.typing:21
 msgid ""
 "NumPy is very flexible. Trying to describe the full range of possibilities "
 "statically would result in types that are not very helpful. For that reason, "
@@ -125,44 +60,44 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:35
+#: of numpy.typing:28
 msgid "ArrayLike"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:37
+#: of numpy.typing:30
 msgid ""
 "The `ArrayLike` type tries to avoid creating object arrays. For example,"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:40
+#: of numpy.typing:33
 msgid ""
 ">>> np.array(x**2 for x in range(10))\n"
 "array(<generator object <genexpr> at ...>, dtype=object)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:45
+#: of numpy.typing:38
 msgid ""
-"is valid NumPy code which will create a 0-dimensional object array. Type "
+"is valid NumPy code which will create a 0-dimensional object array. Type-"
 "checkers will complain about the above example when using the NumPy types "
 "however. If you really intended to do the above, then you can either use a "
 "``# type: ignore`` comment:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:50
+#: of numpy.typing:43
 msgid ">>> np.array(x**2 for x in range(10))  # type: ignore"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:54
+#: of numpy.typing:47
 msgid "or explicitly type the array like object as `~typing.Any`:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:56
+#: of numpy.typing:49
 msgid ""
 ">>> from typing import Any\n"
 ">>> array_like: Any = (x**2 for x in range(10))\n"
@@ -171,37 +106,37 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:64
+#: of numpy.typing:57
 msgid "DTypeLike"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:66
+#: of numpy.typing:59
 msgid ""
 "The `DTypeLike` type tries to avoid creation of dtype objects using "
 "dictionary of fields like below:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:69
+#: of numpy.typing:62
 msgid ">>> x = np.dtype({\"field1\": (float, 1), \"field2\": (int, 3)})"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:73
+#: of numpy.typing:66
 msgid ""
-"Although this is valid NumPy code, the type checker will complain about it, "
+"Although this is valid NumPy code, the type-checker will complain about it, "
 "since its usage is discouraged. Please see : :ref:`Data type objects "
 "<arrays.dtypes>`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:78
+#: of numpy.typing:71
 msgid "Number precision"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:80
+#: of numpy.typing:73
 msgid ""
 "The precision of `numpy.number` subclasses is treated as an invariant "
 "generic parameter (see :class:`~NBitBase`), simplifying the annotating of "
@@ -209,7 +144,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:84
+#: of numpy.typing:77
 msgid ""
 ">>> from typing import TypeVar\n"
 ">>> import numpy as np\n"
@@ -221,15 +156,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:94
-msgid ""
-"Consequently, the likes of `~numpy.float16`, `~numpy.float32` and "
-"`~numpy.float64` are still sub-types of `~numpy.floating`, but, contrary to "
-"runtime, they're not necessarily considered as sub-classes."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:98
+#: of numpy.typing:87
 msgid ""
 "The :class:`~numpy.typing.NBitBase` helper is deprecated and will be  "
 "removed in a future release. Prefer expressing precision relationships via  "
@@ -238,7 +165,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:104
+#: of numpy.typing:93
 msgid ""
 "from typing import TypeVar\n"
 "import numpy as np\n"
@@ -250,13 +177,13 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:114
+#: of numpy.typing:103
 msgid ""
 "or in the case of different input types mapping to different output types:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:116
+#: of numpy.typing:105
 msgid ""
 "from typing import overload\n"
 "import numpy as np\n"
@@ -272,12 +199,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:131
+#: of numpy.typing:120
 msgid "Timedelta64"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:133
+#: of numpy.typing:122
 msgid ""
 "The `~numpy.timedelta64` class is not considered a subclass of "
 "`~numpy.signedinteger`, the former only inheriting from `~numpy.generic` "
@@ -285,31 +212,31 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:138
+#: of numpy.typing:127
 msgid "Record array dtypes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:140
+#: of numpy.typing:129
 msgid ""
 "The dtype of `numpy.recarray`, and the :ref:`routines.array-creation.rec` "
 "functions in general, can be specified in one of two ways:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:143
+#: of numpy.typing:132
 msgid "Directly via the ``dtype`` argument."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:144
+#: of numpy.typing:133
 msgid ""
 "With up to five helper arguments that operate via `numpy.rec.format_parser`: "
 "``formats``, ``names``, ``titles``, ``aligned`` and ``byteorder``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:147
+#: of numpy.typing:136
 msgid ""
 "These two approaches are currently typed as being mutually exclusive, *i.e.* "
 "if ``dtype`` is specified than one may not specify ``formats``. While this "
@@ -318,24 +245,177 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:143
+msgid "Scalar type sizes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:145
+msgid "NumPy's stubs assume a 64-bit platform, and a 32-bit C ``int``:"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:151
+msgid "Scalar types"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:152
+msgid "Type-checkers see"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:153
+msgid "``np.intp``, ``np.int_``, ``np.longlong``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
 #: of numpy.typing:154
-msgid "API"
+msgid "``np.int64``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:155
+msgid "``np.uintp``, ``np.uint``, ``np.ulonglong``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:156
+msgid "``np.uint64``"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
 #: of numpy.typing:157
-msgid "ndarray"
+msgid "``np.long``"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
 #: of numpy.typing:158
+msgid "``np.int64``, or ``np.int32`` on Windows"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:159
+msgid "``np.ulong``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:160
+msgid "``np.uint64``, or ``np.uint32`` on Windows"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:161
+msgid "``np.intc``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:162
+msgid "``np.int32``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:163
+msgid "``np.uintc``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:164
+msgid "``np.uint32``"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:166
+msgid "``np.long`` and ``np.ulong`` depend on `sys.platform`."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:168
+msgid ""
+"On 32-bit platforms, ``np.intp``, ``np.int_``, ``np.long``, and their "
+"unsigned counterparts are 32-bit at runtime. On the rare platforms where C "
+"``int`` isn't 32-bit, ``np.intc`` and ``np.uintc`` have a different size. On "
+"these platforms, the types above are incorrect."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:173
+msgid ""
+"The sizes of `np.longdouble <numpy.longdouble>` and `np.clongdouble "
+"<numpy.clongdouble>` depend on the platform, so they are separate types, not "
+"aliases of other scalar types. ``np.float96``, ``np.float128``, "
+"``np.complex192``, and ``np.complex256`` are aliases of these two types. The "
+"stubs always define all four, but at runtime a platform has at most one of "
+"``np.float96`` and ``np.float128``, and at most one of ``np.complex192`` and "
+"``np.complex256``. For example, x86-64 Linux has ``np.float128`` but not "
+"``np.float96``. On some platforms, such as Windows and arm64 macOS, "
+"``np.longdouble`` is a 64-bit float, like ``np.float64``, and none of the "
+"four aliases exist. Type-checkers still treat ``np.longdouble`` and "
+"``np.float64`` as different types there."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:185
+msgid "Supported type-checkers"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:187
+msgid ""
+"NumPy's stubs follow the `Python typing specification`_, rather than the "
+"behavior of a specific type-checker, and support all modern type-checkers. "
+"No plugins are needed."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:190
+msgid ""
+"Where a type-checker deviates from the typing specification in a way that "
+"would degrade inference, the stubs can contain workarounds, such as a "
+"specific order of overloads, or extra overloads for a specific type-checker. "
+"This explains some unusual overloads in the stubs."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:195
+msgid ""
+"These deviations can also affect your code. For example, if an argument is "
+"(partially) ``Any``, several overloads can match it. If several of these "
+"remain after the specification's filtering steps, and their return types "
+"aren't equivalent, the call is ambiguous (see `overload call evaluation`_). "
+"The specification then requires a result type that is assignable to each of "
+"these return types, such as ``Any``. Some type-checkers pick the first "
+"matching overload instead, so type-checkers can infer different types, "
+"especially for arrays with an unknown dtype. Arrays with a known dtype avoid "
+"most of these differences."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:204
+msgid ""
+"If you find an incorrect type, or type-checkers that disagree about a type, "
+"please `open an issue <https://github.com/numpy/numpy/issues>`__."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:212
+msgid "API"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:215
+msgid "ndarray"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:216
 msgid ""
 "The `numpy.ndarray` class is a `generic type`_ that accepts two type "
 "arguments:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:160
+#: of numpy.typing:218
 msgid ""
 "The type of `numpy.ndarray.shape`, which must be a `tuple` of `int`, e.g. "
 "``tuple[int, int]`` (2-D shape) or ``tuple[()]`` (0-D shape). The default "
@@ -345,7 +425,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:165
+#: of numpy.typing:223
 msgid ""
 "The type of `numpy.ndarray.dtype`, which must be a subtype of `numpy.dtype` "
 "such as ``numpy.dtype[numpy.float64]``. If omitted, it will default to "
@@ -353,7 +433,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:168
+#: of numpy.typing:226
 msgid ""
 ">>> import numpy as np\n"
 "\n"
@@ -362,49 +442,56 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:180
+#: of numpy.typing:238
 msgid ""
 "A `~typing.Union` representing objects that can be coerced into an "
 "`~numpy.ndarray`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:183 numpy.typing:217
+#: of numpy.typing:241 numpy.typing:273
 msgid "Among others this includes the likes of:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:185
+#: of numpy.typing:243
 msgid "Scalars."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:186
+#: of numpy.typing:244
 msgid "(Nested) sequences."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:187
+#: of numpy.typing:245
 msgid "Objects implementing the `~class.__array__` protocol."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:191 numpy.typing:225
+#: of numpy.typing:247 numpy.typing:279
 msgid "See Also"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:193
+#: of numpy.typing:249
 msgid ":term:`array_like`:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:194
+#: of numpy.typing:250
 msgid "Any scalar or sequence that can be interpreted as an ndarray."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:202
+#: of numpy.typing:252 numpy.typing:286 numpy.typing:306 numpy.typing:336
+#: numpy.typing:356 numpy.typing:376 numpy.typing:396 numpy.typing:416
+#: numpy.typing.NBitBase:27
+msgid "Examples"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:258
 msgid ""
 ">>> import numpy as np\n"
 ">>> import numpy.typing as npt\n"
@@ -414,41 +501,41 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:214
+#: of numpy.typing:270
 msgid ""
 "A `~typing.Union` representing objects that can be coerced into a "
 "`~numpy.dtype`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:219
+#: of numpy.typing:275
 msgid ":class:`type` objects."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:220
+#: of numpy.typing:276
 msgid "Character codes or the names of :class:`type` objects."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:221
+#: of numpy.typing:277
 msgid "Objects with the ``.dtype`` attribute."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:228
+#: of numpy.typing:281
 msgid ""
 ":ref:`Specifying and constructing data types <arrays.dtypes.constructing>`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:228
+#: of numpy.typing:282
 msgid ""
 "A comprehensive overview of all objects that can be coerced into data types."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:233
+#: of numpy.typing:287
 msgid ""
 ">>> import numpy as np\n"
 ">>> import numpy.typing as npt\n"
@@ -458,22 +545,19 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:245
+#: of numpy.typing:298
 msgid ""
-"A `np.ndarray[tuple[Any, ...], np.dtype[ScalarT]] <numpy.ndarray>` type "
-"alias :term:`generic <generic type>` w.r.t. its `dtype.type "
-"<numpy.dtype.type>`."
+"A :term:`generic <generic type>` type alias for arrays with a given dtype "
+"and unspecified shape."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:249
-msgid ""
-"Can be used during runtime for typing arrays with a given dtype and "
-"unspecified shape."
+#: of numpy.typing:301
+msgid "type NDArray[ST: generic] = ndarray[tuple[Any, ...], dtype[ST]]"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing:256
+#: of numpy.typing:307
 msgid ""
 ">>> import numpy as np\n"
 ">>> import numpy.typing as npt\n"
@@ -481,7 +565,7 @@ msgid ""
 ">>> print(npt.NDArray)\n"
 "NDArray\n"
 "\n"
-">>> print(npt.NDArray[np.float64])\n"
+">>> print(npt.NDArray[np.float64])  # Fails on Python 3.14+\n"
 "NDArray[numpy.float64]\n"
 "\n"
 ">>> NDArrayInt = npt.NDArray[np.int_]\n"
@@ -489,6 +573,103 @@ msgid ""
 "\n"
 ">>> def func(a: npt.ArrayLike) -> npt.NDArray[Any]:\n"
 "...     return np.array(a)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:327
+msgid "A 0-d `NDArray` generic type alias."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:329
+msgid "type Array0D[ST: generic] = ndarray[tuple[()], dtype[ST]]"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:337
+msgid ""
+">>> import numpy as np\n"
+">>> import numpy.typing as npt\n"
+"\n"
+">>> x: npt.Array0D[np.float64] = np.array(3.14)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:347
+msgid "A 1-d `NDArray` generic type alias."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:349
+msgid "type Array1D[ST: generic] = ndarray[tuple[int], dtype[ST]]"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:357
+msgid ""
+">>> import numpy as np\n"
+">>> import numpy.typing as npt\n"
+"\n"
+">>> t: npt.Array1D[np.float64] = np.linspace(0, 1, 5)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:367
+msgid "A 2-d `NDArray` generic type alias."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:369
+msgid "type Array2D[ST: generic] = ndarray[tuple[int, int], dtype[ST]]"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:377
+msgid ""
+">>> import numpy as np\n"
+">>> import numpy.typing as npt\n"
+"\n"
+">>> m: npt.Array2D[np.float64] = np.eye(3)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:387
+msgid "A 3-d `NDArray` generic type alias."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:389
+msgid "type Array3D[ST: generic] = ndarray[tuple[int, int, int], dtype[ST]]"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:397
+msgid ""
+">>> import numpy as np\n"
+">>> import numpy.typing as npt\n"
+"\n"
+">>> rgb: npt.Array3D[np.uint8] = np.zeros((480, 640, 3), dtype=np.uint8)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:407
+msgid "A 4-d `NDArray` generic type alias."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:409
+msgid ""
+"type Array4D[ST: generic] = ndarray[tuple[int, int, int, int], dtype[ST]]"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
+#: of numpy.typing:417
+msgid ""
+">>> import numpy as np\n"
+">>> import numpy.typing as npt\n"
+"\n"
+">>> rgb_gif: npt.Array4D[np.uint8] = np.zeros((8, 480, 640, 3), "
+"dtype=np.uint8)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
@@ -507,14 +688,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing.NBitBase:11
+#: of numpy.typing.NBitBase:9
 msgid ""
 "Use ``@typing.overload`` or a ``TypeVar`` with a scalar-type as upper bound, "
 "instead."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing.NBitBase:34
+#: of numpy.typing.NBitBase:32
 msgid ""
 "Below is a typical usage example: `NBitBase` is herein used for annotating a "
 "function that takes a float and integer of arbitrary precision as arguments "
@@ -523,7 +704,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/typing/__init__.py:docstring
-#: of numpy.typing.NBitBase:39
+#: of numpy.typing.NBitBase:37
 msgid ""
 ">>> from typing import TYPE_CHECKING\n"
 ">>> import numpy as np\n"

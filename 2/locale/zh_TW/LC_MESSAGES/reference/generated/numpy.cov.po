@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,7 +46,7 @@ msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:17
+#: of numpy.cov:14
 msgid "**m**"
 msgstr ""
 
@@ -64,7 +64,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:21
+#: of numpy.cov:19
 msgid "**y**"
 msgstr "**y**"
 
@@ -81,7 +81,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:27
+#: of numpy.cov:23
 msgid "**rowvar**"
 msgstr ""
 
@@ -99,7 +99,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:33
+#: of numpy.cov:29
 msgid "**bias**"
 msgstr ""
 
@@ -113,7 +113,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:40
+#: of numpy.cov:35
 msgid "**ddof**"
 msgstr ""
 
@@ -132,7 +132,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:44
+#: of numpy.cov:42
 msgid "**fweights**"
 msgstr ""
 
@@ -149,7 +149,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:50
+#: of numpy.cov:46
 msgid "**aweights**"
 msgstr ""
 
@@ -163,7 +163,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:58
+#: of numpy.cov:52
 msgid "**dtype**"
 msgstr "**dtype**"
 
@@ -185,7 +185,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:69
+#: of numpy.cov:60
 msgid "**out**"
 msgstr "**out**"
 
@@ -195,27 +195,27 @@ msgid "ndarray"
 msgstr "ndarray"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:63
+#: of numpy.cov:61
 msgid "The covariance matrix of the variables."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:74
+#: of numpy.cov:72
 msgid ":obj:`corrcoef`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:75
+#: of numpy.cov:73
 msgid "Normalized covariance matrix"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:79
+#: of numpy.cov:77
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:80
+#: of numpy.cov:78
 msgid ""
 "Assume that the observations are in the columns of the observation array `m` "
 "and let ``f = fweights`` and ``a = aweights`` for brevity. The steps to "
@@ -223,7 +223,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:84
+#: of numpy.cov:82
 msgid ""
 ">>> m = np.arange(10, dtype=np.float64)\n"
 ">>> f = np.arange(10) * 2\n"
@@ -237,56 +237,56 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:94
+#: of numpy.cov:92
 msgid ""
 "Note that when ``a == 1``, the normalization factor ``v1 / (v1**2 - ddof * "
 "v2)`` goes over to ``1 / (np.sum(f) - ddof)`` as it should."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:100
+#: of numpy.cov:98
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:107
+#: of numpy.cov:105
 msgid ""
 "Consider two variables, :math:`x_0` and :math:`x_1`, which correlate "
 "perfectly, but in opposite directions:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:115
+#: of numpy.cov:113
 msgid ""
 "Note how :math:`x_0` increases while :math:`x_1` decreases. The covariance "
 "matrix shows this clearly:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:122
+#: of numpy.cov:120
 msgid ""
 "Note that element :math:`C_{0,1}`, which shows the correlation "
 "between :math:`x_0` and :math:`x_1`, is negative."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.cov:125
+#: of numpy.cov:123
 msgid "Further, note how `x` and `y` are combined:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.cov:-1
 msgid ""
-"<div id=\"772a1292-610a-4c11-958c-bdc9a7ffe947\" "
+"<div id=\"4bea3547-de9f-434a-9108-03011d68a1be\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('45e46ff3-1289-4c7f-"
-"a002-0d9f4c7621df','772a1292-610a-4c11-958c-bdc9a7ffe947')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('bf81d1c9-936c-4ea4-9146-"
+"d6daddab6204','4bea3547-de9f-434a-9108-03011d68a1be')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('45e46ff3-1289-4c7f-"
-"a002-0d9f4c7621df','772a1292-610a-4c11-958c-bdc9a7ffe947')\">Open In Tab</"
-"button></div><div id=\"854cf673-1455-4d75-95c9-9a4cbaf134c2\" "
+"onclick=\"window.openInNewTab('bf81d1c9-936c-4ea4-9146-"
+"d6daddab6204','4bea3547-de9f-434a-9108-03011d68a1be')\">Open In Tab</"
+"button></div><div id=\"964a626e-6327-49ff-abb1-9942b5dd021c\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

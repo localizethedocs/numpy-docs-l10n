@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,7 +36,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:8
+#: of numpy.matrix.resize:7
 msgid "**new_shape** : tuple of ints, or `n` ints"
 msgstr ""
 
@@ -51,7 +51,7 @@ msgid "Shape of resized array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:14
+#: of numpy.matrix.resize:10
 msgid "**refcheck**"
 msgstr ""
 
@@ -73,7 +73,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:22
+#: of numpy.matrix.resize:18
 msgid "None"
 msgstr ""
 
@@ -83,43 +83,45 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:29
+#: of numpy.matrix.resize:26
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.matrix.resize:27
-msgid "If `a` does not own its own data or references or views to may exist."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:34
-msgid ":obj:`resize`"
+msgid ""
+"If `a` is read-only, does not own its data, or references or views to it may "
+"exist."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.matrix.resize:35
+msgid ":obj:`resize`"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.matrix.resize:36
 msgid "Return a new array with the specified shape."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:39
+#: of numpy.matrix.resize:40
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:40
+#: of numpy.matrix.resize:41
 msgid "This reallocates space for the data area if necessary."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:42
+#: of numpy.matrix.resize:43
 msgid ""
 "Only contiguous arrays (data elements consecutive in memory) can be resized."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:45
+#: of numpy.matrix.resize:46
 msgid ""
 "Reallocating arrays in-place can often lead to memory fragmentation and "
 "should be avoided. If the goal is to reclaim over-allocated memory, "
@@ -131,14 +133,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:53
+#: of numpy.matrix.resize:54
 msgid ""
 "The purpose of the reference count check is to make sure you do not use this "
 "array as a buffer for another Python object and then reallocate the memory."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:57
+#: of numpy.matrix.resize:58
 msgid ""
 "On Python 3.13 and older, the check allows objects with exactly one "
 "reference to be reallocated in-place. On Python 3.14 and newer, the array "
@@ -146,70 +148,70 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:61
+#: of numpy.matrix.resize:62
 msgid ""
 "If you are sure that you have not shared the memory for this array with "
 "another Python object, then you may safely set `refcheck` to False."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:65
+#: of numpy.matrix.resize:66
 msgid "References"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:66
+#: of numpy.matrix.resize:67
 msgid ""
 "Python 3.14 What's New, https://docs.python.org/3/whatsnew/"
 "3.14.html#whatsnew314-refcount"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:70
+#: of numpy.matrix.resize:71
 msgid "[R69043327a92d-1]_"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:73
+#: of numpy.matrix.resize:74
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:78
+#: of numpy.matrix.resize:79
 msgid ""
 "Shrinking an array: array is flattened (in the order that the data are "
 "stored in memory), resized, and reshaped:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:95
+#: of numpy.matrix.resize:96
 msgid ""
 "Enlarging an array: as above, but missing entries are filled with zeros:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:103
+#: of numpy.matrix.resize:104
 msgid "Referencing an array prevents resizing..."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.matrix.resize:111
+#: of numpy.matrix.resize:113
 msgid "Unless `refcheck` is False:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.matrix.resize:-1
 msgid ""
-"<div id=\"8a04bdc1-e540-485f-8da4-91c65701337f\" "
+"<div id=\"79bb574f-e234-417c-a724-a90e567bd742\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('0286cff4-"
-"b7eb-4736-9ef3-3c819dbdb3a0','8a04bdc1-e540-485f-8da4-91c65701337f')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('0286cff4-"
-"b7eb-4736-9ef3-3c819dbdb3a0','8a04bdc1-e540-485f-8da4-91c65701337f')\">Open "
-"In Tab</button></div><div id=\"89686a9b-771b-45cc-bd48-f1155a366fc5\" "
+"onclick=\"window.tryExamplesHideIframe('099ad7c5-17a6-425e-"
+"bba8-061b115d4420','79bb574f-e234-417c-a724-a90e567bd742')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('099ad7c5-17a6-425e-"
+"bba8-061b115d4420','79bb574f-e234-417c-a724-a90e567bd742')\">Open In Tab</"
+"button></div><div id=\"dbae12b5-68c4-43a3-a9d0-c33472b18ea5\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

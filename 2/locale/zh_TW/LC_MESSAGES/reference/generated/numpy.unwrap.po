@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -50,7 +50,7 @@ msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:16
+#: of numpy.unwrap:15
 msgid "**p**"
 msgstr "**p**"
 
@@ -65,7 +65,7 @@ msgid "Input array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:22
+#: of numpy.unwrap:18
 msgid "**discont**"
 msgstr ""
 
@@ -83,7 +83,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:25
+#: of numpy.unwrap:24
 msgid "**axis**"
 msgstr "**axis**"
 
@@ -98,8 +98,13 @@ msgid "Axis along which unwrap will operate, default is the last axis."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:33
+#: of numpy.unwrap:27
 msgid "**period**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.unwrap:-1
+msgid "float or int, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -114,7 +119,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:44
+#: of numpy.unwrap:35
 msgid "**out**"
 msgstr "**out**"
 
@@ -124,22 +129,36 @@ msgid "ndarray"
 msgstr "ndarray"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:38
-msgid "Output array."
+#: of numpy.unwrap:36
+msgid ""
+"Output array. Its dtype is ``numpy.result_type(p, period)``. In particular "
+"an integer array unwrapped with an integer `period` keeps its integer dtype, "
+"while any float `period` (including the default ``2 pi``) produces a "
+"floating-point result."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:49
+#: of numpy.unwrap:50
 msgid ":obj:`rad2deg`, :obj:`deg2rad`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.unwrap:52
+msgid ":obj:`numpy.ma.unwrap`"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.unwrap:53
+msgid "Mask-aware equivalent for masked arrays."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.unwrap:57
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:54
+#: of numpy.unwrap:58
 msgid ""
 "If the discontinuity in `p` is smaller than ``period/2``, but larger than "
 "`discont`, no unwrapping is done because taking the complement would only "
@@ -147,7 +166,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:60
+#: of numpy.unwrap:62
+msgid ""
+"This function does not work properly with masked arrays, use "
+"`numpy.ma.unwrap` instead."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.unwrap:67
 msgid "Examples"
 msgstr "範例"
 
@@ -162,23 +188,23 @@ msgid "Plot `w` and `u`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:104
+#: of numpy.unwrap:111
 msgid ""
-"<div id=\"5dc9c003-037d-43c1-80de-6c6e8eea5fdc\" "
+"<div id=\"7cfc7830-d30b-463d-a015-4b6a8b7a4d19\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('fabab302-8325-42be-"
-"be1d-0705b5acf704','5dc9c003-037d-43c1-80de-6c6e8eea5fdc')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('2513b3c7-8b77-430d-b683-"
+"edef285371a6','7cfc7830-d30b-463d-a015-4b6a8b7a4d19')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('fabab302-8325-42be-"
-"be1d-0705b5acf704','5dc9c003-037d-43c1-80de-6c6e8eea5fdc')\">Open In Tab</"
-"button></div><div id=\"9f06e164-2e7b-47aa-a477-e360f406eee8\" "
+"onclick=\"window.openInNewTab('2513b3c7-8b77-430d-b683-"
+"edef285371a6','7cfc7830-d30b-463d-a015-4b6a8b7a4d19')\">Open In Tab</"
+"button></div><div id=\"a2fe9040-1424-4fc8-918b-54558385dc7c\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.unwrap:104
+#: of numpy.unwrap:111
 msgid ""
 "<script>document.addEventListener(\"DOMContentLoaded\", function() "
 "{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"

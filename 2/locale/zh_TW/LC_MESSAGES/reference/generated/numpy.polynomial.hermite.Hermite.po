@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -40,7 +40,7 @@ msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:12
+#: of numpy.polynomial.hermite.Hermite:10
 msgid "**coef**"
 msgstr ""
 
@@ -52,12 +52,17 @@ msgstr "array_like"
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
 #: of numpy.polynomial.hermite.Hermite:11
 msgid ""
-"Hermite coefficients in order of increasing degree, i.e, ``(1, 2, 3)`` gives "
-"``1*H_0(x) + 2*H_1(x) + 3*H_2(x)``."
+"Hermite coefficients in order of increasing degree, i.e., ``(1, 2, 3)`` "
+"gives ``1*H_0(x) + 2*H_1(x) + 3*H_2(x)`` when `domain` and `window` are "
+"equal, which is the default. Otherwise, the coefficients are with respect to "
+"the variable obtained by mapping ``x`` from `domain` to `window`. "
+"``p.convert()`` returns an equivalent series with the default `domain` and "
+"`window`, whose coefficients are with respect to ``x``. Note that the "
+"conversion generally loses precision."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:17
+#: of numpy.polynomial.hermite.Hermite:20
 msgid "**domain**"
 msgstr "**domain**"
 
@@ -67,7 +72,7 @@ msgid "(2,) array_like, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:15
+#: of numpy.polynomial.hermite.Hermite:21
 msgid ""
 "Domain to use. The interval ``[domain[0], domain[1]]`` is mapped to the "
 "interval ``[window[0], window[1]]`` by shifting and scaling. The default "
@@ -75,17 +80,17 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:20
+#: of numpy.polynomial.hermite.Hermite:25
 msgid "**window**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:20
+#: of numpy.polynomial.hermite.Hermite:26
 msgid "Window, see `domain` for its use. The default value is [-1., 1.]."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:27 numpy.polynomial.hermite.Hermite:32
+#: of numpy.polynomial.hermite.Hermite:28 numpy.polynomial.hermite.Hermite:37
 msgid "**symbol**"
 msgstr ""
 
@@ -95,7 +100,7 @@ msgid "str, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:23
+#: of numpy.polynomial.hermite.Hermite:29
 msgid ""
 "Symbol used to represent the independent variable in string representations "
 "of the polynomial expression, e.g. for printing. The symbol must be a valid "
@@ -108,24 +113,24 @@ msgid "Attributes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:35
+#: of numpy.polynomial.hermite.Hermite:41
 msgid "Methods"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`__call__ <numpy.polynomial.hermite.Hermite.__call__>`\\ \\(arg\\)"
 msgstr ""
 ":py:obj:`__call__ <numpy.polynomial.hermite.Hermite.__call__>`\\ \\(arg\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Call self as a function."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`basis <numpy.polynomial.hermite.Hermite.basis>`\\ \\(deg\\[\\, "
 "domain\\, window\\, symbol\\]\\)"
@@ -134,12 +139,12 @@ msgstr ""
 "domain\\, window\\, symbol\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Series basis polynomial of degree `deg`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`cast <numpy.polynomial.hermite.Hermite.cast>`\\ \\(series\\[\\, "
 "domain\\, window\\]\\)"
@@ -148,12 +153,12 @@ msgstr ""
 "domain\\, window\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Convert series to series of this class."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`convert <numpy.polynomial.hermite.Hermite.convert>`\\ \\(\\"
 "[domain\\, kind\\, window\\]\\)"
@@ -162,54 +167,54 @@ msgstr ""
 "[domain\\, kind\\, window\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Convert series to a different kind and/or domain and/or window."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ":py:obj:`copy <numpy.polynomial.hermite.Hermite.copy>`\\ \\(\\)"
 msgstr ":py:obj:`copy <numpy.polynomial.hermite.Hermite.copy>`\\ \\(\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Return a copy."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ":py:obj:`cutdeg <numpy.polynomial.hermite.Hermite.cutdeg>`\\ \\(deg\\)"
 msgstr ":py:obj:`cutdeg <numpy.polynomial.hermite.Hermite.cutdeg>`\\ \\(deg\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Truncate series to the given degree."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ":py:obj:`degree <numpy.polynomial.hermite.Hermite.degree>`\\ \\(\\)"
 msgstr ":py:obj:`degree <numpy.polynomial.hermite.Hermite.degree>`\\ \\(\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "The degree of the series."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`deriv <numpy.polynomial.hermite.Hermite.deriv>`\\ \\(\\[m\\]\\)"
 msgstr ""
 ":py:obj:`deriv <numpy.polynomial.hermite.Hermite.deriv>`\\ \\(\\[m\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Differentiate."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`fit <numpy.polynomial.hermite.Hermite.fit>`\\ \\(x\\, y\\, deg\\"
 "[\\, domain\\, rcond\\, full\\, w\\, ...\\]\\)"
@@ -218,12 +223,12 @@ msgstr ""
 "[\\, domain\\, rcond\\, full\\, w\\, ...\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Least squares fit to data."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`fromroots <numpy.polynomial.hermite.Hermite.fromroots>`\\ \\(roots\\"
 "[\\, domain\\, window\\, symbol\\]\\)"
@@ -232,12 +237,12 @@ msgstr ""
 "[\\, domain\\, window\\, symbol\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Return series instance that has the specified roots."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`has_samecoef <numpy.polynomial.hermite.Hermite.has_samecoef>`\\ \\"
 "(other\\)"
@@ -246,12 +251,12 @@ msgstr ""
 "(other\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Check if coefficients match."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`has_samedomain <numpy.polynomial.hermite.Hermite.has_samedomain>`\\ "
 "\\(other\\)"
@@ -260,12 +265,12 @@ msgstr ""
 "\\(other\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Check if domains match."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`has_sametype <numpy.polynomial.hermite.Hermite.has_sametype>`\\ \\"
 "(other\\)"
@@ -274,12 +279,12 @@ msgstr ""
 "(other\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Check if types match."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`has_samewindow <numpy.polynomial.hermite.Hermite.has_samewindow>`\\ "
 "\\(other\\)"
@@ -288,12 +293,12 @@ msgstr ""
 "\\(other\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Check if windows match."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`identity <numpy.polynomial.hermite.Hermite.identity>`\\ \\(\\"
 "[domain\\, window\\, symbol\\]\\)"
@@ -302,12 +307,12 @@ msgstr ""
 "[domain\\, window\\, symbol\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Identity function."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`integ <numpy.polynomial.hermite.Hermite.integ>`\\ \\(\\[m\\, k\\, "
 "lbnd\\]\\)"
@@ -316,12 +321,12 @@ msgstr ""
 "lbnd\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Integrate."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`linspace <numpy.polynomial.hermite.Hermite.linspace>`\\ \\(\\[n\\, "
 "domain\\]\\)"
@@ -330,51 +335,51 @@ msgstr ""
 "domain\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Return x, y values at equally spaced points in domain."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ":py:obj:`mapparms <numpy.polynomial.hermite.Hermite.mapparms>`\\ \\(\\)"
 msgstr ""
 ":py:obj:`mapparms <numpy.polynomial.hermite.Hermite.mapparms>`\\ \\(\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Return the mapping parameters."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ":py:obj:`roots <numpy.polynomial.hermite.Hermite.roots>`\\ \\(\\)"
 msgstr ":py:obj:`roots <numpy.polynomial.hermite.Hermite.roots>`\\ \\(\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Return the roots of the series polynomial."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`trim <numpy.polynomial.hermite.Hermite.trim>`\\ \\(\\[tol\\]\\)"
 msgstr ""
 ":py:obj:`trim <numpy.polynomial.hermite.Hermite.trim>`\\ \\(\\[tol\\]\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Remove trailing coefficients"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid ""
 ":py:obj:`truncate <numpy.polynomial.hermite.Hermite.truncate>`\\ \\(size\\)"
 msgstr ""
 ":py:obj:`truncate <numpy.polynomial.hermite.Hermite.truncate>`\\ \\(size\\)"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/polynomial/hermite.py:docstring
-#: of numpy.polynomial.hermite.Hermite:71:<autosummary>:1
+#: of numpy.polynomial.hermite.Hermite:77:<autosummary>:1
 msgid "Truncate series to length `size`."
 msgstr ""

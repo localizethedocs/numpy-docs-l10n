@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,7 +72,7 @@ msgstr ""
 #: ../../../../TESTS.rst:35
 msgid ""
 ">>> import numpy\n"
-">>> numpy.test(label='slow')"
+">>> numpy.test(label='full')"
 msgstr ""
 
 #: ../../../../TESTS.rst:38
@@ -362,7 +362,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
-#: of numpy.testing._private.extbuild.build_and_import_extension:9
+#: of numpy.testing._private.extbuild.build_and_import_extension:8
 msgid "**functions**"
 msgstr ""
 
@@ -377,7 +377,7 @@ msgid "Each fragment is a sequence of func_name, calling convention, snippet."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
-#: of numpy.testing._private.extbuild.build_and_import_extension:13
+#: of numpy.testing._private.extbuild.build_and_import_extension:11
 msgid "**prologue**"
 msgstr ""
 
@@ -393,7 +393,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
-#: of numpy.testing._private.extbuild.build_and_import_extension:16
+#: of numpy.testing._private.extbuild.build_and_import_extension:15
 msgid "**build_dir**"
 msgstr ""
 
@@ -408,7 +408,7 @@ msgid "Where to build the module, usually a temporary directory"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
-#: of numpy.testing._private.extbuild.build_and_import_extension:19
+#: of numpy.testing._private.extbuild.build_and_import_extension:18
 msgid "**include_dirs**"
 msgstr ""
 
@@ -423,7 +423,7 @@ msgid "Extra directories to find include files when compiling"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
-#: of numpy.testing._private.extbuild.build_and_import_extension:24
+#: of numpy.testing._private.extbuild.build_and_import_extension:21
 msgid "**more_init**"
 msgstr ""
 
@@ -438,7 +438,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
-#: of numpy.testing._private.extbuild.build_and_import_extension:38
+#: of numpy.testing._private.extbuild.build_and_import_extension:28
 msgid "out: module"
 msgstr ""
 
@@ -455,16 +455,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
 #: of numpy.testing._private.extbuild.build_and_import_extension:-1
 msgid ""
-"<div id=\"83fcd918-0993-44f5-8f97-5cb1c5b68647\" "
+"<div id=\"91932702-65c4-4292-9367-27ad009412b7\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('64304979-f4b5-4f9d-851e-"
-"ce28081dca2e','83fcd918-0993-44f5-8f97-5cb1c5b68647')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('f5c7868b-7747-4874-"
+"a3f0-972a9d9d8058','91932702-65c4-4292-9367-27ad009412b7')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('64304979-f4b5-4f9d-851e-"
-"ce28081dca2e','83fcd918-0993-44f5-8f97-5cb1c5b68647')\">Open In Tab</"
-"button></div><div id=\"26fa48b1-c828-478a-a2db-4b639a68edca\" "
+"onclick=\"window.openInNewTab('f5c7868b-7747-4874-"
+"a3f0-972a9d9d8058','91932702-65c4-4292-9367-27ad009412b7')\">Open In Tab</"
+"button></div><div id=\"067cf6c0-abd9-4753-a7e2-c43bdac72a59\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -492,7 +492,7 @@ msgid ""
 "import pytest\n"
 "\n"
 "@pytest.mark.slow\n"
-"def test_big(self):\n"
+"def test_big():\n"
 "    print('Big, slow test')"
 msgstr ""
 
@@ -502,10 +502,10 @@ msgstr ""
 
 #: ../../../../TESTS.rst:226
 msgid ""
-"class test_zzz:\n"
+"class TestZzz:\n"
 "    @pytest.mark.slow\n"
 "    def test_simple(self):\n"
-"        assert_(zzz() == 'Hello from zzz')"
+"        assert zzz() == 'Hello from zzz'"
 msgstr ""
 
 #: ../../../../TESTS.rst:232
@@ -795,11 +795,23 @@ msgid ""
 "each failure, and better-than-naive-random techniques for triggering bugs."
 msgstr ""
 
-#: ../../../../TESTS.rst:415
+#: ../../../../TESTS.rst:414
+msgid ""
+"Note that ``hypothesis`` is an *optional* test dependency: it is not "
+"required to run the test suite, and Hypothesis-based tests are skipped when "
+"it is not installed. When adding a new Hypothesis-based test, import the "
+"``given``, ``settings`` and strategy helpers from "
+"``numpy.testing._private.hypothesis_helpers`` instead of ``hypothesis`` "
+"directly, and mark the test with ``@pytest.mark.skipif(not HAS_HYPOTHESIS, "
+"reason=\"hypothesis is not installed\")`` so it is skipped rather than "
+"failing to collect when Hypothesis is absent."
+msgstr ""
+
+#: ../../../../TESTS.rst:424
 msgid "Writing thread-safe tests"
 msgstr ""
 
-#: ../../../../TESTS.rst:417
+#: ../../../../TESTS.rst:426
 msgid ""
 "Writing thread-safe tests may require some trial-and-error. Generally you "
 "should follow the guidelines stated so far, especially when it comes to "
@@ -809,55 +821,61 @@ msgid ""
 "run into."
 msgstr ""
 
-#: ../../../../TESTS.rst:423
+#: ../../../../TESTS.rst:432
 msgid ""
-"Using ``pytest.mark.parametrize`` may occasionally cause thread-safety "
-"issues. To fix this, you can use ``copy()``::"
+"When running tests in multiple threads, parameter values passed by "
+"``pytest.mark.parametrize`` are shared between threads. If a test modifies a "
+"mutable parameter, such as a NumPy array, copy it before modifying it::"
 msgstr ""
 
-#: ../../../../TESTS.rst:426
+#: ../../../../TESTS.rst:436
 msgid ""
-"@pytest.mark.parametrize('dimensionality', [3, 10, 25])\n"
-"@pytest.mark.parametrize('dtype', [np.float32, np.float64])\n"
-"def test_solve(dimensionality, dtype):\n"
-"    dimen = dimensionality.copy()\n"
-"    d = dtype.copy()\n"
-"    # use these copied variables instead\n"
-"    ..."
+"@pytest.mark.parametrize('array', [\n"
+"    np.array([3, 1, 2]),\n"
+"    np.array([2, 3, 1]),\n"
+"])\n"
+"def test_sort(array):\n"
+"    array = array.copy()\n"
+"    array.sort()\n"
+"    np.testing.assert_array_equal(array, [1, 2, 3])"
 msgstr ""
 
-#: ../../../../TESTS.rst:434
+#: ../../../../TESTS.rst:445
+msgid "Immutable parameters, such as integers, do not need to be copied."
+msgstr ""
+
+#: ../../../../TESTS.rst:447
 msgid ""
 "If you are testing something that is inherently thread-unsafe, you can label "
 "your test with ``pytest.mark.thread_unsafe`` so that it will run under a "
 "single thread and not cause test failures::"
 msgstr ""
 
-#: ../../../../TESTS.rst:438
+#: ../../../../TESTS.rst:451
 msgid ""
 "@pytest.mark.thread_unsafe(reason=\"reason this test is thread-unsafe\")\n"
 "def test_thread_unsafe():\n"
 "  ..."
 msgstr ""
 
-#: ../../../../TESTS.rst:442
+#: ../../../../TESTS.rst:455
 msgid "Some examples of what should be labeled as thread-unsafe:"
 msgstr ""
 
-#: ../../../../TESTS.rst:444
+#: ../../../../TESTS.rst:457
 msgid "Usage of ``sys.stdout`` and ``sys.stderr``"
 msgstr ""
 
-#: ../../../../TESTS.rst:445
+#: ../../../../TESTS.rst:458
 msgid ""
 "Mutation of global data, like docstrings, modules, garbage collectors, etc."
 msgstr ""
 
-#: ../../../../TESTS.rst:446
+#: ../../../../TESTS.rst:459
 msgid "Tests that require a lot of memory, since they could cause crashes."
 msgstr ""
 
-#: ../../../../TESTS.rst:448
+#: ../../../../TESTS.rst:461
 msgid ""
 "Additionally, some ``pytest`` fixtures are thread-unsafe, such as "
 "``monkeypatch`` and ``capsys``. However, ``pytest-run-parallel`` will "
@@ -865,7 +883,7 @@ msgid ""
 "fixtures have been patched to be thread-safe, like ``tmp_path``."
 msgstr ""
 
-#: ../../../../TESTS.rst:454
+#: ../../../../TESTS.rst:467
 msgid "Documentation for ``numpy.test``"
 msgstr ""
 
@@ -895,7 +913,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.test:16 numpy.test:30
+#: of numpy.test:15 numpy.test:20
 msgid "**module_name**"
 msgstr ""
 

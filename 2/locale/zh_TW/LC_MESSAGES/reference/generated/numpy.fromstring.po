@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,7 +32,7 @@ msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:8
+#: of numpy.fromstring:7
 msgid "**string**"
 msgstr ""
 
@@ -47,7 +47,7 @@ msgid "A string containing the data."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:13
+#: of numpy.fromstring:10
 msgid "**dtype**"
 msgstr "**dtype**"
 
@@ -59,13 +59,12 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.fromstring:11
 msgid ""
-"The data type of the array; default: `numpy.float64`.  For binary input "
-"data, the data must be in exactly this format. Most builtin numeric types "
-"are supported and extension types may be supported."
+"The data type of the array; default: `numpy.float64`. Most builtin numeric "
+"types are supported and extension types may be supported."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:18
+#: of numpy.fromstring:14
 msgid "**count**"
 msgstr ""
 
@@ -75,42 +74,33 @@ msgid "int, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:16
+#: of numpy.fromstring:15
 msgid ""
 "Read this number of `dtype` elements from the data.  If this is negative "
 "(the default), the count will be determined from the length of the data."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:31
+#: of numpy.fromstring:19
 msgid "**sep**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:-1
-msgid "str, optional"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:21
+#: of numpy.fromstring:20
 msgid ""
 "The string separating numbers in the data; extra whitespace between elements "
-"is also ignored."
+"is also ignored. This cannot be an empty string."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:24
+#: of numpy.fromstring:23
 msgid ""
-"Passing ``sep=''``, the default, is deprecated since it will trigger the "
-"deprecated binary mode of this function. This mode interprets `string` as "
-"binary bytes, rather than ASCII text with decimal numbers, an operation "
-"which is better spelt ``frombuffer(string, dtype, count)``. If `string` "
-"contains unicode text, the binary mode of `fromstring` will first encode it "
-"into bytes using utf-8, which will not produce sane results."
+"Binary mode (``sep=''`` or omitted), which interpreted `string` as raw "
+"bytes, was removed. Use `frombuffer` instead to read raw bytes."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:42
+#: of numpy.fromstring:27
 msgid "**like**"
 msgstr ""
 
@@ -120,7 +110,7 @@ msgid "array_like, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:34
+#: of numpy.fromstring:28
 msgid ""
 "Reference object to allow the creation of arrays which are not NumPy arrays. "
 "If an array-like passed in as ``like`` supports the ``__array_function__`` "
@@ -134,7 +124,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:50
+#: of numpy.fromstring:38
 msgid "**arr**"
 msgstr ""
 
@@ -144,7 +134,7 @@ msgid "ndarray"
 msgstr "ndarray"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:47
+#: of numpy.fromstring:39
 msgid "The constructed array."
 msgstr ""
 
@@ -154,40 +144,38 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:58
+#: of numpy.fromstring:46
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:55
-msgid ""
-"If the string is not the correct size to satisfy the requested `dtype` and "
-"`count`."
+#: of numpy.fromstring:47
+msgid "If `sep` is omitted or is empty."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:63
+#: of numpy.fromstring:54
 msgid ":obj:`frombuffer`, :obj:`fromfile`, :obj:`fromiter`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:69
+#: of numpy.fromstring:60
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.fromstring:-1
 msgid ""
-"<div id=\"5148db8a-eab1-4594-b18c-ed9f737614ff\" "
+"<div id=\"24f6c8f1-5b18-4cb9-9882-cece32a41ca5\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('5f294a84-9bae-4ac3-a9bf-"
-"b14e9f221574','5148db8a-eab1-4594-b18c-ed9f737614ff')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('131085ca-ae5a-450f-aed7-"
+"b8529e346b22','24f6c8f1-5b18-4cb9-9882-cece32a41ca5')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('5f294a84-9bae-4ac3-a9bf-"
-"b14e9f221574','5148db8a-eab1-4594-b18c-ed9f737614ff')\">Open In Tab</"
-"button></div><div id=\"c4c25420-6f48-4d36-a222-9e68a22b9105\" "
+"onclick=\"window.openInNewTab('131085ca-ae5a-450f-aed7-"
+"b8529e346b22','24f6c8f1-5b18-4cb9-9882-cece32a41ca5')\">Open In Tab</"
+"button></div><div id=\"ae373e69-7770-46b1-af0a-8c8ecb9c25a0\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

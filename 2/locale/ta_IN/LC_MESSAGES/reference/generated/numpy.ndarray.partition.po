@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,12 +28,13 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.partition:2
 msgid ""
-"Partially sorts the elements in the array in such a way that the value of "
-"the element in k-th position is in the position it would be in a sorted "
-"array. In the output array, all elements smaller than the k-th element are "
-"located to the left of this element and all equal or greater are located to "
-"its right. The ordering of the elements in the two partitions on the either "
-"side of the k-th element in the output array is undefined."
+"Partially sorts the array in such a way that the value of the element in the "
+"k-th position is in the position it would be in a sorted array. In the "
+"output array, all elements that would be to the left of the k-th element in "
+"a sorted array are located to the left of this element and all that would be "
+"to the right are located to its right. The ordering of the elements in the "
+"two partitions on the either side of the k-th element in the output array is "
+"undefined."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -42,7 +43,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:21
+#: of numpy.ndarray.partition:12
 msgid "**kth**"
 msgstr ""
 
@@ -54,16 +55,18 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.partition:13
 msgid ""
-"Element index to partition by. The kth element value will be in its final "
-"sorted position and all smaller elements will be moved before it and all "
-"equal or greater elements behind it. The order of all elements in the "
-"partitions is undefined. If provided with a sequence of kth it will "
-"partition all elements indexed by kth of them into their sorted position at "
-"once."
+"Element index to partition by. The k-th value of the array will be in the "
+"position it would be in a sorted array, all elements that are less than this "
+"element (or greater if `descending` is True) will be moved before it, and "
+"all elements that are greater than or equal to this element (or less than or "
+"equal if `descending` is True) will be moved after it. The order of all "
+"elements within each partition is undefined. If provided with a sequence of "
+"k-th it will partition all elements indexed by k-th of them into their "
+"sorted position at once."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:20
+#: of numpy.ndarray.partition:22
 msgid "Passing booleans as index is deprecated."
 msgstr ""
 
@@ -78,14 +81,14 @@ msgid "int, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:24
+#: of numpy.ndarray.partition:26
 msgid ""
 "Axis along which to sort. Default is -1, which means sort along the last "
 "axis."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:28
+#: of numpy.ndarray.partition:29
 msgid "**kind**"
 msgstr ""
 
@@ -95,12 +98,14 @@ msgid "{'introselect'}, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:28
-msgid "Selection algorithm. Default is 'introselect'."
+#: of numpy.ndarray.partition:30
+msgid ""
+"NumPy currently offers only one selection algorithm, 'introselect', and this "
+"parameter provides no additional functionality. Default is ``None``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:44
+#: of numpy.ndarray.partition:34
 msgid "**order**"
 msgstr ""
 
@@ -110,7 +115,7 @@ msgid "str or list of str, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:31
+#: of numpy.ndarray.partition:35
 msgid ""
 "When `a` is an array with fields defined, this argument specifies which "
 "fields to compare first, second, etc. A single field can be specified as a "
@@ -120,63 +125,82 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:49
+#: of numpy.ndarray.partition:41
+msgid "**descending**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ndarray.partition:-1
+msgid "bool, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ndarray.partition:42
+msgid ""
+"Sort order. If ``True``, the array will be partitioned in descending order. "
+"If ``False`` or ``None``, the array will be partitioned in ascending order. "
+"Values that are NaN are partitioned towards the end of the array regardless "
+"of order. Default: ``None``."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ndarray.partition:61
 msgid ":obj:`numpy.partition`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:50
+#: of numpy.ndarray.partition:62
 msgid "Return a partitioned copy of an array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:51
+#: of numpy.ndarray.partition:63
 msgid ":obj:`argpartition`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:52
+#: of numpy.ndarray.partition:64
 msgid "Indirect partition."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:53
+#: of numpy.ndarray.partition:65
 msgid ":obj:`sort`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:54
+#: of numpy.ndarray.partition:66
 msgid "Full sort."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:58
+#: of numpy.ndarray.partition:70
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:59
+#: of numpy.ndarray.partition:71
 msgid "See ``np.partition`` for notes on the different algorithms."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ndarray.partition:63
+#: of numpy.ndarray.partition:75
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ndarray.partition:-1
 msgid ""
-"<div id=\"24c1f914-ecb9-4aab-a576-cd8c32c6112c\" "
+"<div id=\"1e0b7aed-75e4-4f1e-901d-c3e8697bebcc\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('b84f05a3-"
-"e702-4fc9-9f72-4258cfcf8887','24c1f914-ecb9-4aab-a576-cd8c32c6112c')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('b84f05a3-"
-"e702-4fc9-9f72-4258cfcf8887','24c1f914-ecb9-4aab-a576-cd8c32c6112c')\">Open "
-"In Tab</button></div><div id=\"3385556c-882c-4954-aec1-1d0338ce9eac\" "
+"onclick=\"window.tryExamplesHideIframe('79121418-af4d-4912-9143-"
+"a9bd144b0262','1e0b7aed-75e4-4f1e-901d-c3e8697bebcc')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('79121418-af4d-4912-9143-"
+"a9bd144b0262','1e0b7aed-75e4-4f1e-901d-c3e8697bebcc')\">Open In Tab</"
+"button></div><div id=\"bdb9003a-df27-4467-9661-ae1aa32ee627\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
