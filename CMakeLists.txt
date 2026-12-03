@@ -5,6 +5,23 @@ cmake_minimum_required(VERSION 3.25)
 project(numpy-docs-l10n NONE)
 
 #[============================================================[
+# Environment Variables.
+#]============================================================]
+
+set(ENV_LANG              "en_US.UTF-8")
+set(ENV_LANGUAGE          "en_US")
+set(ENV_PYTHONNOUSERSITE  "1")
+
+#[============================================================[
+# CMP<NNNN> Defaults.
+#]============================================================]
+
+if (POLICY CMP0144)
+    cmake_policy(SET CMP0144 NEW)
+    cmake_policy(GET CMP0144 CMAKE_POLICY_DEFAULT_CMP0144)
+endif()
+
+#[============================================================[
 # Cache Variables.
 #]============================================================]
 
@@ -354,6 +371,12 @@ configure_file(
 # Print Information.
 #]============================================================]
 
+message(STATUS "---------- Environment Variables ----------")
+message(STATUS "ENV_LANG                        = ${ENV_LANG}")
+message(STATUS "ENV_LANGUAGE                    = ${ENV_LANGUAGE}")
+message(STATUS "ENV_PYTHONNOUSERSITE            = ${ENV_PYTHONNOUSERSITE}")
+message(STATUS "---------- CMP<NNNN> Defaults ----------")
+message(STATUS "CMAKE_POLICY_DEFAULT_CMP0144    = ${CMAKE_POLICY_DEFAULT_CMP0144}")
 message(STATUS "---------- Cache Variables ----------")
 message(STATUS "LANGUAGE                        = ${LANGUAGE}")
 message(STATUS "LANGUAGE_SOURCE                 = ${LANGUAGE_SOURCE}")
@@ -446,15 +469,17 @@ string(REPLACE ";" "\\\\;" LANGUAGE_LIST "${LANGUAGE_LIST}")
 #]============================================================]
 
 set(SCRIPT_MODE_ENV
-    LANG=en_US.UTF-8
-    LANGUAGE=en_US
-    PYTHONNOUSERSITE=1)
+    LANG=${ENV_LANG}
+    LANGUAGE=${ENV_LANGUAGE}
+    PYTHONNOUSERSITE=${ENV_PYTHONNOUSERSITE})
 
 #[============================================================[
 # Cache variables passed to script mode.
 #]============================================================]
 
 set(SCRIPT_MODE_CACHE
+    # [CMP<NNNN> Defaults]
+    -D CMAKE_POLICY_DEFAULT_CMP0144=${CMAKE_POLICY_DEFAULT_CMP0144}
     # [Cache Variables]
     -D LANGUAGE=${LANGUAGE}
     -D LANGUAGE_SOURCE=${LANGUAGE_SOURCE}
