@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -59,13 +59,12 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.fromstring:11
 msgid ""
-"The data type of the array; default: `numpy.float64`.  For binary input "
-"data, the data must be in exactly this format. Most builtin numeric types "
-"are supported and extension types may be supported."
+"The data type of the array; default: `numpy.float64`. Most builtin numeric "
+"types are supported and extension types may be supported."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:15
+#: of numpy.fromstring:14
 msgid "**count**"
 msgstr ""
 
@@ -75,42 +74,33 @@ msgid "int, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:16
+#: of numpy.fromstring:15
 msgid ""
 "Read this number of `dtype` elements from the data.  If this is negative "
 "(the default), the count will be determined from the length of the data."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:20
+#: of numpy.fromstring:19
 msgid "**sep**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:-1
-msgid "str, optional"
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:21
+#: of numpy.fromstring:20
 msgid ""
 "The string separating numbers in the data; extra whitespace between elements "
-"is also ignored."
+"is also ignored. This cannot be an empty string."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:24
+#: of numpy.fromstring:23
 msgid ""
-"Passing ``sep=''``, the default, is deprecated since it will trigger the "
-"deprecated binary mode of this function. This mode interprets `string` as "
-"binary bytes, rather than ASCII text with decimal numbers, an operation "
-"which is better spelt ``frombuffer(string, dtype, count)``. If `string` "
-"contains unicode text, the binary mode of `fromstring` will first encode it "
-"into bytes using utf-8, which will not produce sane results."
+"Binary mode (``sep=''`` or omitted), which interpreted `string` as raw "
+"bytes, was removed. Use `frombuffer` instead to read raw bytes."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:33
+#: of numpy.fromstring:27
 msgid "**like**"
 msgstr ""
 
@@ -120,7 +110,7 @@ msgid "array_like, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:34
+#: of numpy.fromstring:28
 msgid ""
 "Reference object to allow the creation of arrays which are not NumPy arrays. "
 "If an array-like passed in as ``like`` supports the ``__array_function__`` "
@@ -134,7 +124,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:46
+#: of numpy.fromstring:38
 msgid "**arr**"
 msgstr ""
 
@@ -144,7 +134,7 @@ msgid "ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:47
+#: of numpy.fromstring:39
 msgid "The constructed array."
 msgstr ""
 
@@ -154,44 +144,44 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:54
+#: of numpy.fromstring:46
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:55
-msgid ""
-"If the string is not the correct size to satisfy the requested `dtype` and "
-"`count`."
+#: of numpy.fromstring:47
+msgid "If `sep` is omitted or is empty."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:63
+#: of numpy.fromstring:54
 msgid ":obj:`frombuffer`, :obj:`fromfile`, :obj:`fromiter`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.fromstring:69
+#: of numpy.fromstring:60
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.fromstring:-1
 msgid ""
-"<div id=\"93349f3d-8a0a-4806-8397-4656159183f7\" "
+"<div id=\"70164a15-bc39-45c6-a69d-3ffa4e58a162\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('dbd47498-3bad-4216-8cd3-1419baae19ff','93349f3d-8a0a-4806-8397-4656159183f7')\">Go "
-"Back</button><button class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('dbd47498-3bad-4216-8cd3-1419baae19ff','93349f3d-8a0a-4806-8397-4656159183f7')\">Open "
-"In Tab</button></div><div id=\"42bb9232-ea74-4744-b464-3237fabbe101\" "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('1928faa5-075e-42a0-960f-"
+"f9db00756bbf','70164a15-bc39-45c6-a69d-3ffa4e58a162')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('1928faa5-075e-42a0-960f-"
+"f9db00756bbf','70164a15-bc39-45c6-a69d-3ffa4e58a162')\">Open In Tab</"
+"button></div><div id=\"f74a6e8b-cf0b-4bf6-95b6-c77662b82abd\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.fromstring:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""

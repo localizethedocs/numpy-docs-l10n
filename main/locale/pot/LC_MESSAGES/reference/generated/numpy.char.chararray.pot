@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,7 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:2
-msgid "Provides a convenient view on arrays of string and unicode values."
+msgid "Provides a convenient view on arrays of ``str_`` or ``bytes_`` values."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -38,15 +38,15 @@ msgstr ""
 msgid ""
 "The `chararray` class exists for backwards compatibility with Numarray, it "
 "is not recommended for new development. Starting from numpy 1.4, if one "
-"needs arrays of strings, it is recommended to use arrays of `dtype` `~numpy."
-"object_`, `~numpy.bytes_` or `~numpy.str_`, and use the free functions in "
-"the `numpy.char` module for fast vectorized string operations."
+"needs arrays of strings, it is recommended to use arrays of `dtype` "
+"`~numpy.object_`, `~numpy.str_` or `~numpy.bytes_`, and use the free "
+"functions in the `numpy.char` module for fast vectorized string operations."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:16
 msgid ""
-"Versus a NumPy array of dtype `~numpy.bytes_` or `~numpy.str_`, this class "
+"Versus a NumPy array of dtype `~numpy.str_` or `~numpy.bytes_`, this class "
 "adds the following functionality:"
 msgstr ""
 
@@ -72,8 +72,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:28
 msgid ""
-"chararrays should be created using `numpy.char.array` or `numpy.char."
-"asarray`, rather than this constructor directly."
+"chararrays should be created using `numpy.char.array` or "
+"`numpy.char.asarray`, rather than this constructor directly."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -133,8 +133,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:46
 msgid ""
-"Are the array elements of type unicode (True) or string (False). Default is "
-"False."
+"Are the array elements of type ``str_`` (True) or ``bytes_`` (False). "
+"Default is False."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -413,8 +413,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`count <numpy.char.chararray.count>`\\ \\(sub\\[\\, start\\, "
-"end\\]\\)"
+":py:obj:`count <numpy.char.chararray.count>`\\ \\(sub\\[\\, start\\, end\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -427,8 +427,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`decode <numpy.char.chararray.decode>`\\ \\(\\[encoding\\, "
-"errors\\]\\)"
+":py:obj:`decode <numpy.char.chararray.decode>`\\ \\(\\[encoding\\, errors\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -459,8 +459,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`encode <numpy.char.chararray.encode>`\\ \\(\\[encoding\\, "
-"errors\\]\\)"
+":py:obj:`encode <numpy.char.chararray.encode>`\\ \\(\\[encoding\\, errors\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -531,8 +531,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`getfield <numpy.char.chararray.getfield>`\\ \\(dtype\\[\\, "
-"offset\\]\\)"
+":py:obj:`getfield <numpy.char.chararray.getfield>`\\ \\(dtype\\[\\, offset\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -543,8 +543,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`index <numpy.char.chararray.index>`\\ \\(sub\\[\\, start\\, "
-"end\\]\\)"
+":py:obj:`index <numpy.char.chararray.index>`\\ \\(sub\\[\\, start\\, end\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -731,8 +731,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`put <numpy.char.chararray.put>`\\ \\(indices\\, values\\[\\, "
-"mode\\]\\)"
+":py:obj:`put <numpy.char.chararray.put>`\\ \\(indices\\, values\\[\\, mode\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -798,8 +798,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`rfind <numpy.char.chararray.rfind>`\\ \\(sub\\[\\, start\\, "
-"end\\]\\)"
+":py:obj:`rfind <numpy.char.chararray.rfind>`\\ \\(sub\\[\\, start\\, end\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -813,8 +813,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:195:<autosummary>:1
 msgid ""
-":py:obj:`rindex <numpy.char.chararray.rindex>`\\ \\(sub\\[\\, start\\, "
-"end\\]\\)"
+":py:obj:`rindex <numpy.char.chararray.rindex>`\\ \\(sub\\[\\, start\\, end\\]"
+"\\)"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
@@ -1105,22 +1105,22 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:-1
 msgid ""
-"<div id=\"bd80ed2b-e115-4e58-af59-a2c667a39f4c\" "
+"<div id=\"0597048f-a1a4-4bf5-b866-a0895c1c1f37\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('9fd76b8a-3383-4621-bd95-8b6e3d21101c','bd80ed2b-"
-"e115-4e58-af59-a2c667a39f4c')\">Go Back</button><button "
-"class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('9fd76b8a-3383-4621-bd95-8b6e3d21101c','bd80ed2b-e115-4e58-af59-"
-"a2c667a39f4c')\">Open In Tab</button></div><div id=\"d50523a5-"
-"af97-4db6-86dd-917df49bdbc5\" "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('d8b9a1a1-87e1-48f5-8745-00046b9b27c2','0597048f-"
+"a1a4-4bf5-b866-a0895c1c1f37')\">Go Back</button><button "
+"class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('d8b9a1a1-87e1-48f5-8745-00046b9b27c2','0597048f-"
+"a1a4-4bf5-b866-a0895c1c1f37')\">Open In Tab</button></div><div id=\"bbc4e9e0-"
+"ac57-4f36-8b7d-d45becbaaa2b\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/char/__init__.py:docstring
 #: of numpy.char.chararray:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""
