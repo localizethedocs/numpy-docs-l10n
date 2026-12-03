@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -94,7 +94,7 @@ msgid ""
 "user, in order of use:"
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:50
+#: ../../../f2py/windows/index.rst:45
 msgid "Classic Intel Compilers (commercial)"
 msgstr ""
 
@@ -110,7 +110,7 @@ msgid ""
 "building off of MSVC."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:54
+#: ../../../f2py/windows/index.rst:52
 msgid "MSYS2 (FOSS)"
 msgstr ""
 
@@ -120,7 +120,7 @@ msgid ""
 "toolchains can be used to natively build Windows programs."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:58
+#: ../../../f2py/windows/index.rst:56
 msgid "Windows Subsystem for Linux"
 msgstr ""
 
@@ -130,7 +130,7 @@ msgid ""
 "Windows applications, but is significantly more complicated."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:61
+#: ../../../f2py/windows/index.rst:60
 msgid "Conda"
 msgstr ""
 
@@ -140,7 +140,7 @@ msgid ""
 "channel."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:66
+#: ../../../f2py/windows/index.rst:63
 msgid "PGI Compilers (commercial)"
 msgstr ""
 
@@ -151,7 +151,7 @@ msgid ""
 "Windows support`_."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:71
+#: ../../../f2py/windows/index.rst:68
 msgid "Cygwin (FOSS)"
 msgstr ""
 
@@ -163,7 +163,7 @@ msgid ""
 "required."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:75
+#: ../../../f2py/windows/index.rst:73
 msgid "Intel oneAPI"
 msgstr ""
 
@@ -173,7 +173,7 @@ msgid ""
 "used for native compilation. Licensing requirements can be onerous."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:80
+#: ../../../f2py/windows/index.rst:77
 msgid "Classic Flang (FOSS)"
 msgstr ""
 
@@ -184,7 +184,7 @@ msgid ""
 "natively. `LLVM Flang`_ does not support Windows yet (30-01-2022)."
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:85
+#: ../../../f2py/windows/index.rst:82
 msgid "LFortran (FOSS)"
 msgstr ""
 
@@ -216,7 +216,7 @@ msgstr ""
 msgid "The shell environment is assumed to be `Powershell 7.x`_"
 msgstr ""
 
-#: ../../../f2py/windows/index.rst:96
+#: ../../../f2py/windows/index.rst:95
 msgid "Python 3.10 from `the Microsoft Store`_ and this can be tested with"
 msgstr ""
 
@@ -338,13 +338,13 @@ msgstr ""
 msgid ""
 "{\n"
 "\"name\": \"Developer PowerShell for VS 2019\",\n"
-"\"commandline\": \"powershell.exe -noe -c \\\"$vsPath = (Join-Path ${env:"
-"ProgramFiles(x86)} -ChildPath 'Microsoft Visual Studio\\\\2019\\"
+"\"commandline\": \"powershell.exe -noe -c \\\"$vsPath = (Join-Path $"
+"{env:ProgramFiles(x86)} -ChildPath 'Microsoft Visual Studio\\\\2019\\"
 "\\BuildTools'); Import-Module (Join-Path $vsPath 'Common7\\\\Tools\\"
 "\\Microsoft.VisualStudio.DevShell.dll'); Enter-VsDevShell -VsInstallPath "
 "$vsPath -SkipAutomaticLocation\\\"\",\n"
-"\"icon\": \"ms-appx:///ProfileIcons/{61c54bbd-c2c6-5271-96e7-009a87ff44bf}."
-"png\"\n"
+"\"icon\": \"ms-appx:///ProfileIcons/{61c54bbd-"
+"c2c6-5271-96e7-009a87ff44bf}.png\"\n"
 "}"
 msgstr ""
 
@@ -358,16 +358,16 @@ msgid ""
 " # or\n"
 " $vsPath = (Join-Path ${env:ProgramFiles(x86)} -ChildPath 'Microsoft Visual "
 "Studio\\\\2019\\\\BuildTools');\n"
-" Import-Module (Join-Path $vsPath 'Common7\\\\Tools\\\\Microsoft."
-"VisualStudio.DevShell.dll');\n"
+" Import-Module (Join-Path $vsPath 'Common7\\\\Tools\\"
+"\\Microsoft.VisualStudio.DevShell.dll');\n"
 " Enter-VsDevShell -VsInstallPath $vsPath -SkipAutomaticLocation\n"
 " **********************************************************************\n"
 " ** Visual Studio 2019 Developer PowerShell v16.11.9\n"
 " ** Copyright (c) 2021 Microsoft Corporation\n"
 " **********************************************************************\n"
 " cd $HOME\n"
-" echo \"#include<stdio.h>\" > blah.cpp; echo 'int main(){printf(\"Hi\");"
-"return 1;}' >> blah.cpp\n"
+" echo \"#include<stdio.h>\" > blah.cpp; echo 'int main()"
+"{printf(\"Hi\");return 1;}' >> blah.cpp\n"
 " cl blah.cpp\n"
 ".\\blah.exe\n"
 " # Hi\n"
@@ -393,6 +393,7 @@ msgstr ""
 
 #: ../../../f2py/windows/index.rst:182
 msgid ""
-"$Env:Path += \";$env:LOCALAPPDATA\\packages\\pythonsoftwarefoundation."
-"python.3.10_qbz5n2kfra8p0\\localcache\\local-packages\\python310\\scripts\""
+"$Env:Path += \";"
+"$env:LOCALAPPDATA\\packages\\pythonsoftwarefoundation.python.3.10_qbz5n2kfra8p0\\localcache\\local-"
+"packages\\python310\\scripts\""
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-30 09:13+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,10 +35,10 @@ msgstr ""
 #: ../../../reference/c-api/dtype.rst:19
 msgid ""
 "The names for the types in c code follows c naming conventions more closely. "
-"The Python names for these types follow Python conventions.  Thus, :c:data:"
-"`NPY_FLOAT` picks up a 32-bit float in C, but :class:`numpy.float64` in "
-"Python corresponds to a 64-bit double. The bit-width names can be used in "
-"both Python and C for clarity."
+"The Python names for these types follow Python conventions.  "
+"Thus, :c:data:`NPY_FLOAT` picks up a 32-bit float in C, "
+"but :class:`numpy.float64` in Python corresponds to a 64-bit double. The bit-"
+"width names can be used in both Python and C for clarity."
 msgstr ""
 
 #: ../../../reference/c-api/dtype.rst:28
@@ -170,9 +170,9 @@ msgstr ""
 #: ../../../reference/c-api/dtype.rst:154
 msgid ""
 "The enumeration value for UTF-8 variable-width strings. Note that this dtype "
-"holds an array of references, with string data stored outside of the array "
-"buffer. Use the C API for working with numpy variable-width static strings "
-"to access the string data in each array entry."
+"stores opaque packed strings in the array buffer. Use the C API for working "
+"with numpy variable-width static strings to access the string data in each "
+"array entry."
 msgstr ""
 
 #: ../../../reference/c-api/dtype.rst:160
@@ -220,9 +220,9 @@ msgstr ""
 
 #: ../../../reference/c-api/dtype.rst:198
 msgid ""
-"The enumeration value of the type used for masks, such as with the :c:data:"
-"`NPY_ITER_ARRAYMASK` iterator flag. This is equivalent to :c:data:"
-"`NPY_UINT8`."
+"The enumeration value of the type used for masks, such as with "
+"the :c:data:`NPY_ITER_ARRAYMASK` iterator flag. This is equivalent "
+"to :c:data:`NPY_UINT8`."
 msgstr ""
 
 #: ../../../reference/c-api/dtype.rst:204
@@ -306,7 +306,7 @@ msgstr ""
 msgid "Max and min values for integers"
 msgstr ""
 
-#: ../../../reference/c-api/dtype.rst:265
+#: ../../../reference/c-api/dtype.rst:261
 msgid "``NPY_MAX_INT{bits}``, ``NPY_MAX_UINT{bits}``, ``NPY_MIN_INT{bits}``"
 msgstr ""
 
@@ -318,7 +318,7 @@ msgid ""
 "128-bit and 256-bit integers are rare)."
 msgstr ""
 
-#: ../../../reference/c-api/dtype.rst:269
+#: ../../../reference/c-api/dtype.rst:267
 msgid "``NPY_MIN_{type}``"
 msgstr ""
 
@@ -328,7 +328,7 @@ msgid ""
 "**LONGLONG**, **INTP**"
 msgstr ""
 
-#: ../../../reference/c-api/dtype.rst:275
+#: ../../../reference/c-api/dtype.rst:271
 msgid "``NPY_MAX_{type}``"
 msgstr ""
 

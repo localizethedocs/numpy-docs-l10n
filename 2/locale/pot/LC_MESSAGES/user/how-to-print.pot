@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-30 09:13+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,8 +38,8 @@ msgstr ""
 #: ../../../user/how-to-print.rst:17
 msgid ""
 "Use :func:`numpy.set_printoptions` to change printing options for the entire "
-"runtime session. To inspect current print settings, use :func:`numpy."
-"get_printoptions`:"
+"runtime session. To inspect current print settings, "
+"use :func:`numpy.get_printoptions`:"
 msgstr ""
 
 #: ../../../user/how-to-print.rst:23
@@ -58,8 +58,8 @@ msgstr ""
 
 #: ../../../user/how-to-print.rst:42
 msgid ""
-"All keywords that apply to :func:`numpy.set_printoptions` also apply to :"
-"func:`numpy.printoptions`."
+"All keywords that apply to :func:`numpy.set_printoptions` also apply "
+"to :func:`numpy.printoptions`."
 msgstr ""
 
 #: ../../../user/how-to-print.rst:46
@@ -75,58 +75,60 @@ msgstr ""
 #: ../../../user/how-to-print.rst:56
 msgid ""
 "The ``floatmode`` option determines how the ``precision`` setting is "
-"interpreted. By default, ``floatmode=maxprec_equal`` displays values with "
-"the minimal number of digits needed to uniquely represent them, using the "
-"same number of digits across all elements. If you want to show exactly the "
-"same number of digits specified by ``precision``, use ``floatmode=fixed``:"
+"interpreted. By default, ``floatmode=maxprec`` prints at most ``precision`` "
+"fractional digits, but uses fewer for any element that can be uniquely "
+"represented with fewer digits. ``floatmode=maxprec_equal`` does the same, "
+"but uses the same number of digits for every element. If you want to show "
+"exactly the same number of digits specified by ``precision``, use "
+"``floatmode=fixed``:"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:68
+#: ../../../user/how-to-print.rst:69
 msgid "Changing how `nan` and `inf` are displayed"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:70
+#: ../../../user/how-to-print.rst:71
 msgid ""
 "By default, `numpy.nan` is displayed as `nan` and `numpy.inf` is displayed "
 "as `inf`. You can override these representations using the ``nanstr`` and "
 "``infstr`` options:"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:80
+#: ../../../user/how-to-print.rst:81
 msgid "Controlling scientific notations"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:82
+#: ../../../user/how-to-print.rst:83
 msgid "By default, NumPy uses scientific notation when:"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:84
+#: ../../../user/how-to-print.rst:85
 msgid "The absolute value of the smallest number is less than ``1e-4``, or"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:85
+#: ../../../user/how-to-print.rst:86
 msgid ""
 "The ratio of the largest to the smallest absolute value is greater than "
 "``1e3``"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:91
+#: ../../../user/how-to-print.rst:92
 msgid ""
 "To suppress scientific notation and always use fixed-point notation, set "
 "``suppress=True``:"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:101
+#: ../../../user/how-to-print.rst:102
 msgid "Applying custom formatting functions"
 msgstr ""
 
-#: ../../../user/how-to-print.rst:103
+#: ../../../user/how-to-print.rst:104
 msgid ""
 "You can apply custom formatting functions to specific or all data types "
 "using ``formatter`` keyword. See :func:`numpy.set_printoptions` for more "
 "details on supported format keys."
 msgstr ""
 
-#: ../../../user/how-to-print.rst:106
+#: ../../../user/how-to-print.rst:107
 msgid "For example, to format `datetime64` values with a custom function:"
 msgstr ""

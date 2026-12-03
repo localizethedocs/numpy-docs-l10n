@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -31,8 +31,8 @@ msgstr ""
 msgid ""
 "This forms part of the old polynomial API. Since version 1.4, the new "
 "polynomial API defined in `numpy.polynomial` is preferred. A summary of the "
-"differences can be found in the :doc:`transition guide </reference/routines."
-"polynomials>`."
+"differences can be found in the :doc:`transition guide </reference/"
+"routines.polynomials>`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -49,7 +49,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.polydiv:17
+#: of numpy.polydiv:16
 msgid "**u**"
 msgstr ""
 
@@ -64,7 +64,7 @@ msgid "Dividend polynomial's coefficients."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.polydiv:22
+#: of numpy.polydiv:19
 msgid "**v**"
 msgstr ""
 
@@ -79,7 +79,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.polydiv:27
+#: of numpy.polydiv:26
 msgid "**q**"
 msgstr ""
 
@@ -94,7 +94,7 @@ msgid "Coefficients, including those equal to zero, of the quotient."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.polydiv:36
+#: of numpy.polydiv:29
 msgid "**r**"
 msgstr ""
 
@@ -105,9 +105,7 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.polydiv:41
-msgid ""
-":obj:`poly`, :obj:`polyadd`, :obj:`polyder`, :obj:`polydiv`, :obj:"
-"`polyfit`, :obj:`polyint`, :obj:`polymul`, :obj:`polysub`"
+msgid ":obj:`poly`, :obj:`polyadd`, :obj:`polyder`, :obj:`polydiv`, :obj:`polyfit`, :obj:`polyint`, :obj:`polymul`, :obj:`polysub`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -125,40 +123,58 @@ msgstr ""
 msgid ""
 "Both `u` and `v` must be 0-d or 1-d (ndim = 0 or 1), but `u.ndim` need not "
 "equal `v.ndim`. In other words, all four possible combinations - ``u.ndim = "
-"v.ndim = 0``, ``u.ndim = v.ndim = 1``, ``u.ndim = 1, v.ndim = 0``, and ``u."
-"ndim = 0, v.ndim = 1`` - work."
+"v.ndim = 0``, ``u.ndim = v.ndim = 1``, ``u.ndim = 1, v.ndim = 0``, and "
+"``u.ndim = 0, v.ndim = 1`` - work."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.polydiv:55
+#: of numpy.polydiv:53
+msgid ""
+"Coefficients are in descending degree order. Remove leading zeros from the "
+"divisor's coefficient array before calling this function. A zero first "
+"coefficient causes a division by zero."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.polydiv:59
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.polydiv:60
+#: of numpy.polydiv:64
 msgid ""
 "\\frac{3x^2 + 5x + 2}{2x + 1} = 1.5x + 1.75, remainder 0.25\n"
 "\n"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.polydiv:73
+msgid ""
+"To divide :math:`x^2 + 2x + 1` by :math:`0x^2 + x + 1` without trimming the "
+"divisor's leading zero yourself, "
+"use :func:`numpy.polynomial.polynomial.polydiv`. It takes coefficients in "
+"ascending degree order, so the zero goes at the end:"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.polydiv:-1
 msgid ""
-"<div id=\"c4ef9880-c3f1-4152-82cf-086bc1a22531\" "
+"<div id=\"0219b77b-df74-4e0f-82fc-859877e93542\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('ac8672d2-bfe6-4447-92ea-635db9cea889','c4ef9880-"
-"c3f1-4152-82cf-086bc1a22531')\">Go Back</button><button "
-"class=\"try_examples_button\" onclick=\"window.openInNewTab('ac8672d2-"
-"bfe6-4447-92ea-635db9cea889','c4ef9880-c3f1-4152-82cf-086bc1a22531')\">Open "
-"In Tab</button></div><div id=\"58463175-ef24-4cbc-bc83-44a2d32e9831\" "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('9059a1f5-1c05-4b3c-"
+"be92-23b6fa08694d','0219b77b-df74-4e0f-82fc-859877e93542')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('9059a1f5-1c05-4b3c-"
+"be92-23b6fa08694d','0219b77b-df74-4e0f-82fc-859877e93542')\">Open In Tab</"
+"button></div><div id=\"61691264-2af2-4c6d-bc03-b81fc64d2a9c\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.polydiv:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""

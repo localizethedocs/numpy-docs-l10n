@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-15 13:57+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -37,7 +37,7 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: ../../../../docstring of numpy.random.BitGenerator.state:23
+#: ../../../../docstring of numpy.random.BitGenerator.state:11
 msgid "**state**"
 msgstr ""
 
@@ -48,5 +48,7 @@ msgstr ""
 #: ../../../../docstring of numpy.random.BitGenerator.state:12
 msgid ""
 "Dictionary containing the information required to describe the state of the "
-"PRNG"
+"PRNG. The returned dictionary must be a new object, not a view of the "
+"generator's internal state: later changes to the generator must not affect "
+"it, and modifying it must not affect the generator."
 msgstr ""

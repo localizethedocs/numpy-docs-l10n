@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,7 +32,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:8
+#: of numpy.append:7
 msgid "**arr**"
 msgstr ""
 
@@ -47,7 +47,7 @@ msgid "Values are appended to a copy of this array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:14
+#: of numpy.append:10
 msgid "**values**"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:20
+#: of numpy.append:16
 msgid "**axis**"
 msgstr ""
 
@@ -82,7 +82,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:33
+#: of numpy.append:24
 msgid "**append**"
 msgstr ""
 
@@ -120,17 +120,32 @@ msgid "Delete elements from an array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:47
+#: of numpy.append:45
+msgid "Notes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.append:46
+msgid ""
+"When ``axis=None``, Python numeric scalars currently promote as if converted "
+"to arrays. A future release will use the scalar promotion rules of "
+"``np.concatenate((arr, values), axis=None)``. Call `concatenate` directly to "
+"use the future behavior, or pass its ``dtype=`` argument to choose the "
+"result dtype explicitly."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.append:55
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:56
+#: of numpy.append:64
 msgid "When `axis` is specified, `values` must have the correct shape."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.append:77
+#: of numpy.append:85
 msgid ""
 "Default dtype for empty ndarrays is `float64` thus making the output of "
 "dtype `float64` when appended with dtype `int64`"
@@ -139,20 +154,22 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.append:-1
 msgid ""
-"<div id=\"dddeb1a5-5731-4cca-9fb3-9543e0225ba2\" "
+"<div id=\"251138cc-fc7a-482c-b559-62dcc75aedfa\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('45141aad-988f-431b-98f7-45f71c30047b','dddeb1a5-5731-4cca-9fb3-9543e0225ba2')\">Go "
-"Back</button><button class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('45141aad-988f-431b-98f7-45f71c30047b','dddeb1a5-5731-4cca-9fb3-9543e0225ba2')\">Open "
-"In Tab</button></div><div id=\"8858c443-8e8e-4ab3-a5ed-b034eed8d930\" "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('1a820212-636b-4419-912a-"
+"ac9993c5ebbc','251138cc-fc7a-482c-b559-62dcc75aedfa')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('1a820212-636b-4419-912a-"
+"ac9993c5ebbc','251138cc-fc7a-482c-b559-62dcc75aedfa')\">Open In Tab</"
+"button></div><div id=\"98b56e8d-1250-455e-b3bf-6e5c398bff37\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.append:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""

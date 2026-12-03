@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,7 +42,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:16
+#: of numpy.load:12
 msgid "**file**"
 msgstr ""
 
@@ -60,7 +60,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:24
+#: of numpy.load:18
 msgid "**mmap_mode**"
 msgstr ""
 
@@ -72,15 +72,15 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.load:19
 msgid ""
-"If not None, then memory-map the file, using the given mode (see `numpy."
-"memmap` for a detailed description of the modes).  A memory-mapped array is "
-"kept on disk. However, it can be accessed and sliced like any ndarray.  "
-"Memory mapping is especially useful for accessing small fragments of large "
-"files without reading the entire file into memory."
+"If not None, then memory-map the file, using the given mode (see "
+"`numpy.memmap` for a detailed description of the modes).  A memory-mapped "
+"array is kept on disk. However, it can be accessed and sliced like any "
+"ndarray.  Memory mapping is especially useful for accessing small fragments "
+"of large files without reading the entire file into memory."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:30
+#: of numpy.load:26
 msgid "**allow_pickle**"
 msgstr ""
 
@@ -99,7 +99,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:36
+#: of numpy.load:32
 msgid "**fix_imports**"
 msgstr ""
 
@@ -112,7 +112,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:43
+#: of numpy.load:38
 msgid "**encoding**"
 msgstr ""
 
@@ -131,7 +131,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:52
+#: of numpy.load:45
 msgid "**max_header_size**"
 msgstr ""
 
@@ -144,10 +144,10 @@ msgstr ""
 #: of numpy.load:46
 msgid ""
 "Maximum allowed size of the header.  Large headers may not be safe to load "
-"securely and thus require explicitly passing a larger value. See :py:func:"
-"`ast.literal_eval()` for details. This option is ignored when `allow_pickle` "
-"is passed.  In that case the file is by definition trusted and the limit is "
-"unnecessary."
+"securely and thus require explicitly passing a larger value. "
+"See :py:func:`ast.literal_eval()` for details. This option is ignored when "
+"`allow_pickle` is passed.  In that case the file is by definition trusted "
+"and the limit is unnecessary."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -156,7 +156,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:61
+#: of numpy.load:56
 msgid "**result**"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:66
+#: of numpy.load:65
 msgid "OSError"
 msgstr ""
 
@@ -188,7 +188,7 @@ msgid "If the input file does not exist or cannot be read."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:69
+#: of numpy.load:68
 msgid "UnpicklingError"
 msgstr ""
 
@@ -198,7 +198,7 @@ msgid "If ``allow_pickle=True``, but the file cannot be loaded as a pickle."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:72
+#: of numpy.load:71
 msgid "ValueError"
 msgstr ""
 
@@ -208,7 +208,7 @@ msgid "The file contains an object array, but ``allow_pickle=False`` given."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:78
+#: of numpy.load:74
 msgid "EOFError"
 msgstr ""
 
@@ -272,39 +272,46 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.load:99
 msgid ""
+"If the file is a ``.npz`` file, then arrays are read lazily on key access, "
+"so the file should not be modified before then."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.load:101
+msgid ""
 "If the file is a ``.npz`` file, the returned value supports the context "
 "manager protocol in a similar fashion to the open function::"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:102
+#: of numpy.load:104
 msgid ""
 "with load('foo.npz') as data:\n"
 "    a = data['a']"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:105
+#: of numpy.load:107
 msgid "The underlying file descriptor is closed when exiting the 'with' block."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:110
+#: of numpy.load:112
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:117
+#: of numpy.load:119
 msgid "Store data to disk, and load it again:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:124
+#: of numpy.load:126
 msgid "Store compressed data to disk, and load it again:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.load:137
+#: of numpy.load:139
 msgid ""
 "Mem-map the stored array, and then access the second row directly from disk:"
 msgstr ""
@@ -312,22 +319,22 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.load:-1
 msgid ""
-"<div id=\"af6be5b7-cb34-42d4-8d8f-390add573fed\" "
+"<div id=\"deeafad2-4290-4670-8348-a7dcc9cc9a54\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('42bfeafb-5d24-4803-b25c-a05d958726f9','af6be5b7-"
-"cb34-42d4-8d8f-390add573fed')\">Go Back</button><button "
-"class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('42bfeafb-5d24-4803-b25c-a05d958726f9','af6be5b7-"
-"cb34-42d4-8d8f-390add573fed')\">Open In Tab</button></div><div "
-"id=\"a91e4c38-1de2-4189-89e0-a0706f979f72\" "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('4adc34bb-da79-408d-"
+"b48e-60855d359a64','deeafad2-4290-4670-8348-a7dcc9cc9a54')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('4adc34bb-da79-408d-"
+"b48e-60855d359a64','deeafad2-4290-4670-8348-a7dcc9cc9a54')\">Open In Tab</"
+"button></div><div id=\"37d9fb5a-ff4e-4bcc-9497-1753b0cdced5\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.load:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""

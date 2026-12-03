@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-30 09:13+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -38,8 +38,8 @@ msgstr ""
 
 #: ../../../building/blas_lapack.rst:19
 msgid ""
-"$ python -m pip install . -Csetup-args=-Dblas-order=openblas,mkl,blis -"
-"Csetup-args=-Dlapack-order=openblas,mkl,lapack"
+"$ python -m pip install . -Csetup-args=-Dblas-order=openblas,mkl,blis "
+"-Csetup-args=-Dlapack-order=openblas,mkl,lapack"
 msgstr ""
 
 #: ../../../building/blas_lapack.rst:21
@@ -83,7 +83,7 @@ msgstr ""
 #: ../../../building/blas_lapack.rst:47
 msgid ""
 "$ # for a development build\n"
-"$ spin build -C-Dblas=blas -C-Dlapack=lapack\n"
+"$ spin build -- -Dblas=blas -Dlapack=lapack\n"
 "\n"
 "$ # to build and install a wheel\n"
 "$ python -m build -Csetup-args=-Dblas=blas -Csetup-args=-Dlapack=lapack\n"

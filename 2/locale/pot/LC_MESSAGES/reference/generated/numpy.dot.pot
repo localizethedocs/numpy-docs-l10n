@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:34+0000\n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -36,8 +36,8 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.dot:7
 msgid ""
-"If both `a` and `b` are 2-D arrays, it is matrix multiplication, but using :"
-"func:`matmul` or ``a @ b`` is preferred."
+"If both `a` and `b` are 2-D arrays, it is matrix multiplication, but "
+"using :func:`matmul` or ``a @ b`` is preferred."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -68,6 +68,15 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.dot:23
+msgid ""
+"Calling `dot` when `a` has 2 or more dimensions and `b` has more than 2 "
+"dimensions is deprecated and will eventually raise an error, because the "
+"leading dimensions of `b` end up in the middle of the result. Use "
+"``tensordot(a, b, axes=[-1, -2])`` instead."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.dot:29
 msgid "It uses an optimized BLAS library when possible (see `numpy.linalg`)."
 msgstr ""
 
@@ -77,7 +86,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:28
+#: of numpy.dot:33
 msgid "**a**"
 msgstr ""
 
@@ -87,22 +96,22 @@ msgid "array_like"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:28
+#: of numpy.dot:34
 msgid "First argument."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:31
+#: of numpy.dot:36
 msgid "**b**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:31
+#: of numpy.dot:37
 msgid "Second argument."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:41
+#: of numpy.dot:39
 msgid "**out**"
 msgstr ""
 
@@ -112,7 +121,7 @@ msgid "ndarray, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:34
+#: of numpy.dot:40
 msgid ""
 "Output argument. This must have the exact kind that would be returned if it "
 "was not used. In particular, it must have the right type, must be C-"
@@ -127,7 +136,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:52
+#: of numpy.dot:51
 msgid "**output**"
 msgstr ""
 
@@ -137,7 +146,7 @@ msgid "ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:46
+#: of numpy.dot:52
 msgid ""
 "Returns the dot product of `a` and `b`.  If `a` and `b` are both scalars or "
 "both 1-D arrays then a scalar is returned; otherwise an array is returned. "
@@ -150,111 +159,111 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:60
+#: of numpy.dot:62
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:57
+#: of numpy.dot:63
 msgid ""
 "If the last dimension of `a` is not the same size as the second-to-last "
 "dimension of `b`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:65
+#: of numpy.dot:71
 msgid ":obj:`vdot`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:66
+#: of numpy.dot:72
 msgid "Complex-conjugating dot product."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:67
+#: of numpy.dot:73
 msgid ":obj:`vecdot`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:68
+#: of numpy.dot:74
 msgid "Vector dot product of two arrays."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:69
+#: of numpy.dot:75
 msgid ":obj:`tensordot`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:70
+#: of numpy.dot:76
 msgid "Sum products over arbitrary axes."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:71
+#: of numpy.dot:77
 msgid ":obj:`einsum`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:72
+#: of numpy.dot:78
 msgid "Einstein summation convention."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:73
+#: of numpy.dot:79
 msgid ":obj:`matmul`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:74
+#: of numpy.dot:80
 msgid "'@' operator as method with out parameter."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:75
+#: of numpy.dot:81
 msgid ":obj:`linalg.multi_dot`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:76
+#: of numpy.dot:82
 msgid "Chained dot product."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:82
+#: of numpy.dot:88
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:91
+#: of numpy.dot:97
 msgid "Neither argument is complex-conjugated:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.dot:96
+#: of numpy.dot:102
 msgid "For 2-D arrays it is the matrix product:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.dot:-1
 msgid ""
-"<div id=\"29e6bb94-abea-4eba-b66a-5ed09f34a480\" "
+"<div id=\"255d06ac-9037-4cc8-ba26-f00ba0a05956\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
-"class=\"try_examples_button\" onclick=\"window."
-"tryExamplesHideIframe('8d476bc6-4887-4875-9308-14018cca6d1d','29e6bb94-"
-"abea-4eba-b66a-5ed09f34a480')\">Go Back</button><button "
-"class=\"try_examples_button\" onclick=\"window."
-"openInNewTab('8d476bc6-4887-4875-9308-14018cca6d1d','29e6bb94-abea-4eba-"
-"b66a-5ed09f34a480')\">Open In Tab</button></div><div "
-"id=\"dfe52b8b-0a26-47ce-86fd-0ad9e7465dfc\" "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('5415f26e-b9f5-4e55-8490-"
+"ab636dcf1fb7','255d06ac-9037-4cc8-ba26-f00ba0a05956')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('5415f26e-b9f5-4e55-8490-"
+"ab636dcf1fb7','255d06ac-9037-4cc8-ba26-f00ba0a05956')\">Open In Tab</"
+"button></div><div id=\"f0c0ec5e-5453-4dbe-85f8-210dc4ec9678\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.dot:-1
 msgid ""
-"<script>document.addEventListener(\"DOMContentLoaded\", function() {window."
-"loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""
