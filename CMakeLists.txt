@@ -199,11 +199,11 @@ get_members_of_json_object(
 # Validate the VERSION cache variable.
 # - For "main":
 #   - Set VERSION_TYPE    to "branch"
-#   - Set BRANCH_NAME     to "master"
+#   - Set BRANCH_NAME     to "main"
 # - For "[MAJOR]":
-#   - Set VERSION_TYPE    to "tag"
-#   - Set TAG_PATTERN     to "^v([MAJOR])\\.([0-9]+)\\.([0-9]+)$"
-#   - Set TAG_SUFFIX      to "rc"
+#   - Set VERSION_TYPE    to "branch"
+#   - Set BRANCH_PATTERN  to "^maintenance/([MAJOR])\\.([0-9]+)\\.(x)$"
+#   - Set BRANCH_NAME     to "maintenance/[MAJOR].[MINOR].x"
 #]============================================================]
 
 if     (VERSION MATCHES "^(main)$")
@@ -211,9 +211,14 @@ if     (VERSION MATCHES "^(main)$")
     set(BRANCH_NAME     "main")
 elseif (VERSION MATCHES "^([0-9]+)$")
     set(MAJOR           "${CMAKE_MATCH_1}")
-    set(VERSION_TYPE    "tag")
-    set(TAG_PATTERN     "^v(${MAJOR})\\.([0-9]+)\\.([0-9]+)(rc[1-9][0-9]*)?$")
-    set(TAG_SUFFIX      "rc")
+    set(VERSION_TYPE    "branch")
+    set(BRANCH_PATTERN  "^maintenance/(${MAJOR})\\.([0-9]+)\\.(x)$")
+    get_git_latest_branch_on_branch_pattern(
+        IN_LOCAL_PATH       "${PROJ_OUT_REPO_DIR}"
+        IN_SOURCE_TYPE      "remote"
+        IN_REMOTE_URL       "${REMOTE_URL_OF_DOCS}"
+        IN_BRANCH_PATTERN   "${BRANCH_PATTERN}"
+        OUT_BRANCH          BRANCH_NAME)
 else()
     message(FATAL_ERROR "Invalid VERSION value. (${VERSION})")
 endif()
