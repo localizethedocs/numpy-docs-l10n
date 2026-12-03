@@ -260,22 +260,47 @@ if (NOT LANGUAGE_IS_VALID)
 endif()
 
 #[============================================================[
-# Validate the MODE_OF_UPDATE cache variable.
+# Validate the MODE_OF_UPDATE         cache variable.
+# Validate the MODE_OF_INSTALL        cache variable.
+# Validate the SPHINX_BUILDER         cache variable.
+# Validate the SPHINX_JOB_NUMBER      cache variable.
+# Validate the SPHINX_VERBOSE_LEVEL   cache variable.
+# Validate the SPHINX_GETTEXT_COMPACT cache variable.
+# Validate the SPHINX_GETTEXT_TARGETS cache variable.
+# Validate the GETTEXT_WRAP_WIDTH     cache variable.
 #]============================================================]
 
-if (NOT MODE_OF_UPDATE STREQUAL "COMPARE" AND
-    NOT MODE_OF_UPDATE STREQUAL "ALWAYS" AND
-    NOT MODE_OF_UPDATE STREQUAL "NEVER")
+if (NOT MODE_OF_UPDATE MATCHES "^(COMPARE|ALWAYS|NEVER)$")
     message(FATAL_ERROR "Invalid MODE_OF_UPDATE value. (${MODE_OF_UPDATE})")
 endif()
 
-#[============================================================[
-# Validate the MODE_OF_INSTALL cache variable.
-#]============================================================]
-
-if (NOT MODE_OF_INSTALL STREQUAL "COMPARE" AND
-    NOT MODE_OF_INSTALL STREQUAL "ALWAYS")
+if (NOT MODE_OF_INSTALL MATCHES "^(COMPARE|ALWAYS)$")
     message(FATAL_ERROR "Invalid MODE_OF_INSTALL value. (${MODE_OF_INSTALL})")
+endif()
+
+if (NOT SPHINX_BUILDER MATCHES "^(html)$")
+    message(FATAL_ERROR "Invalid SPHINX_BUILDER value. (${SPHINX_BUILDER})")
+endif()
+
+if (NOT SPHINX_JOB_NUMBER MATCHES "^(auto|1|2|3|4|5|6|7|8)$")
+    message(FATAL_ERROR "Invalid SPHINX_JOB_NUMBER value. (${SPHINX_JOB_NUMBER})")
+endif()
+
+if (NOT SPHINX_VERBOSE_LEVEL MATCHES "^(0|1|2|3)$")
+    message(FATAL_ERROR "Invalid SPHINX_VERBOSE_LEVEL value. (${SPHINX_VERBOSE_LEVEL})")
+endif()
+
+if (NOT SPHINX_GETTEXT_COMPACT MATCHES "^(0|1)$")
+    message(FATAL_ERROR "Invalid SPHINX_GETTEXT_COMPACT value. (${SPHINX_GETTEXT_COMPACT})")
+endif()
+
+set(POSSIBLE_TARGETS "index|literal-block|doctest-block|raw|image")
+if (NOT SPHINX_GETTEXT_TARGETS MATCHES "^(${POSSIBLE_TARGETS})(,(${POSSIBLE_TARGETS}))*$")
+    message(FATAL_ERROR "Invalid SPHINX_GETTEXT_TARGETS value. (${SPHINX_GETTEXT_TARGETS})")
+endif()
+
+if (NOT GETTEXT_WRAP_WIDTH MATCHES "^[1-9][0-9]*$")
+    message(FATAL_ERROR "Invalid GETTEXT_WRAP_WIDTH value. (${GETTEXT_WRAP_WIDTH})")
 endif()
 
 #[============================================================[
