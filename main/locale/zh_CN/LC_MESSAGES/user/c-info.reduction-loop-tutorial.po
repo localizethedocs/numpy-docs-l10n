@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,17 +58,18 @@ msgstr ""
 
 #: ../../../user/c-info.reduction-loop-tutorial.rst:33
 msgid ""
-"To support ``reduce`` for such ufuncs, an ``ArrayMethod`` can register a "
-"*dedicated* reduction loop through the ``NPY_METH_get_reduction_loop`` slot. "
-"That loop has an ``(nout + 1)``-in/``nout``-out signature. It takes the "
-"current per-output accumulators plus one streamed input element, and writes "
-"the updated accumulators. We use this signature because it collapses down to "
-"the usual two-input/one-output case when ``nout`` is 1. "
-"See :c:macro:`NPY_METH_get_reduction_loop` in the :doc:`ArrayMethod API "
-"reference </reference/c-api/array>` for the exact data/stride layout."
+"To support ``reduce``, ``reduceat``, and ``accumulate`` for such ufuncs, an "
+"``ArrayMethod`` can register a *dedicated* reduction loop through the "
+"``NPY_METH_get_reduction_loop`` slot. That loop has an ``(nout + 1)``-in/"
+"``nout``-out signature. It takes the current per-output accumulators plus "
+"one streamed input element, and writes the updated accumulators. We use this "
+"signature because it collapses down to the usual two-input/one-output case "
+"when ``nout`` is 1. See :c:macro:`NPY_METH_get_reduction_loop` in "
+"the :doc:`ArrayMethod API reference </reference/c-api/array>` for the exact "
+"data/stride layout."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:43
+#: ../../../user/c-info.reduction-loop-tutorial.rst:44
 msgid ""
 "Only the restriction on the number of *outputs* is lifted. The number of "
 "inputs is unchanged: ``reduce`` still requires exactly two, as do "
@@ -77,11 +78,11 @@ msgid ""
 "inputs."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:49
+#: ../../../user/c-info.reduction-loop-tutorial.rst:50
 msgid "The three cases look like this::"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:51
+#: ../../../user/c-info.reduction-loop-tutorial.rst:52
 msgid ""
 ">>> import numpy as np\n"
 ">>> np.add.reduce([1.0, 2.0, 3.0])  # 2 inputs, 1 output\n"
@@ -97,7 +98,7 @@ msgid ""
 "register a reduction loop"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:63
+#: ../../../user/c-info.reduction-loop-tutorial.rst:64
 msgid ""
 "The first two behaviours are unchanged by this feature. :func:`numpy.modf` "
 "takes a single input, so it can never be reduced. Only the third case is "
@@ -106,11 +107,11 @@ msgid ""
 "shows how to write and register such a loop."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:70
+#: ../../../user/c-info.reduction-loop-tutorial.rst:71
 msgid "Example: a two-output ``minimummaximum`` ufunc"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:72
+#: ../../../user/c-info.reduction-loop-tutorial.rst:73
 msgid ""
 "The example below defines a ``minimummaximum`` ufunc for the ``'f8'`` "
 "(``double``) dtype only. It computes the running minimum and maximum in a "
@@ -118,7 +119,7 @@ msgid ""
 "a.max())`` using one loop over ``a`` rather than two."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:77
+#: ../../../user/c-info.reduction-loop-tutorial.rst:78
 msgid ""
 "``NPY_METH_get_reduction_loop`` is an ``ArrayMethod`` slot. The ufunc's loop "
 "must therefore be registered through the ``PyArrayMethod_Spec`` API "
@@ -129,31 +130,31 @@ msgid ""
 "``ArrayMethod`` spec."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:85
+#: ../../../user/c-info.reduction-loop-tutorial.rst:86
 msgid "The forward (elementwise) loop is 2-in/2-out::"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:87
+#: ../../../user/c-info.reduction-loop-tutorial.rst:88
 msgid "(a, b) -> (min(a, b), max(a, b))"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:89
+#: ../../../user/c-info.reduction-loop-tutorial.rst:90
 msgid ""
 "and the reduction loop is 3-in/2-out (``nout = 2`` outputs, so ``nout + 1 = "
 "3`` inputs)::"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:92
+#: ../../../user/c-info.reduction-loop-tutorial.rst:93
 msgid "(acc_min, acc_max, x) -> (min(acc_min, x), max(acc_max, x))"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:94
+#: ../../../user/c-info.reduction-loop-tutorial.rst:95
 msgid ""
 "The place in the code corresponding to the actual computations is marked "
 "with ``/* BEGIN main computation */`` and ``/* END main computation */``."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:97
+#: ../../../user/c-info.reduction-loop-tutorial.rst:98
 msgid ""
 "#define PY_SSIZE_T_CLEAN\n"
 "#define NPY_TARGET_VERSION NPY_2_6_API_VERSION\n"
@@ -168,7 +169,7 @@ msgid ""
 " * A minimal ufunc for a single dtype ('f8') that computes the\n"
 " * running minimum and maximum in one pass, and registers a\n"
 " * reduction loop for it so that `minimummaximum.reduce(a)` computes\n"
-" * the actual minmax.\n"
+" * the actual minmax (`reduceat` and `accumulate` use the same loop).\n"
 " */\n"
 "\n"
 "static int\n"
@@ -195,9 +196,9 @@ msgid ""
 "}\n"
 "\n"
 "/*\n"
-" * The reduce machinery points each out_i at the same memory as the\n"
-" * matching acc_i (with stride 0), so this both reads the running\n"
-" * accumulators and writes the new ones.\n"
+" * Reads the running accumulators acc_i and writes the new ones to\n"
+" * out_i. For reduce and reduceat these are the same memory, for\n"
+" * accumulate out_i is the next element of the output.\n"
 " */\n"
 "static int\n"
 "double_minimummaximum_reduce_loop(PyArrayMethod_Context "
@@ -364,7 +365,7 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:302
+#: ../../../user/c-info.reduction-loop-tutorial.rst:303
 msgid ""
 "As with the ufuncs in the previous tutorial, the module needs to declare a "
 "dependency on NumPy to build:"
@@ -374,11 +375,11 @@ msgstr ""
 msgid "meson"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:309
+#: ../../../user/c-info.reduction-loop-tutorial.rst:310
 msgid "Sample ``pyproject.toml`` and ``meson.build``."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:311
+#: ../../../user/c-info.reduction-loop-tutorial.rst:312
 msgid ""
 "[project]\n"
 "name = \"minmax\"\n"
@@ -390,7 +391,7 @@ msgid ""
 "build-backend = \"mesonpy\""
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:322
+#: ../../../user/c-info.reduction-loop-tutorial.rst:323
 msgid ""
 "project('minmax', 'c')\n"
 "\n"
@@ -411,11 +412,11 @@ msgstr ""
 msgid "setuptools"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:340
+#: ../../../user/c-info.reduction-loop-tutorial.rst:341
 msgid "Sample ``pyproject.toml`` and ``setup.py``."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:342
+#: ../../../user/c-info.reduction-loop-tutorial.rst:343
 msgid ""
 "[project]\n"
 "name = \"minmax\"\n"
@@ -427,7 +428,7 @@ msgid ""
 "build-backend = \"setuptools.build_meta\""
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:353
+#: ../../../user/c-info.reduction-loop-tutorial.rst:354
 msgid ""
 "from setuptools import setup, Extension\n"
 "from numpy import get_include\n"
@@ -439,14 +440,14 @@ msgid ""
 "setup(name='minmax', version='1.0', ext_modules=[minmax])"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:364
+#: ../../../user/c-info.reduction-loop-tutorial.rst:365
 msgid ""
 "After the above has been installed, it can be imported and used as follows. "
 "Plain Python floats and ints work directly, thanks to the promoter. No "
 "explicit ``np.float64(...)`` wrapping is needed::"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:368
+#: ../../../user/c-info.reduction-loop-tutorial.rst:369
 msgid ""
 ">>> import numpy as np\n"
 ">>> import minmax\n"
@@ -461,10 +462,15 @@ msgid ""
 ">>> minmax.minimummaximum.reduce(b, axis=None)\n"
 "(np.float64(1.0), np.float64(9.0))\n"
 ">>> minmax.minimummaximum.reduce(b, axis=1)\n"
-"(array([1., 2.]), array([4., 9.]))"
+"(array([1., 2.]), array([4., 9.]))\n"
+">>> minmax.minimummaximum.reduceat(a, [0, 4])\n"
+"(array([1., 2.]), array([4., 9.]))\n"
+">>> minmax.minimummaximum.accumulate(a)\n"
+"(array([3., 1., 1., 1., 1., 1., 1., 1.]), array([3., 3., 4., 4., 5., 9., 9., "
+"9.]))"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:383
+#: ../../../user/c-info.reduction-loop-tutorial.rst:388
 msgid ""
 "Note that ``minimummaximum.reduce`` returns a tuple with one array per "
 "output, rather than a single array, so it is usually unpacked as ``lo, hi = "
@@ -475,18 +481,18 @@ msgid ""
 "whole reduction."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:392
+#: ../../../user/c-info.reduction-loop-tutorial.rst:397
 msgid "Limitations"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:394
+#: ../../../user/c-info.reduction-loop-tutorial.rst:399
 msgid ""
 "This example is intentionally minimal and leaves out several things a real-"
 "world implementation, like the built-in :func:`numpy.add` or a fuller "
 "``minimummaximum``, would normally have:"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:398
+#: ../../../user/c-info.reduction-loop-tutorial.rst:403
 msgid ""
 "The promoter always resolves to ``'f8'``, regardless of the input dtypes. "
 "Integer input arrays are therefore silently cast to ``float64`` instead of "
@@ -495,7 +501,7 @@ msgid ""
 "in :func:`numpy.minimum`/:func:`numpy.maximum` do."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:403
+#: ../../../user/c-info.reduction-loop-tutorial.rst:408
 msgid ""
 "It registers no reduction identity. Reducing an empty array therefore raises "
 "a :exc:`ValueError`, the same as ``numpy.maximum.reduce``. A multi-output "
@@ -507,7 +513,7 @@ msgid ""
 "a ``where=`` mask, then returns those identities instead of raising::"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:412
+#: ../../../user/c-info.reduction-loop-tutorial.rst:417
 msgid ""
 "static int\n"
 "minimummaximum_get_multi_reduction_initials(\n"
@@ -520,30 +526,32 @@ msgid ""
 "}"
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:422
+#: ../../../user/c-info.reduction-loop-tutorial.rst:427
 msgid ""
 "It is registered alongside the reduction loop, by adding this entry to the "
 "``slots`` array above: ``{NPY_METH_get_multi_reduction_initials, (void "
 "*)&minimummaximum_get_multi_reduction_initials}``."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:425
+#: ../../../user/c-info.reduction-loop-tutorial.rst:430
 msgid ""
-":meth:`~numpy.ufunc.accumulate`, :meth:`~numpy.ufunc.reduceat`, "
-"and :meth:`~numpy.ufunc.at` are not supported for multi-output ufuncs yet, "
-"only :meth:`~numpy.ufunc.reduce` is."
+":meth:`~numpy.ufunc.at` is not supported for multi-output ufuncs "
+"yet. :meth:`~numpy.ufunc.reduce`, :meth:`~numpy.ufunc.reduceat`, "
+"and :meth:`~numpy.ufunc.accumulate` all work for them once a reduction loop "
+"is registered."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:431
+#: ../../../user/c-info.reduction-loop-tutorial.rst:437
 msgid ""
 ":doc:`ArrayMethod API reference </reference/c-api/array>` for the "
 "full :c:macro:`NPY_METH_get_reduction_loop` reference documentation."
 msgstr ""
 
-#: ../../../user/c-info.reduction-loop-tutorial.rst:433
+#: ../../../user/c-info.reduction-loop-tutorial.rst:439
 msgid ""
 ":ref:`ufuncs-basics` for the Python-level behavior "
-"of :meth:`~numpy.ufunc.reduce` on multi-output ufuncs."
+"of :meth:`~numpy.ufunc.reduce`, :meth:`~numpy.ufunc.reduceat`, "
+"and :meth:`~numpy.ufunc.accumulate` on multi-output ufuncs."
 msgstr ""
 
 #: ../../../user/c-info.reduction-loop-tutorial.rst:7

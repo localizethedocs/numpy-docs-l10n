@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -262,13 +262,14 @@ msgid ""
 "that changes in NumPy may break your code, you can set an upper bound of "
 "``<MAJOR.MINOR + N`` with N no less than 3, and ``MAJOR.MINOR`` being the "
 "current release of NumPy.\\ [#N]_ If you use the NumPy C-API (directly or "
-"via Cython), you can also pin the current major version to prevent ABI "
-"breakage. Note that setting an upper bound on NumPy may `affect the ability "
-"of your library to be installed alongside other, newer packages <https://"
-"iscinumpy.dev/post/bound-version-constraints/>`__."
+"via Cython), a major version pin or lower bound is not necessary to prevent "
+"ABI breakage (see :ref:`numpy-2-abi-handling`). Note that setting an upper "
+"bound on NumPy may `affect the ability of your library to be installed "
+"alongside other, newer packages <https://iscinumpy.dev/post/bound-version-"
+"constraints/>`__."
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:177
+#: ../../../dev/depending_on_numpy.rst:178
 msgid ""
 "The reason for setting ``N=3`` is that NumPy will, on the rare occasion "
 "where it makes breaking changes, raise warnings for at least two releases. "
@@ -277,62 +278,68 @@ msgid ""
 "releases at least on that cadence.)"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:187
+#: ../../../dev/depending_on_numpy.rst:188
 msgid ""
 "SciPy has more documentation on how it builds wheels and deals with its "
 "build-time and runtime dependencies `here <https://scipy.github.io/devdocs/"
 "dev/core-dev/index.html#distributing>`__."
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:191
+#: ../../../dev/depending_on_numpy.rst:192
 msgid ""
 "NumPy and SciPy wheel build CI may also be useful as a reference, it can be "
 "found `here for NumPy <https://github.com/MacPython/numpy-wheels>`__ and "
 "`here for SciPy <https://github.com/MacPython/scipy-wheels>`__."
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:199
+#: ../../../dev/depending_on_numpy.rst:200
 msgid "NumPy 2.0 ABI handling"
-msgstr ""
-
-#: ../../../dev/depending_on_numpy.rst:201
-msgid "NumPy 2.0 changed the C ABI. The important rule for binary wheels is:"
 msgstr ""
 
 #: ../../../dev/depending_on_numpy.rst:203
 msgid ""
+"This section is about the NumPy 1.x to 2.x transition, but we expect future "
+"major releases to follow the same or possibly a less disruptive pattern."
+msgstr ""
+
+#: ../../../dev/depending_on_numpy.rst:207
+msgid "NumPy 2.0 changed the C ABI. The important rule for binary wheels is:"
+msgstr ""
+
+#: ../../../dev/depending_on_numpy.rst:209
+msgid ""
 "Wheels built against NumPy 1.xx **will not work** with NumPy 2.0 or later."
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:204
+#: ../../../dev/depending_on_numpy.rst:210
 msgid ""
 "Wheels built against NumPy 2.x **will work** with NumPy 1.xx at runtime. How "
 "old NumPy versions are supported can be customized with "
 "``NPY_TARGET_VERSION``, see :ref:`depending_on_numpy`."
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:208
+#: ../../../dev/depending_on_numpy.rst:214
 msgid ""
 "If your package uses the NumPy C-API (directly or via Cython), you need to "
 "rebuild and release wheels compiled against NumPy 2.x. Pure Python packages "
 "may also need code updates; see :ref:`numpy-2-migration-guide`."
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:212
+#: ../../../dev/depending_on_numpy.rst:218
 msgid "There are two common cases:"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:214
+#: ../../../dev/depending_on_numpy.rst:220
 msgid "**Keep compatibility with NumPy 1.xx and 2.x**"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:216
+#: ../../../dev/depending_on_numpy.rst:222
 msgid ""
 "Build against NumPy 2.x, but keep a lower runtime bound. For example, to "
 "support NumPy 1.23.5 and up:"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:219
+#: ../../../dev/depending_on_numpy.rst:225
 msgid ""
 "[build-system]\n"
 "build-backend = ...\n"
@@ -347,15 +354,15 @@ msgid ""
 "]"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:233
+#: ../../../dev/depending_on_numpy.rst:239
 msgid "**Support NumPy 2.x only**"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:235
+#: ../../../dev/depending_on_numpy.rst:241
 msgid "This is simpler, but more restrictive for your users:"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:237
+#: ../../../dev/depending_on_numpy.rst:243
 msgid ""
 "[build-system]\n"
 "build-backend = ...\n"
@@ -370,13 +377,13 @@ msgid ""
 "]"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:251
+#: ../../../dev/depending_on_numpy.rst:257
 msgid ""
 "We recommend at least one CI job that builds a wheel and then tests it "
 "against the oldest NumPy version you support. For example:"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:254
+#: ../../../dev/depending_on_numpy.rst:260
 msgid ""
 "- name: Build wheel, then install it\n"
 "  run: |\n"
@@ -389,7 +396,7 @@ msgid ""
 "    # now run test suite"
 msgstr ""
 
-#: ../../../dev/depending_on_numpy.rst:266
+#: ../../../dev/depending_on_numpy.rst:272
 msgid ""
 "To test against unreleased NumPy versions, use a nightly build "
 "(see :ref:`this section <testing-prereleases>`) or build NumPy from source."

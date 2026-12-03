@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -130,33 +130,57 @@ msgid ""
 "the fields are masked, ``False`` otherwise:"
 msgstr ""
 
+#: ../../../reference/maskedarray.baseclass.rst:388:<autosummary>:1
 #: ../../../../docstring of numpy.ma.MaskedArray.fill_value:2
 msgid ""
-"The filling value of the masked array is a scalar. When setting, None will "
-"set to a default based on the data type."
+"The default value used to replace masked entries when filling the array."
 msgstr ""
 
-#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:20
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:4
+msgid ""
+"This scalar is used by `filled` when no explicit replacement value is "
+"provided. Setting ``fill_value`` does not change the underlying data or the "
+"mask. Setting it to ``None`` restores the default value for the array's data "
+"type."
+msgstr ""
+
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:22
+msgid ":obj:`filled`"
+msgstr ""
+
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:23
+msgid "Return an ndarray with masked entries replaced."
+msgstr ""
+
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:24
+msgid ":obj:`set_fill_value`"
+msgstr ""
+
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:25
+msgid "Set the filling value of a masked array."
+msgstr ""
+
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:31
 #: numpy.ma.MaskedArray.hardmask:29
 msgid "Examples"
 msgstr ""
 
-#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:41
+#: ../../../../docstring of numpy.ma.MaskedArray.fill_value:61
 msgid "Reset to default:"
 msgstr ""
 
 #: ../../../../docstring of numpy.ma.MaskedArray.fill_value:-1
 msgid ""
-"<div id=\"592bd5db-5789-450b-83da-0d6d0fc88359\" "
+"<div id=\"861727ca-f18c-4426-9846-c0a1e80ffc3e\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('99051334-4878-4c60-8540-"
-"e149ef56d9ac','592bd5db-5789-450b-83da-0d6d0fc88359')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('a83b0c79-f129-4f7d-"
+"be74-8d60da73043b','861727ca-f18c-4426-9846-c0a1e80ffc3e')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('99051334-4878-4c60-8540-"
-"e149ef56d9ac','592bd5db-5789-450b-83da-0d6d0fc88359')\">Open In Tab</"
-"button></div><div id=\"342c94f2-06ec-4fc1-9024-fc89f1fd2ed0\" "
+"onclick=\"window.openInNewTab('a83b0c79-f129-4f7d-"
+"be74-8d60da73043b','861727ca-f18c-4426-9846-c0a1e80ffc3e')\">Open In Tab</"
+"button></div><div id=\"6ab33145-b7f8-4f27-b174-4f886062f437\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -205,16 +229,16 @@ msgstr ""
 
 #: ../../../../docstring of numpy.ma.MaskedArray.hardmask:-1
 msgid ""
-"<div id=\"0230293c-33e3-4429-8e97-d098b923396e\" "
+"<div id=\"552d23aa-5d3b-412f-a147-19e5a476b628\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('213c383c-"
-"f112-4757-953b-030904c5427a','0230293c-33e3-4429-8e97-d098b923396e')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('213c383c-"
-"f112-4757-953b-030904c5427a','0230293c-33e3-4429-8e97-d098b923396e')\">Open "
-"In Tab</button></div><div id=\"c6429807-699f-4d51-a46e-2f621ff86b14\" "
+"onclick=\"window.tryExamplesHideIframe('5ded6aee-8d63-4391-"
+"a142-95797856040e','552d23aa-5d3b-412f-a147-19e5a476b628')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('5ded6aee-8d63-4391-"
+"a142-95797856040e','552d23aa-5d3b-412f-a147-19e5a476b628')\">Open In Tab</"
+"button></div><div id=\"90fa8197-74bb-469d-9517-45d936d770b3\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1610,10 +1634,6 @@ msgstr ""
 msgid ""
 ":py:obj:`MaskedArray.get_fill_value <numpy.ma.MaskedArray.get_fill_value>`\\ "
 "\\(\\)"
-msgstr ""
-
-#: ../../../reference/maskedarray.baseclass.rst:388:<autosummary>:1
-msgid "The filling value of the masked array is a scalar."
 msgstr ""
 
 #: ../../../reference/maskedarray.baseclass.rst:388:<autosummary>:1

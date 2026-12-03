@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -947,22 +947,31 @@ msgstr ""
 
 #: ../../../user/basics.rec.rst:621
 msgid ""
-"The ``<`` and ``>`` operators always return ``False`` when comparing void "
-"structured arrays, and arithmetic and bitwise operations are not supported."
+"NumPy defines ``==`` and ``!=`` for structured arrays by comparing all "
+"fields individually, as shown above. Most other functions, such as ``<``, "
+"`numpy.add` or `~numpy.ndarray.sum`, are not defined for structured arrays "
+"and raise an error. To do math, work with the individual fields instead::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:624
+#: ../../../user/basics.rec.rst:626
+msgid ""
+">>> x = np.array([(1.0, 2), (3.0, 4)], dtype=[('x', 'f8'), ('y', 'i8')])\n"
+">>> x['x'].sum()\n"
+"np.float64(4.0)"
+msgstr ""
+
+#: ../../../user/basics.rec.rst:630
 msgid ""
 "Before NumPy 1.23, a warning was given and ``False`` returned when promotion "
 "to a common dtype failed. Further, promotion was much more restrictive: It "
 "would reject the mixed float/integer comparison example above."
 msgstr ""
 
-#: ../../../user/basics.rec.rst:631
+#: ../../../user/basics.rec.rst:637
 msgid "Record arrays"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:633
+#: ../../../user/basics.rec.rst:639
 msgid ""
 "As an optional convenience numpy provides an ndarray "
 "subclass, :class:`numpy.recarray` that allows access to fields of structured "
@@ -974,13 +983,13 @@ msgid ""
 "found in :mod:`numpy.lib.recfunctions`."
 msgstr ""
 
-#: ../../../user/basics.rec.rst:643
+#: ../../../user/basics.rec.rst:649
 msgid ""
 "The simplest way to create a record array is with :func:`numpy.rec.array "
 "<numpy.rec.array>`::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:646
+#: ../../../user/basics.rec.rst:652
 msgid ""
 ">>> recordarr = np.rec.array([(1, 2., 'Hello'), (2, 3., \"World\")],\n"
 "...                    dtype=[('foo', 'i4'),('bar', 'f4'), ('baz', 'S10')])\n"
@@ -997,33 +1006,33 @@ msgid ""
 "b'World'"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:660
+#: ../../../user/basics.rec.rst:666
 msgid ""
 ":func:`numpy.rec.array <numpy.rec.array>` can convert a wide variety of "
 "arguments into record arrays, including structured arrays::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:663
+#: ../../../user/basics.rec.rst:669
 msgid ""
 ">>> arr = np.array([(1, 2., 'Hello'), (2, 3., \"World\")],\n"
 "...             dtype=[('foo', 'i4'), ('bar', 'f4'), ('baz', 'S10')])\n"
 ">>> recordarr = np.rec.array(arr)"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:667
+#: ../../../user/basics.rec.rst:673
 msgid ""
 "The ``numpy.rec`` module provides a number of other convenience functions "
 "for creating record arrays, see :ref:`record array creation routines "
 "<routines.array-creation.rec>`."
 msgstr ""
 
-#: ../../../user/basics.rec.rst:671
+#: ../../../user/basics.rec.rst:677
 msgid ""
 "A record array representation of a structured array can be obtained using "
 "the appropriate :meth:`view <numpy.ndarray.view>`::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:674
+#: ../../../user/basics.rec.rst:680
 msgid ""
 ">>> arr = np.array([(1, 2., 'Hello'), (2, 3., \"World\")],\n"
 "...                dtype=[('foo', 'i4'),('bar', 'f4'), ('baz', 'S10')])\n"
@@ -1031,41 +1040,41 @@ msgid ""
 "...                      type=np.recarray)"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:679
+#: ../../../user/basics.rec.rst:685
 msgid ""
 "For convenience, viewing an ndarray as type :class:`numpy.recarray` will "
 "automatically convert to :class:`numpy.record` datatype, so the dtype can be "
 "left out of the view::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:683
+#: ../../../user/basics.rec.rst:689
 msgid ""
 ">>> recordarr = arr.view(np.recarray)\n"
 ">>> recordarr.dtype\n"
 "dtype((numpy.record, [('foo', '<i4'), ('bar', '<f4'), ('baz', 'S10')]))"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:687
+#: ../../../user/basics.rec.rst:693
 msgid ""
 "To get back to a plain ndarray both the dtype and type must be reset. The "
 "following view does so, taking into account the unusual case that the "
 "recordarr was not a structured type::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:691
+#: ../../../user/basics.rec.rst:697
 msgid ""
 ">>> arr2 = recordarr.view(recordarr.dtype.fields or recordarr.dtype, "
 "np.ndarray)"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:693
+#: ../../../user/basics.rec.rst:699
 msgid ""
 "Record array fields accessed by index or by attribute are returned as a "
 "record array if the field has a structured type but as a plain ndarray "
 "otherwise. ::"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:696
+#: ../../../user/basics.rec.rst:702
 msgid ""
 ">>> recordarr = np.rec.array([('Hello', (1, 2)), (\"World\", (3, 4))],\n"
 "...                 dtype=[('foo', 'S6'),('bar', [('A', int), ('B', "
@@ -1076,14 +1085,14 @@ msgid ""
 "<class 'numpy.rec.recarray'>"
 msgstr ""
 
-#: ../../../user/basics.rec.rst:703
+#: ../../../user/basics.rec.rst:709
 msgid ""
 "Note that if a field has the same name as an ndarray attribute, the ndarray "
 "attribute takes precedence. Such fields will be inaccessible by attribute "
 "but will still be accessible by index."
 msgstr ""
 
-#: ../../../user/basics.rec.rst:709
+#: ../../../user/basics.rec.rst:715
 msgid "Recarray helper functions"
 msgstr ""
 
@@ -1366,16 +1375,16 @@ msgstr "範例"
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.apply_along_fields:-1
 msgid ""
-"<div id=\"b68a59fa-56b2-42ed-ad86-6145b88cf2c6\" "
+"<div id=\"ac68ed65-23d2-4c4e-b241-623d4803bc5a\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('bafb82f0-924b-4fc1-87d7-"
-"b12f3348c6fe','b68a59fa-56b2-42ed-ad86-6145b88cf2c6')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('d3b06222-1102-404f-8706-"
+"b2881909cbf3','ac68ed65-23d2-4c4e-b241-623d4803bc5a')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('bafb82f0-924b-4fc1-87d7-"
-"b12f3348c6fe','b68a59fa-56b2-42ed-ad86-6145b88cf2c6')\">Open In Tab</"
-"button></div><div id=\"a2d659db-91aa-423d-b138-5f9dfe4ade9d\" "
+"onclick=\"window.openInNewTab('d3b06222-1102-404f-8706-"
+"b2881909cbf3','ac68ed65-23d2-4c4e-b241-623d4803bc5a')\">Open In Tab</"
+"button></div><div id=\"00e87909-f717-4861-8411-8f6828f3e554\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1505,16 +1514,15 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.drop_fields:-1
 msgid ""
-"<div id=\"eb5220e0-112c-41ad-94ea-db8304f3dccd\" "
+"<div id=\"06e8e6bd-0d36-408a-bcad-e29e3c44de03\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('cce1cb42-7114-4c36-9c1a-"
-"d18aecb02f7d','eb5220e0-112c-41ad-94ea-db8304f3dccd')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('cce1cb42-7114-4c36-9c1a-"
-"d18aecb02f7d','eb5220e0-112c-41ad-94ea-db8304f3dccd')\">Open In Tab</"
-"button></div><div id=\"b7ad7d55-8be5-45b4-b2bf-1644c7d75447\" "
+"onclick=\"window.tryExamplesHideIframe('c7d7bf45-21ed-4e50-8a03-47437ec70472','06e8e6bd-0d36-408a-"
+"bcad-e29e3c44de03')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('c7d7bf45-21ed-4e50-8a03-47437ec70472','06e8e6bd-0d36-408a-"
+"bcad-e29e3c44de03')\">Open In Tab</button></div><div id=\"e28152be-"
+"d7ce-4450-9984-e21bbe673a22\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1526,7 +1534,6 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.find_duplicates:7
 #: numpy.lib.recfunctions.repack_fields:23
-#: numpy.lib.recfunctions.require_fields:14
 msgid "**a**"
 msgstr "**a**"
 
@@ -1582,16 +1589,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.find_duplicates:-1
 msgid ""
-"<div id=\"fc445461-4204-41b9-9d9e-602b3e39cbb0\" "
+"<div id=\"c744f8bb-4d07-4d61-94da-ff632482d581\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('f017d480-936d-4fa6-"
-"ad20-331676c84655','fc445461-4204-41b9-9d9e-602b3e39cbb0')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('24933470-42ab-4d74-9696-"
+"f6d8de382a87','c744f8bb-4d07-4d61-94da-ff632482d581')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('f017d480-936d-4fa6-"
-"ad20-331676c84655','fc445461-4204-41b9-9d9e-602b3e39cbb0')\">Open In Tab</"
-"button></div><div id=\"40cbb531-ef91-4023-ac4e-7ab976041f48\" "
+"onclick=\"window.openInNewTab('24933470-42ab-4d74-9696-"
+"f6d8de382a87','c744f8bb-4d07-4d61-94da-ff632482d581')\">Open In Tab</"
+"button></div><div id=\"04aec4fe-c88e-4db0-8079-761f7c84a9fc\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1603,16 +1610,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.flatten_descr:-1
 msgid ""
-"<div id=\"c8ce3da0-e255-41bb-852c-266fd5edf0fa\" "
+"<div id=\"a3d45dab-07fa-4571-b9cb-e7e9b54e97a7\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('92028a1b-2d31-4a30-"
-"bdf6-4980d7f9db2a','c8ce3da0-e255-41bb-852c-266fd5edf0fa')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('c3e7604d-25ff-462f-"
+"b90f-46bb54692905','a3d45dab-07fa-4571-b9cb-e7e9b54e97a7')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('92028a1b-2d31-4a30-"
-"bdf6-4980d7f9db2a','c8ce3da0-e255-41bb-852c-266fd5edf0fa')\">Open In Tab</"
-"button></div><div id=\"732994b6-3f93-4f5b-a5c5-0620a0c45391\" "
+"onclick=\"window.openInNewTab('c3e7604d-25ff-462f-"
+"b90f-46bb54692905','a3d45dab-07fa-4571-b9cb-e7e9b54e97a7')\">Open In Tab</"
+"button></div><div id=\"167385d3-c738-47a2-b8eb-6c9c4ea151c9\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1678,16 +1685,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.get_fieldstructure:-1
 msgid ""
-"<div id=\"cbfc1234-dcf7-4afa-acf1-e92658d9164b\" "
+"<div id=\"178f4d50-c012-40cf-b278-a33d4175ff0f\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('d7eecdd0-"
-"f9cf-4cf3-9de9-9dc244cd5b4d','cbfc1234-dcf7-4afa-acf1-e92658d9164b')\">Go "
+"onclick=\"window.tryExamplesHideIframe('b4171fa3-"
+"d264-46b8-8f2b-839cfdb9e2ad','178f4d50-c012-40cf-b278-a33d4175ff0f')\">Go "
 "Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('d7eecdd0-"
-"f9cf-4cf3-9de9-9dc244cd5b4d','cbfc1234-dcf7-4afa-acf1-e92658d9164b')\">Open "
-"In Tab</button></div><div id=\"bda5706a-70aa-465a-8258-d93de21fee3a\" "
+"onclick=\"window.openInNewTab('b4171fa3-"
+"d264-46b8-8f2b-839cfdb9e2ad','178f4d50-c012-40cf-b278-a33d4175ff0f')\">Open "
+"In Tab</button></div><div id=\"c0047b26-ac9c-4b69-ba7a-e8ca29dcd21d\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1708,16 +1715,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.get_names:-1
 msgid ""
-"<div id=\"1b7fc3c1-e2e3-4962-b17b-2c93251e3e9e\" "
+"<div id=\"99b187f1-b483-4f6b-be84-4ca438d84074\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('eaca64c9-4028-4ddc-"
-"b148-382c72cc6f82','1b7fc3c1-e2e3-4962-b17b-2c93251e3e9e')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('85d52aff-04fe-4dbc-aa7f-"
+"b3e6fea97edc','99b187f1-b483-4f6b-be84-4ca438d84074')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('eaca64c9-4028-4ddc-"
-"b148-382c72cc6f82','1b7fc3c1-e2e3-4962-b17b-2c93251e3e9e')\">Open In Tab</"
-"button></div><div id=\"6d906d25-ade3-4d64-9cea-ea9fd77b398e\" "
+"onclick=\"window.openInNewTab('85d52aff-04fe-4dbc-aa7f-"
+"b3e6fea97edc','99b187f1-b483-4f6b-be84-4ca438d84074')\">Open In Tab</"
+"button></div><div id=\"dc8ca366-223e-4e1f-b3f8-bf773875d215\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1732,16 +1739,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.get_names_flat:-1
 msgid ""
-"<div id=\"9dff46ba-9d04-4175-a444-21873c81019e\" "
+"<div id=\"66088f62-1bde-4190-9170-83772b132c59\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('9fe0f224-8407-4a27-80bb-"
-"d3f6a1b477f0','9dff46ba-9d04-4175-a444-21873c81019e')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('44923061-52c6-4aab-"
+"a9b9-709e7a50374a','66088f62-1bde-4190-9170-83772b132c59')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('9fe0f224-8407-4a27-80bb-"
-"d3f6a1b477f0','9dff46ba-9d04-4175-a444-21873c81019e')\">Open In Tab</"
-"button></div><div id=\"29845c32-bfc8-4e33-944d-579e70bed61d\" "
+"onclick=\"window.openInNewTab('44923061-52c6-4aab-"
+"a9b9-709e7a50374a','66088f62-1bde-4190-9170-83772b132c59')\">Open In Tab</"
+"button></div><div id=\"703d6e22-a743-41a3-a9eb-594d792062ac\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -1956,16 +1963,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.merge_arrays:-1
 msgid ""
-"<div id=\"1e57ec48-d984-4803-868b-ad5013004ce1\" "
+"<div id=\"69cada0c-cb5c-4a4e-8d01-eab455c96374\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('3c14200e-c71f-4586-912b-"
-"c0639b9baf51','1e57ec48-d984-4803-868b-ad5013004ce1')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('3c14200e-c71f-4586-912b-"
-"c0639b9baf51','1e57ec48-d984-4803-868b-ad5013004ce1')\">Open In Tab</"
-"button></div><div id=\"1faab7c9-fd4f-4b8a-a4d6-f6774dc4b4d7\" "
+"onclick=\"window.tryExamplesHideIframe('e6035358-288d-4c29-9d1e-815b49d32660','69cada0c-"
+"cb5c-4a4e-8d01-eab455c96374')\">Go Back</button><button "
+"class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('e6035358-288d-4c29-9d1e-815b49d32660','69cada0c-"
+"cb5c-4a4e-8d01-eab455c96374')\">Open In Tab</button></div><div "
+"id=\"6c8ffa27-503c-4f7c-b503-56146b254f49\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -2041,16 +2048,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.recursive_fill_fields:-1
 msgid ""
-"<div id=\"77b45a96-3e49-4866-859a-b02eaefe10fe\" "
+"<div id=\"2fa78698-efdc-4efc-8051-cd8b6a69c48d\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('63034e26-"
-"fac1-46de-831d-4e5f17590a93','77b45a96-3e49-4866-859a-b02eaefe10fe')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('63034e26-"
-"fac1-46de-831d-4e5f17590a93','77b45a96-3e49-4866-859a-b02eaefe10fe')\">Open "
-"In Tab</button></div><div id=\"cdcf62db-0ba6-4e16-b13c-04a388468ba6\" "
+"onclick=\"window.tryExamplesHideIframe('fea7362f-be29-4c84-9337-"
+"bd89abd5f973','2fa78698-efdc-4efc-8051-cd8b6a69c48d')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('fea7362f-be29-4c84-9337-"
+"bd89abd5f973','2fa78698-efdc-4efc-8051-cd8b6a69c48d')\">Open In Tab</"
+"button></div><div id=\"70545dbe-dba7-48a1-9a0d-dbb02ad4a7e6\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -2077,17 +2084,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.rename_fields:-1
 msgid ""
-"<div id=\"81854d73-b1b3-4311-9406-a87c4ec0c063\" "
+"<div id=\"9dc758b6-552c-4cc8-b3d9-2819e72ccd91\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('10d900e2-c4e3-4cad-8694-"
-"b4f7ebc3b110','81854d73-b1b3-4311-9406-a87c4ec0c063')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('10d900e2-c4e3-4cad-8694-"
-"b4f7ebc3b110','81854d73-b1b3-4311-9406-a87c4ec0c063')\">Open In Tab</"
-"button></div><div id=\"4d96b9c0-3214-4d7e-9713-a1204cf6feee\" "
-"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
+"onclick=\"window.tryExamplesHideIframe('97281946-7e0f-4e9e-9300-8b85cb04a50f','9dc758b6-552c-4cc8-"
+"b3d9-2819e72ccd91')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('97281946-7e0f-4e9e-9300-8b85cb04a50f','9dc758b6-552c-4cc8-"
+"b3d9-2819e72ccd91')\">Open In Tab</button></div><div id=\"0a61dbe7-4b26-4a1c-"
+"ad94-18019d98645c\" class=\"jupyterlite_sphinx_iframe_container\"></div></"
+"div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
@@ -2178,16 +2184,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.repack_fields:-1
 msgid ""
-"<div id=\"f85a4f67-c1c5-4836-aec5-df2a518aef83\" "
+"<div id=\"4fd23b52-2c34-4aaa-a101-1ef9b5065cf4\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('f3e41444-"
-"fa32-455d-9f22-8d3f69af8a9f','f85a4f67-c1c5-4836-aec5-df2a518aef83')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('f3e41444-"
-"fa32-455d-9f22-8d3f69af8a9f','f85a4f67-c1c5-4836-aec5-df2a518aef83')\">Open "
-"In Tab</button></div><div id=\"d49c4aa1-89e0-4d6a-85df-8008ccdc07ac\" "
+"onclick=\"window.tryExamplesHideIframe('25081a45-35d4-4853-933e-"
+"b83f0c80d16c','4fd23b52-2c34-4aaa-a101-1ef9b5065cf4')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('25081a45-35d4-4853-933e-"
+"b83f0c80d16c','4fd23b52-2c34-4aaa-a101-1ef9b5065cf4')\">Open In Tab</"
+"button></div><div id=\"72e2d8cd-99d2-4747-bb5a-cc391e1e09f8\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -2210,6 +2216,11 @@ msgstr ""
 msgid ""
 "If a field name in the required_dtype does not exist in the input array, "
 "that field is created and set to 0 in the output array."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
+#: of numpy.lib.recfunctions.require_fields:14
+msgid "**array**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
@@ -2237,16 +2248,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.require_fields:-1
 msgid ""
-"<div id=\"d320e4c0-e5f5-4c71-9c26-e54085e3fe4c\" "
+"<div id=\"e288e788-d7dd-4a62-9928-6fdb71875cb4\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('26c5d13c-1bd7-4d8b-8b8d-116e48c33542','d320e4c0-"
-"e5f5-4c71-9c26-e54085e3fe4c')\">Go Back</button><button "
-"class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('26c5d13c-1bd7-4d8b-8b8d-116e48c33542','d320e4c0-"
-"e5f5-4c71-9c26-e54085e3fe4c')\">Open In Tab</button></div><div "
-"id=\"c3673809-5f5e-4159-b707-92370f8f4592\" "
+"onclick=\"window.tryExamplesHideIframe('dfe14b08-"
+"af65-4699-916d-528a4b3f63f1','e288e788-d7dd-4a62-9928-6fdb71875cb4')\">Go "
+"Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('dfe14b08-"
+"af65-4699-916d-528a4b3f63f1','e288e788-d7dd-4a62-9928-6fdb71875cb4')\">Open "
+"In Tab</button></div><div id=\"3b812f47-00b8-4316-bfef-4bb324cdfada\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -2288,16 +2299,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.stack_arrays:-1
 msgid ""
-"<div id=\"e034fdb0-f8e4-4835-8303-96d81b211c7f\" "
+"<div id=\"96d6d6a9-9509-497e-a5df-0d23531ab6d9\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('8c648d82-"
-"d56b-423f-95d1-4b401cc2c1b7','e034fdb0-f8e4-4835-8303-96d81b211c7f')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('8c648d82-"
-"d56b-423f-95d1-4b401cc2c1b7','e034fdb0-f8e4-4835-8303-96d81b211c7f')\">Open "
-"In Tab</button></div><div id=\"fb483049-ce6b-4eda-abe5-6746cc6d6af2\" "
+"onclick=\"window.tryExamplesHideIframe('3c8c4225-f2ce-4fad-"
+"b95a-1cd9e3ed0114','96d6d6a9-9509-497e-a5df-0d23531ab6d9')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('3c8c4225-f2ce-4fad-"
+"b95a-1cd9e3ed0114','96d6d6a9-9509-497e-a5df-0d23531ab6d9')\">Open In Tab</"
+"button></div><div id=\"fb26323c-e4aa-4fb8-9544-e4b869f97ba9\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -2397,16 +2408,17 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.structured_to_unstructured:-1
 msgid ""
-"<div id=\"4af756c6-9b29-4799-8189-9a6e3cdc7736\" "
+"<div id=\"50adc008-aef0-4c98-921f-212b840496d7\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('6cd83fd9-0c49-49c5-8cff-6d46e423c74f','4af756c6-9b29-4799-8189-9a6e3cdc7736')"
-"\">Go Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('6cd83fd9-0c49-49c5-8cff-6d46e423c74f','4af756c6-9b29-4799-8189-9a6e3cdc7736')"
-"\">Open In Tab</button></div><div id=\"4b224e7a-87be-4056-"
-"bb36-30787dc61077\" class=\"jupyterlite_sphinx_iframe_container\"></div></"
-"div>"
+"onclick=\"window.tryExamplesHideIframe('fee82780-"
+"a6d7-4765-8c6a-687a1cb8b906','50adc008-aef0-4c98-921f-212b840496d7')\">Go "
+"Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('fee82780-"
+"a6d7-4765-8c6a-687a1cb8b906','50adc008-aef0-4c98-921f-212b840496d7')\">Open "
+"In Tab</button></div><div id=\"7433eb79-e842-4d08-abff-ec15a71a6874\" "
+"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
@@ -2483,15 +2495,15 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/recfunctions.py:docstring
 #: of numpy.lib.recfunctions.unstructured_to_structured:-1
 msgid ""
-"<div id=\"e193f871-52ce-49e2-a05a-fee8456c08a2\" "
+"<div id=\"13103066-479e-471a-bcf0-518c7003182b\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('cd0a8647-"
-"bfa5-45ad-8bb2-43087c08bbfe','e193f871-52ce-49e2-a05a-fee8456c08a2')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('cd0a8647-"
-"bfa5-45ad-8bb2-43087c08bbfe','e193f871-52ce-49e2-a05a-fee8456c08a2')\">Open "
-"In Tab</button></div><div id=\"ec8599b8-c648-4f9e-a29c-6946d5a6b139\" "
+"onclick=\"window.tryExamplesHideIframe('37cad92c-aa51-4a21-aaef-"
+"d8557f8798fe','13103066-479e-471a-bcf0-518c7003182b')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('37cad92c-aa51-4a21-aaef-"
+"d8557f8798fe','13103066-479e-471a-bcf0-518c7003182b')\">Open In Tab</"
+"button></div><div id=\"c2ce2b57-9e30-4672-a2cd-6b8fd66ab6c3\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""

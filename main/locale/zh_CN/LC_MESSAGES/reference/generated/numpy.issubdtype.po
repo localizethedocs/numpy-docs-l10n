@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -28,8 +28,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:4
-msgid "This is like the builtin :func:`issubclass`, but for `dtype`\\ s."
+#: of numpy.issubdtype:5
+msgid ""
+"This function relies on the scalar type hierarchy.  That works in practice "
+"for NumPy dtypes and some user defined ones, but does not generalize.  "
+"`isdtype` has slightly clearer semantics, although NumPy 2.6 or later is "
+"required for it to work with user defined dtypes in general."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -38,7 +42,7 @@ msgid "Parameters"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:8
+#: of numpy.issubdtype:13
 msgid "**arg1, arg2**"
 msgstr ""
 
@@ -48,7 +52,7 @@ msgid "dtype_like"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:9
+#: of numpy.issubdtype:14
 msgid "`dtype` or object coercible to one"
 msgstr ""
 
@@ -58,7 +62,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:15
+#: of numpy.issubdtype:20
 msgid "**out**"
 msgstr ""
 
@@ -68,53 +72,63 @@ msgid "bool"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:27
-msgid ":ref:`arrays.scalars`"
+#: of numpy.issubdtype:32
+msgid ":obj:`isdtype`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:28
-msgid "Overview of the numpy type hierarchy."
+#: of numpy.issubdtype:33
+msgid "Similar function with clearer defined semantics."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.issubdtype:34
+msgid ":ref:`arrays.scalars`"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.issubdtype:35
+msgid "Overview of the numpy type hierarchy."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.issubdtype:41
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:39
+#: of numpy.issubdtype:46
 msgid "`issubdtype` can be used to check the type of arrays:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:53
+#: of numpy.issubdtype:60
 msgid "Similar types of different sizes are not subdtypes of each other:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:60
+#: of numpy.issubdtype:67
 msgid "but both are subtypes of `floating`:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.issubdtype:67
+#: of numpy.issubdtype:74
 msgid "For convenience, dtype-like objects are allowed too:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.issubdtype:-1
 msgid ""
-"<div id=\"2b821a67-2753-4e78-9c82-2c1139f983e3\" "
+"<div id=\"d11eb3db-2223-48b2-99fc-1de36902f25a\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('0a0c3bb1-eb14-400b-ae82-"
-"eb15f2ad656c','2b821a67-2753-4e78-9c82-2c1139f983e3')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('37c0e198-84a4-4c24-9a86-"
+"b9a4b39c76c5','d11eb3db-2223-48b2-99fc-1de36902f25a')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('0a0c3bb1-eb14-400b-ae82-"
-"eb15f2ad656c','2b821a67-2753-4e78-9c82-2c1139f983e3')\">Open In Tab</"
-"button></div><div id=\"061ae514-031b-454a-856b-499612af5f3a\" "
+"onclick=\"window.openInNewTab('37c0e198-84a4-4c24-9a86-"
+"b9a4b39c76c5','d11eb3db-2223-48b2-99fc-1de36902f25a')\">Open In Tab</"
+"button></div><div id=\"e51aa78c-46a5-47ed-af2a-840ee9bd4730\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

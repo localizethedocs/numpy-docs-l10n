@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,11 +86,13 @@ msgid ""
 "type of the input array ``x``. If ``True``, a newly allocated array must "
 "always be returned. If ``False`` and the specified dtype matches the data "
 "type of the input array, the input array must be returned; otherwise, a "
-"newly allocated array must be returned. Defaults to ``True``."
+"newly allocated array must be returned. For immutable scalars, if the "
+"specified data type matches the data type of the input, the input scalar is "
+"returned regardless of the value of ``copy``. Defaults to ``True``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:24
+#: of numpy.astype:27
 msgid "**device**"
 msgstr ""
 
@@ -100,7 +102,7 @@ msgid "str, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:25
+#: of numpy.astype:28
 msgid ""
 "The device on which to place the returned array. Default: None. For Array-"
 "API interoperability only, so must be ``\"cpu\"`` if passed."
@@ -112,43 +114,43 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:34
+#: of numpy.astype:37
 msgid "**out**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:35
+#: of numpy.astype:38
 msgid "An array having the specified data type."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:46
+#: of numpy.astype:49
 msgid ":obj:`ndarray.astype`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:52
+#: of numpy.astype:55
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.astype:63
+#: of numpy.astype:66
 msgid "Non-copy case:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.astype:-1
 msgid ""
-"<div id=\"b3dc7ecf-e384-437b-84d3-bffecb4dc83b\" "
+"<div id=\"e7ba4d1d-1fd1-4085-9b44-f8e2932949b9\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('8da40b82-"
-"c66b-4a1b-9b0a-63f20c77b7af','b3dc7ecf-e384-437b-84d3-bffecb4dc83b')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('8da40b82-"
-"c66b-4a1b-9b0a-63f20c77b7af','b3dc7ecf-e384-437b-84d3-bffecb4dc83b')\">Open "
-"In Tab</button></div><div id=\"7e10e986-ed37-44f9-9d0f-f134ed83360f\" "
+"onclick=\"window.tryExamplesHideIframe('adf971e1-6b93-4ed6-"
+"ab15-573fa8486b0a','e7ba4d1d-1fd1-4085-9b44-f8e2932949b9')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('adf971e1-6b93-4ed6-"
+"ab15-573fa8486b0a','e7ba4d1d-1fd1-4085-9b44-f8e2932949b9')\">Open In Tab</"
+"button></div><div id=\"c1a2fd76-8aa0-4d9d-a26e-5b1e515a7850\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

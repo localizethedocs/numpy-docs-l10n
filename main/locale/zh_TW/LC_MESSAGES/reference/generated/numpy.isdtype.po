@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,19 +27,12 @@ msgid "Determine if a provided dtype is of a specified data type ``kind``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:4
-msgid ""
-"This function only supports built-in NumPy's data types. Third-party dtypes "
-"are not yet supported."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.isdtype:0
 msgid "Parameters"
 msgstr "參數"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:9
+#: of numpy.isdtype:7
 msgid "**dtype**"
 msgstr "**dtype**"
 
@@ -49,29 +42,36 @@ msgid "dtype"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:10
+#: of numpy.isdtype:8
 msgid "The input dtype."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:12
+#: of numpy.isdtype:10
 msgid "**kind**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.isdtype:-1
-msgid "dtype or str or tuple of dtypes/strs."
+msgid "DType class, str, or tuple of DType classes/strs."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:13
+#: of numpy.isdtype:11
 msgid ""
-"dtype or dtype kind. Allowed dtype kinds are: * ``'bool'`` : boolean kind * "
-"``'signed integer'`` : signed integer data types * ``'unsigned integer'`` : "
-"unsigned integer data types * ``'integral'`` : integer data types * ``'real "
+"The supported strings kinds are: * ``'bool'`` : boolean DType * ``'signed "
+"integer'`` : signed integer data types * ``'unsigned integer'`` : unsigned "
+"integer data types * ``'integral'`` : integer data types * ``'real "
 "floating'`` : real-valued floating-point data types * ``'complex "
 "floating'`` : complex floating-point data types * ``'numeric'`` : numeric "
 "data types"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.isdtype:20
+msgid ""
+"Otherwise should be a dtype class from the `numpy.dtypes` namespace. "
+"Concrete scalar types such as ``np.float64`` are also acceptable."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -80,7 +80,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:26
+#: of numpy.isdtype:27
 msgid "**out**"
 msgstr "**out**"
 
@@ -90,28 +90,48 @@ msgid "bool"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.isdtype:38
+#: of numpy.isdtype:39
 msgid ":obj:`issubdtype`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.isdtype:43
+msgid "Notes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.isdtype:44
+msgid ""
+"After normalization of the input arguments, this function is equivalent to "
+"``isinstance(dtype, np.dtypes.<kind>)``."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.isdtype:47
+msgid ""
+"User defined dtypes pass these checks if their DType class inherits from the "
+"matching abstract DType in `numpy.dtypes`.  Additionally, a DType using the "
+"``NPY_DT_NUMERIC`` flag passes the ``\"numeric\"`` check."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.isdtype:53
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.isdtype:-1
 msgid ""
-"<div id=\"b89e0a56-769b-4211-b165-0f6eccfd974e\" "
+"<div id=\"b31820e5-c30e-40f3-abd1-da54b6394897\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('c0782498-9e8c-42ef-"
-"ad83-6a5d4e8d766d','b89e0a56-769b-4211-b165-0f6eccfd974e')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('c0782498-9e8c-42ef-"
-"ad83-6a5d4e8d766d','b89e0a56-769b-4211-b165-0f6eccfd974e')\">Open In Tab</"
-"button></div><div id=\"c2dd1b5f-dc62-45ed-9e78-6eb31b12e04e\" "
+"onclick=\"window.tryExamplesHideIframe('f2261958-"
+"b7c6-45e7-9159-45ac0286b11d','b31820e5-c30e-40f3-abd1-da54b6394897')\">Go "
+"Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('f2261958-"
+"b7c6-45e7-9159-45ac0286b11d','b31820e5-c30e-40f3-abd1-da54b6394897')\">Open "
+"In Tab</button></div><div id=\"5fe15289-b2ca-4f33-94b6-6d9c7a8c28c2\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

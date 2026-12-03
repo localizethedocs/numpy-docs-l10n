@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -96,33 +96,38 @@ msgid ""
 "on ufuncs that take two input arguments and return one output argument (so-"
 "called \"scalar\" ufuncs since the inner loop operates on a single scalar "
 "value). Attempting to call these methods on other ufuncs will cause "
-"a :exc:`ValueError` (or, for :meth:`~numpy.ufunc.reduce` on a ufunc with "
-"more than one output, a :exc:`TypeError`), unless the ufunc's loop "
-"implementation registers a dedicated reduction loop, in which "
-"case :meth:`~numpy.ufunc.reduce` also works for ufuncs with more than one "
+"a :exc:`ValueError` (or, "
+"for :meth:`~numpy.ufunc.reduce`, :meth:`~numpy.ufunc.reduceat`, "
+"and :meth:`~numpy.ufunc.accumulate` on a ufunc with two inputs and more than "
+"one output, a :exc:`TypeError`), unless the ufunc's loop implementation "
+"registers a dedicated reduction loop, in which "
+"case :meth:`~numpy.ufunc.reduce`, :meth:`~numpy.ufunc.reduceat`, "
+"and :meth:`~numpy.ufunc.accumulate` all work for ufuncs with more than one "
 "output. See :doc:`c-info.reduction-loop-tutorial` for how to add one to a "
-"custom ufunc."
+"custom ufunc. :meth:`~numpy.ufunc.outer` also works for ufuncs with more "
+"than one output, and :meth:`~numpy.ufunc.at` also works for ufuncs with one "
+"input."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:71
+#: ../../../user/basics.ufuncs.rst:76
 msgid ""
 "For example, :func:`numpy.add` takes two inputs and returns one output, so "
 "its methods work::"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:74
+#: ../../../user/basics.ufuncs.rst:79
 msgid ""
 ">>> np.add.reduce([1, 2, 3])\n"
 "6"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:77
+#: ../../../user/basics.ufuncs.rst:82
 msgid ""
 "But :func:`numpy.divmod` returns two outputs (quotient and remainder) and "
 "has no reduction loop registered, so calling its methods raises an error::"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:80
+#: ../../../user/basics.ufuncs.rst:85
 msgid ""
 ">>> np.divmod.reduce([1, 2, 3])\n"
 "Traceback (most recent call last):\n"
@@ -131,15 +136,17 @@ msgid ""
 "register a reduction loop"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:85
+#: ../../../user/basics.ufuncs.rst:90
 msgid ""
 "For a ufunc with more than one output whose loop *does* register a reduction "
-"loop, :meth:`~numpy.ufunc.reduce` instead returns a tuple with one array per "
-"output. Its *initial* argument then also accepts either a single value, "
-"broadcast to every output, or a tuple with one value per output."
+"loop, :meth:`~numpy.ufunc.reduce`, :meth:`~numpy.ufunc.reduceat`, "
+"and :meth:`~numpy.ufunc.accumulate` instead return a tuple with one array "
+"per output. The *initial* argument of :meth:`~numpy.ufunc.reduce` then also "
+"accepts either a single value, broadcast to every output, or a tuple with "
+"one value per output."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:90
+#: ../../../user/basics.ufuncs.rst:97
 msgid ""
 "The reduce-like methods all take an *axis* keyword, a *dtype* keyword, and "
 "an *out* keyword, and the arrays must all have dimension >= 1. The *axis* "
@@ -150,7 +157,7 @@ msgid ""
 "axes. For example::"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:98
+#: ../../../user/basics.ufuncs.rst:105
 msgid ""
 ">>> x = np.arange(9).reshape(3,3)\n"
 ">>> x\n"
@@ -163,7 +170,7 @@ msgid ""
 "36"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:108
+#: ../../../user/basics.ufuncs.rst:115
 msgid ""
 "The *dtype* keyword allows you to manage a very common problem that arises "
 "when naively using :meth:`.ufunc.reduce`. Sometimes you may have an array of "
@@ -181,7 +188,7 @@ msgid ""
 "example::"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:123
+#: ../../../user/basics.ufuncs.rst:130
 msgid ""
 ">>> x.dtype\n"
 "dtype('int64')\n"
@@ -189,7 +196,7 @@ msgid ""
 "array([ 0., 28., 80.])"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:128
+#: ../../../user/basics.ufuncs.rst:135
 msgid ""
 "Finally, the *out* keyword allows you to provide an output array (or a tuple "
 "of output arrays for multi-output ufuncs). If *out* is given, the *dtype* "
@@ -197,7 +204,7 @@ msgid ""
 "the previous example::"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:133
+#: ../../../user/basics.ufuncs.rst:140
 msgid ""
 ">>> y = np.zeros(3, dtype=np.int_)\n"
 ">>> y\n"
@@ -206,7 +213,7 @@ msgid ""
 "array([ 0, 28, 80])"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:139
+#: ../../../user/basics.ufuncs.rst:146
 msgid ""
 "Ufuncs also have a fifth method, :func:`numpy.ufunc.at`, that allows in "
 "place operations to be performed using advanced indexing. No :ref:`buffering "
@@ -216,11 +223,11 @@ msgid ""
 "item."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:150
+#: ../../../user/basics.ufuncs.rst:157
 msgid "Output type determination"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:152
+#: ../../../user/basics.ufuncs.rst:159
 msgid ""
 "If the input arguments of the ufunc (or its methods) are :class:`ndarrays "
 "<numpy.ndarray>`, then the output will be as well. The exception is when the "
@@ -229,7 +236,7 @@ msgid ""
 "``out=...`` or ``out=Ellipsis``."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:158
+#: ../../../user/basics.ufuncs.rst:165
 msgid ""
 "If some or all of the input arguments are not :class:`ndarrays "
 "<numpy.ndarray>`, then the output may not be an :class:`ndarray "
@@ -238,7 +245,7 @@ msgid ""
 "to that function, i.e., the ufunc is :ref:`overridden <ufuncs.overrides>`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:165
+#: ../../../user/basics.ufuncs.rst:172
 msgid ""
 "If none of the inputs overrides the ufunc, then all output arrays will be "
 "passed to the :obj:`~.class.__array_wrap__` method of the input "
@@ -250,7 +257,7 @@ msgid ""
 "10.0."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:174
+#: ../../../user/basics.ufuncs.rst:181
 msgid ""
 "All ufuncs can also take output arguments which must be arrays or "
 "subclasses. If necessary, the result will be cast to the data-type(s) of the "
@@ -258,15 +265,15 @@ msgid ""
 "method it is called instead of the one found on the inputs."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:183
+#: ../../../user/basics.ufuncs.rst:190
 msgid "Broadcasting"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:185
+#: ../../../user/basics.ufuncs.rst:192
 msgid ":doc:`Broadcasting basics <basics.broadcasting>`"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:189
+#: ../../../user/basics.ufuncs.rst:196
 msgid ""
 "Each universal function takes array inputs and produces array outputs by "
 "performing the core function element-wise on the inputs (where an element is "
@@ -276,7 +283,7 @@ msgid ""
 "still be usefully operated on."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:197
+#: ../../../user/basics.ufuncs.rst:204
 msgid ""
 "By these rules, if an input has a dimension size of 1 in its shape, the "
 "first data entry in that dimension will be used for all calculations along "
@@ -285,11 +292,11 @@ msgid ""
 "will be 0 for that dimension)."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:207
+#: ../../../user/basics.ufuncs.rst:214
 msgid "Type casting rules"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:214
+#: ../../../user/basics.ufuncs.rst:221
 msgid ""
 "In NumPy 1.6.0, a type promotion API was created to encapsulate the "
 "mechanism for determining output types. See the "
@@ -297,7 +304,7 @@ msgid ""
 "and :func:`numpy.min_scalar_type` for more details."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:219
+#: ../../../user/basics.ufuncs.rst:226
 msgid ""
 "At the core of every ufunc is a one-dimensional strided loop that implements "
 "the actual function for a specific type combination. When a ufunc is "
@@ -310,7 +317,7 @@ msgid ""
 "codes>` are used in said output for brevity)."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:230
+#: ../../../user/basics.ufuncs.rst:237
 msgid ""
 "Casting must be done on one or more of the inputs whenever the ufunc does "
 "not have a core loop implementation for the input types provided. If an "
@@ -322,7 +329,7 @@ msgid ""
 "size of an internal buffer (which is user settable)."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:242
+#: ../../../user/basics.ufuncs.rst:249
 msgid ""
 "Universal functions in NumPy are flexible enough to have mixed type "
 "signatures. Thus, for example, a universal function could be defined that "
@@ -330,7 +337,7 @@ msgid ""
 "example."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:247
+#: ../../../user/basics.ufuncs.rst:254
 msgid ""
 "By the above description, the casting rules are essentially implemented by "
 "the question of when a data type can be cast \"safely\" to another data "
@@ -341,18 +348,18 @@ msgid ""
 "system with the code given in the example."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:256
+#: ../../../user/basics.ufuncs.rst:263
 msgid "Example"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:257
+#: ../../../user/basics.ufuncs.rst:264
 msgid ""
 "Code segment showing the \"can cast safely\" table for a 64-bit system. "
 "Generally the output depends on the system; your system might result in a "
 "different table."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:301
+#: ../../../user/basics.ufuncs.rst:308
 msgid ""
 "You should note that, while included in the table for completeness, the 'S', "
 "'U', and 'V' types cannot be operated on by ufuncs. Also, note that on a 32-"
@@ -360,7 +367,7 @@ msgid ""
 "slightly altered table."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:306
+#: ../../../user/basics.ufuncs.rst:313
 msgid ""
 "Mixed scalar-array operations use a different set of casting rules that "
 "ensure that a scalar cannot \"upcast\" an array unless the scalar is of a "
@@ -371,11 +378,11 @@ msgid ""
 "scalar constant will cause upcasting on your large (small precision) array."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:318
+#: ../../../user/basics.ufuncs.rst:325
 msgid "Use of internal buffers"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:322
+#: ../../../user/basics.ufuncs.rst:329
 msgid ""
 "Internally, buffers are used for misaligned data, swapped data, and data "
 "that has to be converted from one data type to another. The size of internal "
@@ -391,11 +398,11 @@ msgid ""
 "the function :func:`numpy.setbufsize`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:338
+#: ../../../user/basics.ufuncs.rst:345
 msgid "Error handling"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:342
+#: ../../../user/basics.ufuncs.rst:349
 msgid ""
 "Universal functions can trip special floating-point status registers in your "
 "hardware (such as divide-by-zero). If available on your platform, these "
@@ -404,32 +411,32 @@ msgid ""
 "functions :func:`numpy.seterr` and :func:`numpy.seterrcall`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:353
+#: ../../../user/basics.ufuncs.rst:360
 msgid "Overriding ufunc behavior"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:355
+#: ../../../user/basics.ufuncs.rst:362
 msgid ""
 "Classes (including ndarray subclasses) can override how ufuncs act on them "
 "by defining certain special methods.  For details, see :ref:`arrays.classes`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:187
+#: ../../../user/basics.ufuncs.rst:194
 msgid "broadcasting"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:209
+#: ../../../user/basics.ufuncs.rst:216
 msgid "ufunc"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:209
+#: ../../../user/basics.ufuncs.rst:216
 msgid "casting rules"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:320
+#: ../../../user/basics.ufuncs.rst:327
 msgid "buffers"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:340
+#: ../../../user/basics.ufuncs.rst:347
 msgid "error handling"
 msgstr ""

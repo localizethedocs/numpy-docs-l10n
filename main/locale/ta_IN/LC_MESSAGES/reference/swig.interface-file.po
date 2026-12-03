@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -275,11 +275,19 @@ msgid ""
 "file should ``#define SWIG_FILE_WITH_INIT`` and call ``import_array()``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:196
+#: ../../../reference/swig.interface-file.rst:195
+msgid ""
+"If NumPy C-API initialization fails, ``import_array()`` stops module "
+"initialization and raises `ImportError`. With SWIG 4.4 and later, this "
+"returns ``-1`` from the module execution function. Older SWIG versions use "
+"``NULL`` instead."
+msgstr ""
+
+#: ../../../reference/swig.interface-file.rst:201
 msgid "Available typemaps"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:198
+#: ../../../reference/swig.interface-file.rst:203
 msgid ""
 "The typemap directives provided by ``numpy.i`` for arrays of different data "
 "types, say ``double`` and ``int``, and dimensions of different types, say "
@@ -288,96 +296,96 @@ msgid ""
 "behind the scenes) via a macro::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:204
+#: ../../../reference/swig.interface-file.rst:209
 msgid "%numpy_typemaps(DATA_TYPE, DATA_TYPECODE, DIM_TYPE)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:206
+#: ../../../reference/swig.interface-file.rst:211
 msgid ""
 "that can be invoked for appropriate ``(DATA_TYPE, DATA_TYPECODE, DIM_TYPE)`` "
 "triplets.  For example::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:209
+#: ../../../reference/swig.interface-file.rst:214
 msgid ""
 "%numpy_typemaps(double, NPY_DOUBLE, int)\n"
 "%numpy_typemaps(int,    NPY_INT   , int)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:212
+#: ../../../reference/swig.interface-file.rst:217
 msgid ""
 "The ``numpy.i`` interface file uses the ``%numpy_typemaps`` macro to "
 "implement typemaps for the following C data types and ``int`` dimension "
 "types:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:216
+#: ../../../reference/swig.interface-file.rst:221
 msgid "``signed char``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:217
+#: ../../../reference/swig.interface-file.rst:222
 msgid "``unsigned char``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:218
+#: ../../../reference/swig.interface-file.rst:223
 msgid "``short``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:219
+#: ../../../reference/swig.interface-file.rst:224
 msgid "``unsigned short``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:220
+#: ../../../reference/swig.interface-file.rst:225
 msgid "``int``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:221
+#: ../../../reference/swig.interface-file.rst:226
 msgid "``unsigned int``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:222
+#: ../../../reference/swig.interface-file.rst:227
 msgid "``long``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:223
+#: ../../../reference/swig.interface-file.rst:228
 msgid "``unsigned long``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:224
+#: ../../../reference/swig.interface-file.rst:229
 msgid "``long long``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:225
+#: ../../../reference/swig.interface-file.rst:230
 msgid "``unsigned long long``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:226
+#: ../../../reference/swig.interface-file.rst:231
 msgid "``float``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:227
+#: ../../../reference/swig.interface-file.rst:232
 msgid "``double``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:229
+#: ../../../reference/swig.interface-file.rst:234
 msgid ""
 "In the following descriptions, we reference a generic ``DATA_TYPE``, which "
 "could be any of the C data types listed above, and ``DIM_TYPE`` which should "
 "be one of the many types of integers."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:233
+#: ../../../reference/swig.interface-file.rst:238
 msgid ""
 "The typemap signatures are largely differentiated on the name given to the "
 "buffer pointer.  Names with ``FARRAY`` are for Fortran-ordered arrays, and "
 "names with ``ARRAY`` are for C-ordered (or 1D arrays)."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:238
+#: ../../../reference/swig.interface-file.rst:243
 msgid "Input Arrays"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:240
+#: ../../../reference/swig.interface-file.rst:245
 msgid ""
 "Input arrays are defined as arrays of data that are passed into a routine "
 "but are not altered in-place or returned to the user.  The Python input "
@@ -386,119 +394,119 @@ msgid ""
 "signatures are"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:246
-#: ../../../reference/swig.interface-file.rst:290
-#: ../../../reference/swig.interface-file.rst:350
-#: ../../../reference/swig.interface-file.rst:397
-#: ../../../reference/swig.interface-file.rst:432
+#: ../../../reference/swig.interface-file.rst:251
+#: ../../../reference/swig.interface-file.rst:295
+#: ../../../reference/swig.interface-file.rst:355
+#: ../../../reference/swig.interface-file.rst:402
+#: ../../../reference/swig.interface-file.rst:437
 msgid "1D:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:248
+#: ../../../reference/swig.interface-file.rst:253
 msgid "``(   DATA_TYPE IN_ARRAY1[ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:249
+#: ../../../reference/swig.interface-file.rst:254
 msgid "``(   DATA_TYPE* IN_ARRAY1, int DIM1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:250
+#: ../../../reference/swig.interface-file.rst:255
 msgid "``(   int DIM1, DATA_TYPE* IN_ARRAY1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:252
-#: ../../../reference/swig.interface-file.rst:296
-#: ../../../reference/swig.interface-file.rst:356
-#: ../../../reference/swig.interface-file.rst:402
-#: ../../../reference/swig.interface-file.rst:437
+#: ../../../reference/swig.interface-file.rst:257
+#: ../../../reference/swig.interface-file.rst:301
+#: ../../../reference/swig.interface-file.rst:361
+#: ../../../reference/swig.interface-file.rst:407
+#: ../../../reference/swig.interface-file.rst:442
 msgid "2D:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:254
+#: ../../../reference/swig.interface-file.rst:259
 msgid "``(   DATA_TYPE IN_ARRAY2[ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:255
+#: ../../../reference/swig.interface-file.rst:260
 msgid "``(   DATA_TYPE* IN_ARRAY2, int DIM1, int DIM2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:256
+#: ../../../reference/swig.interface-file.rst:261
 msgid "``(   int DIM1, int DIM2, DATA_TYPE* IN_ARRAY2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:257
+#: ../../../reference/swig.interface-file.rst:262
 msgid "``(   DATA_TYPE* IN_FARRAY2, int DIM1, int DIM2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:258
+#: ../../../reference/swig.interface-file.rst:263
 msgid "``(   int DIM1, int DIM2, DATA_TYPE* IN_FARRAY2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:260
-#: ../../../reference/swig.interface-file.rst:304
-#: ../../../reference/swig.interface-file.rst:360
-#: ../../../reference/swig.interface-file.rst:409
-#: ../../../reference/swig.interface-file.rst:444
+#: ../../../reference/swig.interface-file.rst:265
+#: ../../../reference/swig.interface-file.rst:309
+#: ../../../reference/swig.interface-file.rst:365
+#: ../../../reference/swig.interface-file.rst:414
+#: ../../../reference/swig.interface-file.rst:449
 msgid "3D:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:262
+#: ../../../reference/swig.interface-file.rst:267
 msgid "``(   DATA_TYPE IN_ARRAY3[ANY][ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:263
+#: ../../../reference/swig.interface-file.rst:268
 msgid "``(   DATA_TYPE* IN_ARRAY3, int DIM1, int DIM2, int DIM3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:264
+#: ../../../reference/swig.interface-file.rst:269
 msgid "``(   int DIM1, int DIM2, int DIM3, DATA_TYPE* IN_ARRAY3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:265
+#: ../../../reference/swig.interface-file.rst:270
 msgid "``(   DATA_TYPE* IN_FARRAY3, int DIM1, int DIM2, int DIM3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:266
+#: ../../../reference/swig.interface-file.rst:271
 msgid "``(   int DIM1, int DIM2, int DIM3, DATA_TYPE* IN_FARRAY3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:268
-#: ../../../reference/swig.interface-file.rst:312
-#: ../../../reference/swig.interface-file.rst:364
-#: ../../../reference/swig.interface-file.rst:416
-#: ../../../reference/swig.interface-file.rst:451
+#: ../../../reference/swig.interface-file.rst:273
+#: ../../../reference/swig.interface-file.rst:317
+#: ../../../reference/swig.interface-file.rst:369
+#: ../../../reference/swig.interface-file.rst:421
+#: ../../../reference/swig.interface-file.rst:456
 msgid "4D:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:270
+#: ../../../reference/swig.interface-file.rst:275
 msgid "``(DATA_TYPE IN_ARRAY4[ANY][ANY][ANY][ANY])``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:271
+#: ../../../reference/swig.interface-file.rst:276
 msgid ""
 "``(DATA_TYPE* IN_ARRAY4, DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, "
 "DIM_TYPE DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:272
+#: ../../../reference/swig.interface-file.rst:277
 msgid ""
 "``(DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, , DIM_TYPE DIM4, DATA_TYPE* "
 "IN_ARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:273
+#: ../../../reference/swig.interface-file.rst:278
 msgid ""
 "``(DATA_TYPE* IN_FARRAY4, DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, "
 "DIM_TYPE DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:274
+#: ../../../reference/swig.interface-file.rst:279
 msgid ""
 "``(DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, DIM_TYPE DIM4, DATA_TYPE* "
 "IN_FARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:276
+#: ../../../reference/swig.interface-file.rst:281
 msgid ""
 "The first signature listed, ``( DATA_TYPE IN_ARRAY[ANY] )`` is for one-"
 "dimensional arrays with hard-coded dimensions.  Likewise, ``( DATA_TYPE "
@@ -506,11 +514,11 @@ msgid ""
 "dimensions, and similarly for three-dimensional."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:282
+#: ../../../reference/swig.interface-file.rst:287
 msgid "In-Place Arrays"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:284
+#: ../../../reference/swig.interface-file.rst:289
 msgid ""
 "In-place arrays are defined as arrays that are modified in-place.  The input "
 "values may or may not be used, but the values at the time the function "
@@ -518,93 +526,93 @@ msgid ""
 "NumPy array of the required type.  The in-place signatures are"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:292
+#: ../../../reference/swig.interface-file.rst:297
 msgid "``(   DATA_TYPE INPLACE_ARRAY1[ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:293
+#: ../../../reference/swig.interface-file.rst:298
 msgid "``(   DATA_TYPE* INPLACE_ARRAY1, int DIM1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:294
+#: ../../../reference/swig.interface-file.rst:299
 msgid "``(   int DIM1, DATA_TYPE* INPLACE_ARRAY1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:298
+#: ../../../reference/swig.interface-file.rst:303
 msgid "``(   DATA_TYPE INPLACE_ARRAY2[ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:299
+#: ../../../reference/swig.interface-file.rst:304
 msgid "``(   DATA_TYPE* INPLACE_ARRAY2, int DIM1, int DIM2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:300
+#: ../../../reference/swig.interface-file.rst:305
 msgid "``(   int DIM1, int DIM2, DATA_TYPE* INPLACE_ARRAY2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:301
+#: ../../../reference/swig.interface-file.rst:306
 msgid "``(   DATA_TYPE* INPLACE_FARRAY2, int DIM1, int DIM2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:302
+#: ../../../reference/swig.interface-file.rst:307
 msgid "``(   int DIM1, int DIM2, DATA_TYPE* INPLACE_FARRAY2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:306
+#: ../../../reference/swig.interface-file.rst:311
 msgid "``(   DATA_TYPE INPLACE_ARRAY3[ANY][ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:307
+#: ../../../reference/swig.interface-file.rst:312
 msgid "``(   DATA_TYPE* INPLACE_ARRAY3, int DIM1, int DIM2, int DIM3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:308
+#: ../../../reference/swig.interface-file.rst:313
 msgid "``(   int DIM1, int DIM2, int DIM3, DATA_TYPE* INPLACE_ARRAY3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:309
+#: ../../../reference/swig.interface-file.rst:314
 msgid "``(   DATA_TYPE* INPLACE_FARRAY3, int DIM1, int DIM2, int DIM3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:310
+#: ../../../reference/swig.interface-file.rst:315
 msgid "``(   int DIM1, int DIM2, int DIM3, DATA_TYPE* INPLACE_FARRAY3 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:314
+#: ../../../reference/swig.interface-file.rst:319
 msgid "``(DATA_TYPE INPLACE_ARRAY4[ANY][ANY][ANY][ANY])``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:315
+#: ../../../reference/swig.interface-file.rst:320
 msgid ""
 "``(DATA_TYPE* INPLACE_ARRAY4, DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, "
 "DIM_TYPE DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:316
+#: ../../../reference/swig.interface-file.rst:321
 msgid ""
 "``(DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, , DIM_TYPE DIM4, DATA_TYPE* "
 "INPLACE_ARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:317
+#: ../../../reference/swig.interface-file.rst:322
 msgid ""
 "``(DATA_TYPE* INPLACE_FARRAY4, DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, "
 "DIM_TYPE DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:318
+#: ../../../reference/swig.interface-file.rst:323
 msgid ""
 "``(DIM_TYPE DIM1, DIM_TYPE DIM2, DIM_TYPE DIM3, DIM_TYPE DIM4, DATA_TYPE* "
 "INPLACE_FARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:320
+#: ../../../reference/swig.interface-file.rst:325
 msgid ""
 "These typemaps now check to make sure that the ``INPLACE_ARRAY`` arguments "
 "use native byte ordering.  If not, an exception is raised."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:323
+#: ../../../reference/swig.interface-file.rst:328
 msgid ""
 "There is also a \"flat\" in-place array for situations in which you would "
 "like to modify or process each element, regardless of the number of "
@@ -613,19 +621,19 @@ msgid ""
 "continuity but allows either C or Fortran ordering."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:329
+#: ../../../reference/swig.interface-file.rst:334
 msgid "ND:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:331
+#: ../../../reference/swig.interface-file.rst:336
 msgid "``(DATA_TYPE* INPLACE_ARRAY_FLAT, DIM_TYPE DIM_FLAT)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:335
+#: ../../../reference/swig.interface-file.rst:340
 msgid "Argout Arrays"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:337
+#: ../../../reference/swig.interface-file.rst:342
 msgid ""
 "Argout arrays are arrays that appear in the input arguments in C, but are in "
 "fact output arrays.  This pattern occurs often when there is more than one "
@@ -640,31 +648,31 @@ msgid ""
 "The argout signatures are"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:352
+#: ../../../reference/swig.interface-file.rst:357
 msgid "``(   DATA_TYPE ARGOUT_ARRAY1[ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:353
+#: ../../../reference/swig.interface-file.rst:358
 msgid "``(   DATA_TYPE* ARGOUT_ARRAY1, int DIM1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:354
+#: ../../../reference/swig.interface-file.rst:359
 msgid "``(   int DIM1, DATA_TYPE* ARGOUT_ARRAY1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:358
+#: ../../../reference/swig.interface-file.rst:363
 msgid "``(   DATA_TYPE ARGOUT_ARRAY2[ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:362
+#: ../../../reference/swig.interface-file.rst:367
 msgid "``(   DATA_TYPE ARGOUT_ARRAY3[ANY][ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:366
+#: ../../../reference/swig.interface-file.rst:371
 msgid "``(   DATA_TYPE ARGOUT_ARRAY4[ANY][ANY][ANY][ANY] )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:368
+#: ../../../reference/swig.interface-file.rst:373
 msgid ""
 "These are typically used in situations where in C/C++, you would allocate "
 "a(n) array(s) on the heap, and call the function to fill the array(s) "
@@ -672,7 +680,7 @@ msgid ""
 "array objects."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:373
+#: ../../../reference/swig.interface-file.rst:378
 msgid ""
 "Note that we support ``DATA_TYPE*`` argout typemaps in 1D, but not 2D or "
 "3D.  This is because of a quirk with the `SWIG`_ typemap syntax and cannot "
@@ -680,11 +688,11 @@ msgid ""
 "will take a single argument representing ``DIM1``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:379
+#: ../../../reference/swig.interface-file.rst:384
 msgid "Argout View Arrays"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:381
+#: ../../../reference/swig.interface-file.rst:386
 msgid ""
 "Argoutview arrays are for when your C code provides you with a view of its "
 "internal data and does not require any memory to be allocated by the user.  "
@@ -697,7 +705,7 @@ msgid ""
 "where you simply have no other choice."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:392
+#: ../../../reference/swig.interface-file.rst:397
 msgid ""
 "The C code to be wrapped for argoutview arrays are characterized by "
 "pointers: pointers to the dimensions and double pointers to the data, so "
@@ -705,171 +713,171 @@ msgid ""
 "signatures are therefore"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:399
+#: ../../../reference/swig.interface-file.rst:404
 msgid "``( DATA_TYPE** ARGOUTVIEW_ARRAY1, DIM_TYPE* DIM1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:400
+#: ../../../reference/swig.interface-file.rst:405
 msgid "``( DIM_TYPE* DIM1, DATA_TYPE** ARGOUTVIEW_ARRAY1 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:404
+#: ../../../reference/swig.interface-file.rst:409
 msgid "``( DATA_TYPE** ARGOUTVIEW_ARRAY2, DIM_TYPE* DIM1, DIM_TYPE* DIM2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:405
+#: ../../../reference/swig.interface-file.rst:410
 msgid "``( DIM_TYPE* DIM1, DIM_TYPE* DIM2, DATA_TYPE** ARGOUTVIEW_ARRAY2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:406
+#: ../../../reference/swig.interface-file.rst:411
 msgid "``( DATA_TYPE** ARGOUTVIEW_FARRAY2, DIM_TYPE* DIM1, DIM_TYPE* DIM2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:407
+#: ../../../reference/swig.interface-file.rst:412
 msgid "``( DIM_TYPE* DIM1, DIM_TYPE* DIM2, DATA_TYPE** ARGOUTVIEW_FARRAY2 )``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:411
+#: ../../../reference/swig.interface-file.rst:416
 msgid ""
 "``( DATA_TYPE** ARGOUTVIEW_ARRAY3, DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* "
 "DIM3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:412
+#: ../../../reference/swig.interface-file.rst:417
 msgid ""
 "``( DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DATA_TYPE** "
 "ARGOUTVIEW_ARRAY3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:413
+#: ../../../reference/swig.interface-file.rst:418
 msgid ""
 "``( DATA_TYPE** ARGOUTVIEW_FARRAY3, DIM_TYPE* DIM1, DIM_TYPE* DIM2, "
 "DIM_TYPE* DIM3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:414
+#: ../../../reference/swig.interface-file.rst:419
 msgid ""
 "``( DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DATA_TYPE** "
 "ARGOUTVIEW_FARRAY3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:418
+#: ../../../reference/swig.interface-file.rst:423
 msgid ""
 "``(DATA_TYPE** ARGOUTVIEW_ARRAY4, DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* "
 "DIM3, DIM_TYPE* DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:419
+#: ../../../reference/swig.interface-file.rst:424
 msgid ""
 "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DIM_TYPE* DIM4, "
 "DATA_TYPE** ARGOUTVIEW_ARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:420
+#: ../../../reference/swig.interface-file.rst:425
 msgid ""
 "``(DATA_TYPE** ARGOUTVIEW_FARRAY4, DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* "
 "DIM3, DIM_TYPE* DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:421
+#: ../../../reference/swig.interface-file.rst:426
 msgid ""
 "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DIM_TYPE* DIM4, "
 "DATA_TYPE** ARGOUTVIEW_FARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:423
+#: ../../../reference/swig.interface-file.rst:428
 msgid ""
 "Note that arrays with hard-coded dimensions are not supported.  These cannot "
 "follow the double pointer signatures of these typemaps."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:427
+#: ../../../reference/swig.interface-file.rst:432
 msgid "Memory Managed Argout View Arrays"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:429
+#: ../../../reference/swig.interface-file.rst:434
 msgid ""
 "A recent addition to ``numpy.i`` are typemaps that permit argout arrays with "
 "views into memory that is managed."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:434
+#: ../../../reference/swig.interface-file.rst:439
 msgid "``(DATA_TYPE** ARGOUTVIEWM_ARRAY1, DIM_TYPE* DIM1)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:435
+#: ../../../reference/swig.interface-file.rst:440
 msgid "``(DIM_TYPE* DIM1, DATA_TYPE** ARGOUTVIEWM_ARRAY1)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:439
+#: ../../../reference/swig.interface-file.rst:444
 msgid "``(DATA_TYPE** ARGOUTVIEWM_ARRAY2, DIM_TYPE* DIM1, DIM_TYPE* DIM2)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:440
+#: ../../../reference/swig.interface-file.rst:445
 msgid "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DATA_TYPE** ARGOUTVIEWM_ARRAY2)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:441
+#: ../../../reference/swig.interface-file.rst:446
 msgid "``(DATA_TYPE** ARGOUTVIEWM_FARRAY2, DIM_TYPE* DIM1, DIM_TYPE* DIM2)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:442
+#: ../../../reference/swig.interface-file.rst:447
 msgid "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DATA_TYPE** ARGOUTVIEWM_FARRAY2)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:446
+#: ../../../reference/swig.interface-file.rst:451
 msgid ""
 "``(DATA_TYPE** ARGOUTVIEWM_ARRAY3, DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* "
 "DIM3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:447
+#: ../../../reference/swig.interface-file.rst:452
 msgid ""
 "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DATA_TYPE** "
 "ARGOUTVIEWM_ARRAY3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:448
+#: ../../../reference/swig.interface-file.rst:453
 msgid ""
 "``(DATA_TYPE** ARGOUTVIEWM_FARRAY3, DIM_TYPE* DIM1, DIM_TYPE* DIM2, "
 "DIM_TYPE* DIM3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:449
+#: ../../../reference/swig.interface-file.rst:454
 msgid ""
 "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DATA_TYPE** "
 "ARGOUTVIEWM_FARRAY3)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:453
+#: ../../../reference/swig.interface-file.rst:458
 msgid ""
 "``(DATA_TYPE** ARGOUTVIEWM_ARRAY4, DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* "
 "DIM3, DIM_TYPE* DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:454
+#: ../../../reference/swig.interface-file.rst:459
 msgid ""
 "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DIM_TYPE* DIM4, "
 "DATA_TYPE** ARGOUTVIEWM_ARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:455
+#: ../../../reference/swig.interface-file.rst:460
 msgid ""
 "``(DATA_TYPE** ARGOUTVIEWM_FARRAY4, DIM_TYPE* DIM1, DIM_TYPE* DIM2, "
 "DIM_TYPE* DIM3, DIM_TYPE* DIM4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:456
+#: ../../../reference/swig.interface-file.rst:461
 msgid ""
 "``(DIM_TYPE* DIM1, DIM_TYPE* DIM2, DIM_TYPE* DIM3, DIM_TYPE* DIM4, "
 "DATA_TYPE** ARGOUTVIEWM_FARRAY4)``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:460
+#: ../../../reference/swig.interface-file.rst:465
 msgid "Output Arrays"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:462
+#: ../../../reference/swig.interface-file.rst:467
 msgid ""
 "The ``numpy.i`` interface file does not support typemaps for output arrays, "
 "for several reasons.  First, C/C++ return arguments are limited to a single "
@@ -878,21 +886,21 @@ msgid ""
 "arguments.  In other words::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:468
+#: ../../../reference/swig.interface-file.rst:473
 msgid "double[3] newVector(double x, double y, double z);"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:470
+#: ../../../reference/swig.interface-file.rst:475
 msgid ""
 "is not legal C/C++ syntax.  Therefore, we cannot provide typemaps of the "
 "form::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:473
+#: ../../../reference/swig.interface-file.rst:478
 msgid "%typemap(out) (TYPE[ANY]);"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:475
+#: ../../../reference/swig.interface-file.rst:480
 msgid ""
 "If you run into a situation where a function or method is returning a "
 "pointer to an array, your best bet is to write your own version of the "
@@ -900,42 +908,42 @@ msgid ""
 "methods or ``%ignore`` and ``%rename`` for the case of functions."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:481
+#: ../../../reference/swig.interface-file.rst:486
 msgid "Other Common Types: bool"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:483
+#: ../../../reference/swig.interface-file.rst:488
 msgid ""
 "Note that C++ type ``bool`` is not supported in the list in the `Available "
 "Typemaps`_ section.  NumPy bools are a single byte, while the C++ ``bool`` "
 "is four bytes (at least on my system).  Therefore::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:487
+#: ../../../reference/swig.interface-file.rst:492
 msgid "%numpy_typemaps(bool, NPY_BOOL, int)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:489
+#: ../../../reference/swig.interface-file.rst:494
 msgid ""
 "will result in typemaps that will produce code that reference improper data "
 "lengths.  You can implement the following macro expansion::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:493
+#: ../../../reference/swig.interface-file.rst:498
 msgid "%numpy_typemaps(bool, NPY_UINT, int)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:495
+#: ../../../reference/swig.interface-file.rst:500
 msgid ""
 "to fix the data length problem, and `Input Arrays`_ will work fine, but `In-"
 "Place Arrays`_ might fail type-checking."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:499
+#: ../../../reference/swig.interface-file.rst:504
 msgid "Other Common Types: complex"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:501
+#: ../../../reference/swig.interface-file.rst:506
 msgid ""
 "Typemap conversions for complex floating-point types is also not supported "
 "automatically.  This is because Python and NumPy are written in C, which "
@@ -943,7 +951,7 @@ msgid ""
 "own (essentially equivalent) ``struct`` definitions for complex variables::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:507
+#: ../../../reference/swig.interface-file.rst:512
 msgid ""
 "/* Python */\n"
 "typedef struct {double real; double imag;} Py_complex;\n"
@@ -953,18 +961,18 @@ msgid ""
 "typedef struct {double real, imag;} npy_cdouble;"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:514
+#: ../../../reference/swig.interface-file.rst:519
 msgid "We could have implemented::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:516
+#: ../../../reference/swig.interface-file.rst:521
 msgid ""
 "%numpy_typemaps(Py_complex , NPY_CDOUBLE, int)\n"
 "%numpy_typemaps(npy_cfloat , NPY_CFLOAT , int)\n"
 "%numpy_typemaps(npy_cdouble, NPY_CDOUBLE, int)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:520
+#: ../../../reference/swig.interface-file.rst:525
 msgid ""
 "which would have provided automatic type conversions for arrays of type "
 "``Py_complex``, ``npy_cfloat`` and ``npy_cdouble``.  However, it seemed "
@@ -978,11 +986,11 @@ msgid ""
 "argument) should work."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:533
+#: ../../../reference/swig.interface-file.rst:538
 msgid "NumPy array scalars and SWIG"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:535
+#: ../../../reference/swig.interface-file.rst:540
 msgid ""
 "`SWIG`_ has sophisticated type checking for numerical types.  For example, "
 "if your C/C++ routine expects an integer as input, the code generated by "
@@ -999,15 +1007,15 @@ msgid ""
 "machine.)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:550
+#: ../../../reference/swig.interface-file.rst:555
 msgid "If you get a Python error that looks like the following::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:552
+#: ../../../reference/swig.interface-file.rst:557
 msgid "TypeError: in method 'MyClass_MyMethod', argument 2 of type 'int'"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:554
+#: ../../../reference/swig.interface-file.rst:559
 msgid ""
 "and the argument you are passing is an integer extracted from a NumPy array, "
 "then you have stumbled upon this problem.  The solution is to modify the "
@@ -1016,22 +1024,22 @@ msgid ""
 "for you.  Simply copy the file::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:561
+#: ../../../reference/swig.interface-file.rst:566
 msgid "pyfragments.swg"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:563
+#: ../../../reference/swig.interface-file.rst:568
 msgid ""
 "to the working build directory for you project, and this problem will be "
 "fixed.  It is suggested that you do this anyway, as it only increases the "
 "capabilities of your Python interface."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:568
+#: ../../../reference/swig.interface-file.rst:573
 msgid "Why is There a Second File?"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:570
+#: ../../../reference/swig.interface-file.rst:575
 msgid ""
 "The `SWIG`_ type checking and conversion system is a complicated combination "
 "of C macros, `SWIG`_ macros, `SWIG`_ typemaps and `SWIG`_ fragments.  "
@@ -1041,7 +1049,7 @@ msgid ""
 "once."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:577
+#: ../../../reference/swig.interface-file.rst:582
 msgid ""
 "There is a fragment for converting a Python integer to a C ``long``.  There "
 "is a different fragment that converts a Python integer to a C ``int``, that "
@@ -1055,11 +1063,11 @@ msgid ""
 "ignored."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:590
+#: ../../../reference/swig.interface-file.rst:595
 msgid "Helper functions"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:592
+#: ../../../reference/swig.interface-file.rst:597
 msgid ""
 "The ``numpy.i`` file contains several macros and routines that it uses "
 "internally to build its typemaps.  However, these functions may be useful "
@@ -1070,74 +1078,74 @@ msgid ""
 "force these fragments to appear in your code using::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:601
+#: ../../../reference/swig.interface-file.rst:606
 msgid "%fragment(\"NumPy_Fragments\");"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:603
+#: ../../../reference/swig.interface-file.rst:608
 msgid "in your `SWIG`_ interface file."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:606
+#: ../../../reference/swig.interface-file.rst:611
 msgid "Macros"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:608
+#: ../../../reference/swig.interface-file.rst:613
 msgid "**is_array(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:609
+#: ../../../reference/swig.interface-file.rst:614
 msgid ""
 "Evaluates as true if ``a`` is non-``NULL`` and can be cast to a "
 "``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:612
+#: ../../../reference/swig.interface-file.rst:617
 msgid "**array_type(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:613
+#: ../../../reference/swig.interface-file.rst:618
 msgid ""
 "Evaluates to the integer data type code of ``a``, assuming ``a`` can be cast "
 "to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:616
+#: ../../../reference/swig.interface-file.rst:621
 msgid "**array_numdims(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:617
+#: ../../../reference/swig.interface-file.rst:622
 msgid ""
 "Evaluates to the integer number of dimensions of ``a``, assuming ``a`` can "
 "be cast to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:620
+#: ../../../reference/swig.interface-file.rst:625
 msgid "**array_dimensions(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:621
+#: ../../../reference/swig.interface-file.rst:626
 msgid ""
 "Evaluates to an array of type ``npy_intp`` and length ``array_numdims(a)``, "
 "giving the lengths of all of the dimensions of ``a``, assuming ``a`` can be "
 "cast to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:625
+#: ../../../reference/swig.interface-file.rst:630
 msgid "**array_size(a,i)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:626
+#: ../../../reference/swig.interface-file.rst:631
 msgid ""
 "Evaluates to the ``i``-th dimension size of ``a``, assuming ``a`` can be "
 "cast to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:629
+#: ../../../reference/swig.interface-file.rst:634
 msgid "**array_strides(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:630
+#: ../../../reference/swig.interface-file.rst:635
 msgid ""
 "Evaluates to an array of type ``npy_intp`` and length ``array_numdims(a)``, "
 "giving the stridess of all of the dimensions of ``a``, assuming ``a`` can be "
@@ -1145,245 +1153,245 @@ msgid ""
 "element and its immediate neighbor along the same axis."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:636
+#: ../../../reference/swig.interface-file.rst:641
 msgid "**array_stride(a,i)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:637
+#: ../../../reference/swig.interface-file.rst:642
 msgid ""
 "Evaluates to the ``i``-th stride of ``a``, assuming ``a`` can be cast to a "
 "``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:640
+#: ../../../reference/swig.interface-file.rst:645
 msgid "**array_data(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:641
+#: ../../../reference/swig.interface-file.rst:646
 msgid ""
 "Evaluates to a pointer of type ``void*`` that points to the data buffer of "
 "``a``, assuming ``a`` can be cast to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:644
+#: ../../../reference/swig.interface-file.rst:649
 msgid "**array_descr(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:645
+#: ../../../reference/swig.interface-file.rst:650
 msgid ""
 "Returns a borrowed reference to the dtype property (``PyArray_Descr*``) of "
 "``a``, assuming ``a`` can be cast to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:649
+#: ../../../reference/swig.interface-file.rst:654
 msgid "**array_flags(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:650
+#: ../../../reference/swig.interface-file.rst:655
 msgid ""
 "Returns an integer representing the flags of ``a``, assuming ``a`` can be "
 "cast to a ``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:653
+#: ../../../reference/swig.interface-file.rst:658
 msgid "**array_enableflags(a,f)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:654
+#: ../../../reference/swig.interface-file.rst:659
 msgid ""
 "Sets the flag represented by ``f`` of ``a``, assuming ``a`` can be cast to a "
 "``PyArrayObject*``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:657
+#: ../../../reference/swig.interface-file.rst:662
 msgid "**array_is_contiguous(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:658
+#: ../../../reference/swig.interface-file.rst:663
 msgid ""
 "Evaluates as true if ``a`` is a contiguous array.  Equivalent to "
 "``(PyArray_ISCONTIGUOUS(a))``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:661
+#: ../../../reference/swig.interface-file.rst:666
 msgid "**array_is_native(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:662
+#: ../../../reference/swig.interface-file.rst:667
 msgid ""
 "Evaluates as true if the data buffer of ``a`` uses native byte order.  "
 "Equivalent to ``(PyArray_ISNOTSWAPPED(a))``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:665
+#: ../../../reference/swig.interface-file.rst:670
 msgid "**array_is_fortran(a)**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:666
+#: ../../../reference/swig.interface-file.rst:671
 msgid "Evaluates as true if ``a`` is FORTRAN ordered."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:669
+#: ../../../reference/swig.interface-file.rst:674
 msgid "Routines"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:671
+#: ../../../reference/swig.interface-file.rst:676
 msgid "**pytype_string()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:672
-#: ../../../reference/swig.interface-file.rst:682
+#: ../../../reference/swig.interface-file.rst:677
+#: ../../../reference/swig.interface-file.rst:687
 msgid "Return type: ``const char*``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:674
-#: ../../../reference/swig.interface-file.rst:684
-#: ../../../reference/swig.interface-file.rst:694
-#: ../../../reference/swig.interface-file.rst:709
-#: ../../../reference/swig.interface-file.rst:723
-#: ../../../reference/swig.interface-file.rst:742
-#: ../../../reference/swig.interface-file.rst:778
-#: ../../../reference/swig.interface-file.rst:797
-#: ../../../reference/swig.interface-file.rst:816
-#: ../../../reference/swig.interface-file.rst:827
-#: ../../../reference/swig.interface-file.rst:838
-#: ../../../reference/swig.interface-file.rst:852
-#: ../../../reference/swig.interface-file.rst:870
-#: ../../../reference/swig.interface-file.rst:887
+#: ../../../reference/swig.interface-file.rst:679
+#: ../../../reference/swig.interface-file.rst:689
+#: ../../../reference/swig.interface-file.rst:699
+#: ../../../reference/swig.interface-file.rst:714
+#: ../../../reference/swig.interface-file.rst:728
+#: ../../../reference/swig.interface-file.rst:747
+#: ../../../reference/swig.interface-file.rst:783
+#: ../../../reference/swig.interface-file.rst:802
+#: ../../../reference/swig.interface-file.rst:821
+#: ../../../reference/swig.interface-file.rst:832
+#: ../../../reference/swig.interface-file.rst:843
+#: ../../../reference/swig.interface-file.rst:857
+#: ../../../reference/swig.interface-file.rst:875
+#: ../../../reference/swig.interface-file.rst:892
 msgid "Arguments:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:676
+#: ../../../reference/swig.interface-file.rst:681
 msgid "``PyObject* py_obj``, a general Python object."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:678
+#: ../../../reference/swig.interface-file.rst:683
 msgid "Return a string describing the type of ``py_obj``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:681
+#: ../../../reference/swig.interface-file.rst:686
 msgid "**typecode_string()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:686
+#: ../../../reference/swig.interface-file.rst:691
 msgid "``int typecode``, a NumPy integer typecode."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:688
+#: ../../../reference/swig.interface-file.rst:693
 msgid ""
 "Return a string describing the type corresponding to the NumPy ``typecode``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:691
+#: ../../../reference/swig.interface-file.rst:696
 msgid "**type_match()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:692
-#: ../../../reference/swig.interface-file.rst:814
-#: ../../../reference/swig.interface-file.rst:825
-#: ../../../reference/swig.interface-file.rst:836
-#: ../../../reference/swig.interface-file.rst:850
-#: ../../../reference/swig.interface-file.rst:868
-#: ../../../reference/swig.interface-file.rst:885
+#: ../../../reference/swig.interface-file.rst:697
+#: ../../../reference/swig.interface-file.rst:819
+#: ../../../reference/swig.interface-file.rst:830
+#: ../../../reference/swig.interface-file.rst:841
+#: ../../../reference/swig.interface-file.rst:855
+#: ../../../reference/swig.interface-file.rst:873
+#: ../../../reference/swig.interface-file.rst:890
 msgid "Return type: ``int``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:696
+#: ../../../reference/swig.interface-file.rst:701
 msgid "``int actual_type``, the NumPy typecode of a NumPy array."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:698
+#: ../../../reference/swig.interface-file.rst:703
 msgid "``int desired_type``, the desired NumPy typecode."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:700
+#: ../../../reference/swig.interface-file.rst:705
 msgid ""
 "Make sure that ``actual_type`` is compatible with ``desired_type``.  For "
 "example, this allows character and byte types, or int and long types, to "
 "match.  This is now equivalent to ``PyArray_EquivTypenums()``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:706
+#: ../../../reference/swig.interface-file.rst:711
 msgid "**obj_to_array_no_conversion()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:707
-#: ../../../reference/swig.interface-file.rst:721
-#: ../../../reference/swig.interface-file.rst:740
-#: ../../../reference/swig.interface-file.rst:760
-#: ../../../reference/swig.interface-file.rst:776
-#: ../../../reference/swig.interface-file.rst:795
+#: ../../../reference/swig.interface-file.rst:712
+#: ../../../reference/swig.interface-file.rst:726
+#: ../../../reference/swig.interface-file.rst:745
+#: ../../../reference/swig.interface-file.rst:765
+#: ../../../reference/swig.interface-file.rst:781
+#: ../../../reference/swig.interface-file.rst:800
 msgid "Return type: ``PyArrayObject*``"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:711
-#: ../../../reference/swig.interface-file.rst:725
-#: ../../../reference/swig.interface-file.rst:780
-#: ../../../reference/swig.interface-file.rst:799
+#: ../../../reference/swig.interface-file.rst:716
+#: ../../../reference/swig.interface-file.rst:730
+#: ../../../reference/swig.interface-file.rst:785
+#: ../../../reference/swig.interface-file.rst:804
 msgid "``PyObject* input``, a general Python object."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:713
+#: ../../../reference/swig.interface-file.rst:718
 msgid "``int typecode``, the desired NumPy typecode."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:715
+#: ../../../reference/swig.interface-file.rst:720
 msgid ""
 "Cast ``input`` to a ``PyArrayObject*`` if legal, and ensure that it is of "
 "type ``typecode``.  If ``input`` cannot be cast, or the ``typecode`` is "
 "wrong, set a Python error and return ``NULL``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:720
+#: ../../../reference/swig.interface-file.rst:725
 msgid "**obj_to_array_allow_conversion()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:727
-#: ../../../reference/swig.interface-file.rst:782
-#: ../../../reference/swig.interface-file.rst:801
+#: ../../../reference/swig.interface-file.rst:732
+#: ../../../reference/swig.interface-file.rst:787
+#: ../../../reference/swig.interface-file.rst:806
 msgid "``int typecode``, the desired NumPy typecode of the resulting array."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:730
-#: ../../../reference/swig.interface-file.rst:746
-#: ../../../reference/swig.interface-file.rst:766
-#: ../../../reference/swig.interface-file.rst:785
-#: ../../../reference/swig.interface-file.rst:804
+#: ../../../reference/swig.interface-file.rst:735
+#: ../../../reference/swig.interface-file.rst:751
+#: ../../../reference/swig.interface-file.rst:771
+#: ../../../reference/swig.interface-file.rst:790
+#: ../../../reference/swig.interface-file.rst:809
 msgid ""
 "``int* is_new_object``, returns a value of 0 if no conversion performed, "
 "else 1."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:733
+#: ../../../reference/swig.interface-file.rst:738
 msgid ""
 "Convert ``input`` to a NumPy array with the given ``typecode``. On success, "
 "return a valid ``PyArrayObject*`` with the correct type.  On failure, the "
 "Python error string will be set and the routine returns ``NULL``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:739
+#: ../../../reference/swig.interface-file.rst:744
 msgid "**make_contiguous()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:744
-#: ../../../reference/swig.interface-file.rst:764
-#: ../../../reference/swig.interface-file.rst:818
-#: ../../../reference/swig.interface-file.rst:840
-#: ../../../reference/swig.interface-file.rst:854
-#: ../../../reference/swig.interface-file.rst:872
-#: ../../../reference/swig.interface-file.rst:889
+#: ../../../reference/swig.interface-file.rst:749
+#: ../../../reference/swig.interface-file.rst:769
+#: ../../../reference/swig.interface-file.rst:823
+#: ../../../reference/swig.interface-file.rst:845
+#: ../../../reference/swig.interface-file.rst:859
+#: ../../../reference/swig.interface-file.rst:877
+#: ../../../reference/swig.interface-file.rst:894
 msgid "``PyArrayObject* ary``, a NumPy array."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:749
+#: ../../../reference/swig.interface-file.rst:754
 msgid "``int min_dims``, minimum allowable dimensions."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:751
+#: ../../../reference/swig.interface-file.rst:756
 msgid "``int max_dims``, maximum allowable dimensions."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:753
+#: ../../../reference/swig.interface-file.rst:758
 msgid ""
 "Check to see if ``ary`` is contiguous.  If so, return the input pointer and "
 "flag it as not a new object.  If it is not contiguous, create a new "
@@ -1391,15 +1399,15 @@ msgid ""
 "return the pointer."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:759
+#: ../../../reference/swig.interface-file.rst:764
 msgid "**make_fortran()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:762
+#: ../../../reference/swig.interface-file.rst:767
 msgid "Arguments"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:769
+#: ../../../reference/swig.interface-file.rst:774
 msgid ""
 "Check to see if ``ary`` is Fortran contiguous.  If so, return the input "
 "pointer and flag it as not a new object.  If it is not Fortran contiguous, "
@@ -1407,22 +1415,22 @@ msgid ""
 "object and return the pointer."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:775
+#: ../../../reference/swig.interface-file.rst:780
 msgid "**obj_to_array_contiguous_allow_conversion()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:788
+#: ../../../reference/swig.interface-file.rst:793
 msgid ""
 "Convert ``input`` to a contiguous ``PyArrayObject*`` of the specified type.  "
 "If the input object is not a contiguous ``PyArrayObject*``, a new one will "
 "be created and the new object flag will be set."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:794
+#: ../../../reference/swig.interface-file.rst:799
 msgid "**obj_to_array_fortran_allow_conversion()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:807
+#: ../../../reference/swig.interface-file.rst:812
 msgid ""
 "Convert ``input`` to a Fortran contiguous ``PyArrayObject*`` of the "
 "specified type.  If the input object is not a Fortran contiguous "
@@ -1430,124 +1438,124 @@ msgid ""
 "be set."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:813
+#: ../../../reference/swig.interface-file.rst:818
 msgid "**require_contiguous()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:820
+#: ../../../reference/swig.interface-file.rst:825
 msgid ""
 "Test whether ``ary`` is contiguous.  If so, return 1.  Otherwise, set a "
 "Python error and return 0."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:824
+#: ../../../reference/swig.interface-file.rst:829
 msgid "**require_native()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:829
+#: ../../../reference/swig.interface-file.rst:834
 msgid "``PyArray_Object* ary``, a NumPy array."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:831
+#: ../../../reference/swig.interface-file.rst:836
 msgid ""
 "Require that ``ary`` is not byte-swapped.  If the array is not byte-swapped, "
 "return 1.  Otherwise, set a Python error and return 0."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:835
+#: ../../../reference/swig.interface-file.rst:840
 msgid "**require_dimensions()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:842
+#: ../../../reference/swig.interface-file.rst:847
 msgid "``int exact_dimensions``, the desired number of dimensions."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:844
+#: ../../../reference/swig.interface-file.rst:849
 msgid ""
 "Require ``ary`` to have a specified number of dimensions.  If the array has "
 "the specified number of dimensions, return 1. Otherwise, set a Python error "
 "and return 0."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:849
+#: ../../../reference/swig.interface-file.rst:854
 msgid "**require_dimensions_n()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:856
+#: ../../../reference/swig.interface-file.rst:861
 msgid ""
 "``int* exact_dimensions``, an array of integers representing acceptable "
 "numbers of dimensions."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:859
+#: ../../../reference/swig.interface-file.rst:864
 msgid "``int n``, the length of ``exact_dimensions``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:861
+#: ../../../reference/swig.interface-file.rst:866
 msgid ""
 "Require ``ary`` to have one of a list of specified number of dimensions.  If "
 "the array has one of the specified number of dimensions, return 1.  "
 "Otherwise, set the Python error string and return 0."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:867
+#: ../../../reference/swig.interface-file.rst:872
 msgid "**require_size()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:874
+#: ../../../reference/swig.interface-file.rst:879
 msgid ""
 "``npy_int* size``, an array representing the desired lengths of each "
 "dimension."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:877
+#: ../../../reference/swig.interface-file.rst:882
 msgid "``int n``, the length of ``size``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:879
+#: ../../../reference/swig.interface-file.rst:884
 msgid ""
 "Require ``ary`` to have a specified shape.  If the array has the specified "
 "shape, return 1.  Otherwise, set the Python error string and return 0."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:884
+#: ../../../reference/swig.interface-file.rst:889
 msgid "**require_fortran()**"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:891
+#: ../../../reference/swig.interface-file.rst:896
 msgid ""
 "Require the given ``PyArrayObject`` to be Fortran ordered.  If the "
 "``PyArrayObject`` is already Fortran ordered, do nothing. Else, set the "
 "Fortran ordering flag and recompute the strides."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:897
+#: ../../../reference/swig.interface-file.rst:902
 msgid "Beyond the provided typemaps"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:899
+#: ../../../reference/swig.interface-file.rst:904
 msgid ""
 "There are many C or C++ array/NumPy array situations not covered by a simple "
 "``%include \"numpy.i\"`` and subsequent ``%apply`` directives."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:903
+#: ../../../reference/swig.interface-file.rst:908
 msgid "A Common Example"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:905
+#: ../../../reference/swig.interface-file.rst:910
 msgid "Consider a reasonable prototype for a dot product function::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:907
+#: ../../../reference/swig.interface-file.rst:912
 msgid "double dot(int len, double* vec1, double* vec2);"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:909
+#: ../../../reference/swig.interface-file.rst:914
 msgid "The Python interface that we want is::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:911
+#: ../../../reference/swig.interface-file.rst:916
 msgid ""
 "def dot(vec1, vec2):\n"
 "    \"\"\"\n"
@@ -1555,7 +1563,7 @@ msgid ""
 "    \"\"\""
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:916
+#: ../../../reference/swig.interface-file.rst:921
 msgid ""
 "The problem here is that there is one dimension argument and two array "
 "arguments, and our typemaps are set up for dimensions that apply to a single "
@@ -1564,7 +1572,7 @@ msgid ""
 "solution is the following::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:922
+#: ../../../reference/swig.interface-file.rst:927
 msgid ""
 "%apply (int DIM1, double* IN_ARRAY1) {(int len1, double* vec1),\n"
 "                                      (int len2, double* vec2)}\n"
@@ -1586,7 +1594,7 @@ msgid ""
 "%}"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:941
+#: ../../../reference/swig.interface-file.rst:946
 msgid ""
 "If the header file that contains the prototype for ``double dot()`` also "
 "contains other prototypes that you want to wrap, so that you need to "
@@ -1596,7 +1604,7 @@ msgid ""
 "want to use ``%extend`` rather than ``%inline`` in addition to ``%ignore``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:949
+#: ../../../reference/swig.interface-file.rst:954
 msgid ""
 "**A note on error handling:** Note that ``my_dot`` returns a ``double`` but "
 "that it can also raise a Python error.  The resulting wrapper function will "
@@ -1608,17 +1616,17 @@ msgid ""
 "will probably want to write a `SWIG`_ macro to perform this task."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:961
+#: ../../../reference/swig.interface-file.rst:966
 msgid "Other Situations"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:963
+#: ../../../reference/swig.interface-file.rst:968
 msgid ""
 "There are other wrapping situations in which ``numpy.i`` may be helpful when "
 "you encounter them."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:966
+#: ../../../reference/swig.interface-file.rst:971
 msgid ""
 "In some situations, it is possible that you could use the "
 "``%numpy_typemaps`` macro to implement typemaps for your own types.  See the "
@@ -1627,11 +1635,11 @@ msgid ""
 "``int`` (say ``long`` for example)::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:973
+#: ../../../reference/swig.interface-file.rst:978
 msgid "%numpy_typemaps(double, NPY_DOUBLE, long)"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:975
+#: ../../../reference/swig.interface-file.rst:980
 msgid ""
 "You can use the code in ``numpy.i`` to write your own typemaps. For example, "
 "if you had a five-dimensional array as a function argument, you could cut-"
@@ -1639,7 +1647,7 @@ msgid ""
 "file.  The modifications for the fourth dimension would be trivial."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:981
+#: ../../../reference/swig.interface-file.rst:986
 msgid ""
 "Sometimes, the best approach is to use the ``%extend`` directive to define "
 "new methods for your classes (or overload existing ones) that take a "
@@ -1648,7 +1656,7 @@ msgid ""
 "``numpy.i`` can be very useful."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:987
+#: ../../../reference/swig.interface-file.rst:992
 msgid ""
 "Writing typemaps can be a bit nonintuitive.  If you have specific questions "
 "about writing `SWIG`_ typemaps for NumPy, the developers of ``numpy.i`` do "
@@ -1656,11 +1664,11 @@ msgid ""
 "`Swig-user <mailto:Swig-user@lists.sourceforge.net>`_ mail lists."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:994
+#: ../../../reference/swig.interface-file.rst:999
 msgid "A Final Note"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:996
+#: ../../../reference/swig.interface-file.rst:1001
 msgid ""
 "When you use the ``%apply`` directive, as is usually necessary to use "
 "``numpy.i``, it will remain in effect until you tell `SWIG`_ that it "
@@ -1671,30 +1679,30 @@ msgid ""
 "specific typemap::"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1004
+#: ../../../reference/swig.interface-file.rst:1009
 msgid ""
 "%apply (double* IN_ARRAY1, int DIM1) {(double* vector, int length)}\n"
 "%include \"my_header.h\"\n"
 "%clear (double* vector, int length);"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1008
+#: ../../../reference/swig.interface-file.rst:1013
 msgid ""
 "In general, you should target these typemap signatures specifically where "
 "you want them, and then clear them after you are done."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1012
+#: ../../../reference/swig.interface-file.rst:1017
 msgid "Summary"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1014
+#: ../../../reference/swig.interface-file.rst:1019
 msgid ""
 "Out of the box, ``numpy.i`` provides typemaps that support conversion "
 "between NumPy arrays and C arrays:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1017
+#: ../../../reference/swig.interface-file.rst:1022
 msgid ""
 "That can be one of 12 different scalar types: ``signed char``, ``unsigned "
 "char``, ``short``, ``unsigned short``, ``int``, ``unsigned int``, ``long``, "
@@ -1702,49 +1710,49 @@ msgid ""
 "``double``."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1022
+#: ../../../reference/swig.interface-file.rst:1027
 msgid ""
 "That support 74 different argument signatures for each data type, including:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1025
+#: ../../../reference/swig.interface-file.rst:1030
 msgid ""
 "One-dimensional, two-dimensional, three-dimensional and four-dimensional "
 "arrays."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1028
+#: ../../../reference/swig.interface-file.rst:1033
 msgid ""
 "Input-only, in-place, argout, argoutview, and memory managed argoutview "
 "behavior."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1031
+#: ../../../reference/swig.interface-file.rst:1036
 msgid ""
 "Hard-coded dimensions, data-buffer-then-dimensions specification, and "
 "dimensions-then-data-buffer specification."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1034
+#: ../../../reference/swig.interface-file.rst:1039
 msgid ""
 "Both C-ordering (\"last dimension fastest\") or Fortran-ordering (\"first "
 "dimension fastest\") support for 2D, 3D and 4D arrays."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1037
+#: ../../../reference/swig.interface-file.rst:1042
 msgid ""
 "The ``numpy.i`` interface file also provides additional tools for wrapper "
 "developers, including:"
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1040
+#: ../../../reference/swig.interface-file.rst:1045
 msgid ""
 "A `SWIG`_ macro (``%numpy_typemaps``) with three arguments for implementing "
 "the 74 argument signatures for the user's choice of (1) C data type, (2) "
 "NumPy data type (assuming they match), and (3) dimension type."
 msgstr ""
 
-#: ../../../reference/swig.interface-file.rst:1045
+#: ../../../reference/swig.interface-file.rst:1050
 msgid ""
 "Fourteen C macros and fifteen C functions that can be used to write "
 "specialized typemaps, extensions, or inlined functions that handle cases not "

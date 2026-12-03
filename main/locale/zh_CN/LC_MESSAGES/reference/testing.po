@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -72,7 +72,7 @@ msgstr ""
 #: ../../../../TESTS.rst:35
 msgid ""
 ">>> import numpy\n"
-">>> numpy.test(label='slow')"
+">>> numpy.test(label='full')"
 msgstr ""
 
 #: ../../../../TESTS.rst:38
@@ -455,16 +455,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/testing/_private/extbuild.py:docstring
 #: of numpy.testing._private.extbuild.build_and_import_extension:-1
 msgid ""
-"<div id=\"de303e3a-ca9b-48f6-9306-f0a553a8affa\" "
+"<div id=\"aee2c091-f1af-4b90-a08d-2000c7d863b8\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('f96f6d15-1591-4b18-"
-"a960-3dcb5212cbf4','de303e3a-ca9b-48f6-9306-f0a553a8affa')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('fb7f4d1e-f35d-49c6-"
+"a007-0a0673b0f35d','aee2c091-f1af-4b90-a08d-2000c7d863b8')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('f96f6d15-1591-4b18-"
-"a960-3dcb5212cbf4','de303e3a-ca9b-48f6-9306-f0a553a8affa')\">Open In Tab</"
-"button></div><div id=\"b644f4f1-00eb-475b-b966-5d9e1d3e422f\" "
+"onclick=\"window.openInNewTab('fb7f4d1e-f35d-49c6-"
+"a007-0a0673b0f35d','aee2c091-f1af-4b90-a08d-2000c7d863b8')\">Open In Tab</"
+"button></div><div id=\"cd8dc4de-a58f-42d8-94ab-b30f19063c89\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -492,7 +492,7 @@ msgid ""
 "import pytest\n"
 "\n"
 "@pytest.mark.slow\n"
-"def test_big(self):\n"
+"def test_big():\n"
 "    print('Big, slow test')"
 msgstr ""
 
@@ -502,10 +502,10 @@ msgstr ""
 
 #: ../../../../TESTS.rst:226
 msgid ""
-"class test_zzz:\n"
+"class TestZzz:\n"
 "    @pytest.mark.slow\n"
 "    def test_simple(self):\n"
-"        assert_(zzz() == 'Hello from zzz')"
+"        assert zzz() == 'Hello from zzz'"
 msgstr ""
 
 #: ../../../../TESTS.rst:232
@@ -823,53 +823,59 @@ msgstr ""
 
 #: ../../../../TESTS.rst:432
 msgid ""
-"Using ``pytest.mark.parametrize`` may occasionally cause thread-safety "
-"issues. To fix this, you can use ``copy()``::"
+"When running tests in multiple threads, parameter values passed by "
+"``pytest.mark.parametrize`` are shared between threads. If a test modifies a "
+"mutable parameter, such as a NumPy array, copy it before modifying it::"
 msgstr ""
 
-#: ../../../../TESTS.rst:435
+#: ../../../../TESTS.rst:436
 msgid ""
-"@pytest.mark.parametrize('dimensionality', [3, 10, 25])\n"
-"@pytest.mark.parametrize('dtype', [np.float32, np.float64])\n"
-"def test_solve(dimensionality, dtype):\n"
-"    dimen = dimensionality.copy()\n"
-"    d = dtype.copy()\n"
-"    # use these copied variables instead\n"
-"    ..."
+"@pytest.mark.parametrize('array', [\n"
+"    np.array([3, 1, 2]),\n"
+"    np.array([2, 3, 1]),\n"
+"])\n"
+"def test_sort(array):\n"
+"    array = array.copy()\n"
+"    array.sort()\n"
+"    np.testing.assert_array_equal(array, [1, 2, 3])"
 msgstr ""
 
-#: ../../../../TESTS.rst:443
+#: ../../../../TESTS.rst:445
+msgid "Immutable parameters, such as integers, do not need to be copied."
+msgstr ""
+
+#: ../../../../TESTS.rst:447
 msgid ""
 "If you are testing something that is inherently thread-unsafe, you can label "
 "your test with ``pytest.mark.thread_unsafe`` so that it will run under a "
 "single thread and not cause test failures::"
 msgstr ""
 
-#: ../../../../TESTS.rst:447
+#: ../../../../TESTS.rst:451
 msgid ""
 "@pytest.mark.thread_unsafe(reason=\"reason this test is thread-unsafe\")\n"
 "def test_thread_unsafe():\n"
 "  ..."
 msgstr ""
 
-#: ../../../../TESTS.rst:451
+#: ../../../../TESTS.rst:455
 msgid "Some examples of what should be labeled as thread-unsafe:"
 msgstr ""
 
-#: ../../../../TESTS.rst:453
+#: ../../../../TESTS.rst:457
 msgid "Usage of ``sys.stdout`` and ``sys.stderr``"
 msgstr ""
 
-#: ../../../../TESTS.rst:454
+#: ../../../../TESTS.rst:458
 msgid ""
 "Mutation of global data, like docstrings, modules, garbage collectors, etc."
 msgstr ""
 
-#: ../../../../TESTS.rst:455
+#: ../../../../TESTS.rst:459
 msgid "Tests that require a lot of memory, since they could cause crashes."
 msgstr ""
 
-#: ../../../../TESTS.rst:457
+#: ../../../../TESTS.rst:461
 msgid ""
 "Additionally, some ``pytest`` fixtures are thread-unsafe, such as "
 "``monkeypatch`` and ``capsys``. However, ``pytest-run-parallel`` will "
@@ -877,7 +883,7 @@ msgid ""
 "fixtures have been patched to be thread-safe, like ``tmp_path``."
 msgstr ""
 
-#: ../../../../TESTS.rst:463
+#: ../../../../TESTS.rst:467
 msgid "Documentation for ``numpy.test``"
 msgstr ""
 

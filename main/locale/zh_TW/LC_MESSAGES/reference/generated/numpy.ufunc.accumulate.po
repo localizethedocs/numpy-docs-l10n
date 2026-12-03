@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -129,7 +129,9 @@ msgid ""
 "Location into which the result is stored. If not provided or None, a freshly-"
 "allocated array is returned. For consistency with ``ufunc.__call__``, if "
 "passed as a keyword argument, can be Ellipses (``out=...``, which has the "
-"same effect as None as an array is always returned), or a 1-element tuple."
+"same effect as None as an array is always returned), or a tuple with one "
+"entry per output. For a ufunc with a single output, a 1-element tuple is "
+"also accepted."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -138,59 +140,75 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:43
+#: of numpy.ufunc.accumulate:45
 msgid "**r**"
 msgstr "**r**"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.accumulate:-1
-msgid "ndarray"
-msgstr "ndarray"
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:44
-msgid ""
-"The accumulated values. If `out` was supplied, `r` is a reference to `out`."
+msgid "ndarray or tuple of ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:57
+#: of numpy.ufunc.accumulate:46
+msgid ""
+"The accumulated values. If `out` was supplied, `r` is a reference to `out`. "
+"For a ufunc with more than one output whose loop implementation registers a "
+"reduction loop, `r` is instead a tuple with one array per output."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:59
+msgid "Notes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:60
+msgid ""
+"``accumulate`` normally only supports ufuncs with a single output. A ufunc "
+"with more than one output can still be used if its loop implementation "
+"registers a dedicated reduction loop. Otherwise, calling it raises a "
+"``TypeError``."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:67
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:62
+#: of numpy.ufunc.accumulate:72
 msgid "1-D array examples:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:70
+#: of numpy.ufunc.accumulate:80
 msgid "2-D array examples:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:77
+#: of numpy.ufunc.accumulate:87
 msgid "Accumulate along axis 0 (rows), down columns:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.accumulate:86
+#: of numpy.ufunc.accumulate:96
 msgid "Accumulate along axis 1 (columns), through rows:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.accumulate:-1
 msgid ""
-"<div id=\"cacf79d7-be0c-4067-8361-c8a68a685210\" "
+"<div id=\"681ead1b-c639-4942-abd3-bba2e4eacf8b\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('8434039a-fd50-4a2e-9f01-"
-"af117d2b7f7f','cacf79d7-be0c-4067-8361-c8a68a685210')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('6928577a-14c0-40ba-a278-"
+"e407201d1344','681ead1b-c639-4942-abd3-bba2e4eacf8b')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('8434039a-fd50-4a2e-9f01-"
-"af117d2b7f7f','cacf79d7-be0c-4067-8361-c8a68a685210')\">Open In Tab</"
-"button></div><div id=\"6217729c-1178-4834-9403-0c5949647d3f\" "
+"onclick=\"window.openInNewTab('6928577a-14c0-40ba-a278-"
+"e407201d1344','681ead1b-c639-4942-abd3-bba2e4eacf8b')\">Open In Tab</"
+"button></div><div id=\"c4d8ea77-e089-4b9c-94af-2123afdae807\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -200,3 +218,6 @@ msgid ""
 "<script>document.addEventListener(\"DOMContentLoaded\", function() "
 "{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
 msgstr ""
+
+#~ msgid "ndarray"
+#~ msgstr "ndarray"

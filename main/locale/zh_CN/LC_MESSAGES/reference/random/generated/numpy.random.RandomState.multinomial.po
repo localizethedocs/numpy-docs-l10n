@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -154,39 +154,54 @@ msgid "which should be used for new code."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:66
+#: of numpy.random.RandomState.multinomial:64
+msgid "Notes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
+#: of numpy.random.RandomState.multinomial:65
+msgid ""
+"The stream of variates for a given seed once again matches NumPy 1.16 and "
+"earlier. NumPy 1.17.0 inadvertently changed the internal binomial sampler "
+"used by this method; the fix for `binomial` in 1.17.3 did not cover "
+"`multinomial`, so seeded outputs from NumPy 1.17.0 through 2.4.x differ from "
+"those of both earlier and later versions."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
+#: of numpy.random.RandomState.multinomial:75
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:71
+#: of numpy.random.RandomState.multinomial:80
 msgid "Throw a dice 20 times:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:76
+#: of numpy.random.RandomState.multinomial:85
 msgid "It landed 4 times on 1, once on 2, etc."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:78
+#: of numpy.random.RandomState.multinomial:87
 msgid "Now, throw the dice 20 times, and 20 times again:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:84
+#: of numpy.random.RandomState.multinomial:93
 msgid ""
 "For the first run, we threw 3 times 1, 4 times 2, etc.  For the second, we "
 "threw 2 times 1, 4 times 2, etc."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:87
+#: of numpy.random.RandomState.multinomial:96
 msgid "A loaded die is more likely to land on number 6:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:92
+#: of numpy.random.RandomState.multinomial:101
 msgid ""
 "The probability inputs should be normalized. As an implementation detail, "
 "the value of the last entry is ignored and assumed to take up any leftover "
@@ -195,23 +210,23 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:101
+#: of numpy.random.RandomState.multinomial:110
 msgid "not like:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
 #: of numpy.random.RandomState.multinomial:-1
 msgid ""
-"<div id=\"a57278f9-8d70-40c3-bab0-f04fb4615bf0\" "
+"<div id=\"62a1d71c-2b53-4e7e-a41e-cd589c635887\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('edf81cf6-4be3-40ba-b140-"
-"bb5e08309f4a','a57278f9-8d70-40c3-bab0-f04fb4615bf0')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('f4268663-61dc-41ab-9387-"
+"ea583c651956','62a1d71c-2b53-4e7e-a41e-cd589c635887')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('edf81cf6-4be3-40ba-b140-"
-"bb5e08309f4a','a57278f9-8d70-40c3-bab0-f04fb4615bf0')\">Open In Tab</"
-"button></div><div id=\"8e4e2d8c-be4c-4886-b024-75dc0f41a7c4\" "
+"onclick=\"window.openInNewTab('f4268663-61dc-41ab-9387-"
+"ea583c651956','62a1d71c-2b53-4e7e-a41e-cd589c635887')\">Open In Tab</"
+"button></div><div id=\"a716ac2d-1c07-4f43-bbb2-94fe2a1cc143\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -400,25 +400,34 @@ msgstr ""
 
 #: ../../../reference/arrays.classes.rst:280
 msgid ""
+"*array* is always a base-class :class:`ndarray` or a subclass of it (usually "
+"of the object the method is called on). Ufuncs pass *context* as a 3-tuple "
+"``(ufunc, args, output_index)``: the ufunc object, a tuple of the input "
+"arguments (followed by the output arguments if ``out`` was given), and the "
+"integer index of the output being wrapped."
+msgstr ""
+
+#: ../../../reference/arrays.classes.rst:287
+msgid ""
 "NumPy may also call this function without a context from non-ufuncs to allow "
 "preserving subclass information."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:283
+#: ../../../reference/arrays.classes.rst:290
 msgid ""
 "``return_scalar`` is now passed as either ``False`` (usually) or ``True`` "
 "indicating that NumPy would return a scalar. Subclasses may ignore the "
 "value, or return ``array[()]`` to behave more like NumPy."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:290
+#: ../../../reference/arrays.classes.rst:297
 msgid ""
 "It is hoped to eventually deprecate this method in favour "
 "of :func:`__array_ufunc__` for ufuncs (and :func:`__array_function__` for a "
 "few other functions like :func:`numpy.squeeze`)."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:296
+#: ../../../reference/arrays.classes.rst:303
 msgid ""
 "The value of this attribute is used to determine what type of object to "
 "return in situations where there is more than one possibility for the Python "
@@ -426,32 +435,33 @@ msgid ""
 "this attribute."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:301
+#: ../../../reference/arrays.classes.rst:308
 msgid ""
 "For ufuncs, it is hoped to eventually deprecate this method in favour "
 "of :func:`__array_ufunc__`."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:306
+#: ../../../reference/arrays.classes.rst:313
 msgid ""
 "If defined on an object, it must return a NumPy ``ndarray``. This method is "
 "called by array-coercion functions like ``np.array()`` if an object "
 "implementing this interface is passed to those functions."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:310
+#: ../../../reference/arrays.classes.rst:317
 msgid ""
-"Third-party implementations of ``__array__`` must take ``dtype`` and "
-"``copy`` arguments."
+"Third-party implementations of ``__array__`` must accept ``dtype`` and "
+"``copy`` arguments. NumPy passes ``dtype`` positionally and ``copy`` by "
+"keyword, so making ``copy`` keyword-only is recommended."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:313
+#: ../../../reference/arrays.classes.rst:321
 msgid ""
 "2.0 Not implementing ``copy`` and ``dtype`` is deprecated as of NumPy 2. "
 "When adding them, you must ensure correct behavior for ``copy``."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:317
+#: ../../../reference/arrays.classes.rst:325
 msgid ""
 "``dtype`` is the requested data type of the returned array and is passed by "
 "NumPy positionally (only if requested by the user). It is acceptable to "
@@ -461,7 +471,7 @@ msgid ""
 "library."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:323
+#: ../../../reference/arrays.classes.rst:331
 msgid ""
 "``copy`` is a boolean passed by keyword.  If ``copy=True`` you *must* return "
 "a copy. Returning a view into existing data will lead to incorrect user "
@@ -473,14 +483,14 @@ msgid ""
 "when possible."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:332
+#: ../../../reference/arrays.classes.rst:340
 msgid ""
 "Please refer to :ref:`Interoperability with NumPy <basics.interoperability>` "
 "for the protocol hierarchy, of which ``__array__`` is the oldest and least "
 "desirable."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:336
+#: ../../../reference/arrays.classes.rst:344
 msgid ""
 "If a class (ndarray subclass or not) having the :func:`__array__` method is "
 "used as the output object of an :ref:`ufunc <ufuncs-output-type>`, results "
@@ -488,45 +498,45 @@ msgid ""
 "practice will return ``TypeError``."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:341
+#: ../../../reference/arrays.classes.rst:349
 msgid "**Example**"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:343
+#: ../../../reference/arrays.classes.rst:351
 msgid "Use ``__array__`` to create a diagonal array of fixed size and value:"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:359
+#: ../../../reference/arrays.classes.rst:367
 msgid "Our custom array can be instantiated like:"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:365
+#: ../../../reference/arrays.classes.rst:373
 msgid ""
 "We can convert to a numpy array using :func:`numpy.array` "
 "or :func:`numpy.asarray`, which will call its ``__array__`` method to obtain "
 "a standard ``numpy.ndarray``."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:376
+#: ../../../reference/arrays.classes.rst:384
 msgid "Using ``dtype`` should return an appropriate ndarray or raise an error:"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:385
+#: ../../../reference/arrays.classes.rst:393
 msgid ""
 "If we operate on ``arr`` with a numpy function, numpy will again use the "
 "``__array__`` interface to convert it to an array and then apply the "
 "function in the usual way."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:396
+#: ../../../reference/arrays.classes.rst:404
 msgid "Notice that the return type is a standard ``numpy.ndarray``."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:404
+#: ../../../reference/arrays.classes.rst:412
 msgid "Matrix objects"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:410
+#: ../../../reference/arrays.classes.rst:418
 msgid ""
 "It is strongly advised *not* to use the matrix subclass.  As described "
 "below, it makes writing functions that deal consistently with matrices and "
@@ -535,7 +545,7 @@ msgid ""
 "this use, however, and eventually remove the ``matrix`` subclass."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:416
+#: ../../../reference/arrays.classes.rst:424
 msgid ""
 ":class:`matrix` objects inherit from the ndarray and therefore, they have "
 "the same attributes and methods of ndarrays. There are six important "
@@ -543,13 +553,13 @@ msgid ""
 "when you use matrices but expect them to act like arrays:"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:422
+#: ../../../reference/arrays.classes.rst:430
 msgid ""
 "Matrix objects can be created using a string notation to allow Matlab-style "
 "syntax where spaces separate columns and semicolons (';') separate rows."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:426
+#: ../../../reference/arrays.classes.rst:434
 msgid ""
 "Matrix objects are always two-dimensional. This has far-reaching "
 "implications, in that m.ravel() is still two-dimensional (with a 1 in the "
@@ -557,7 +567,7 @@ msgid ""
 "sequence behavior is fundamentally different than arrays."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:432
+#: ../../../reference/arrays.classes.rst:440
 msgid ""
 "Matrix objects over-ride multiplication to be matrix-multiplication. **Make "
 "sure you understand this for functions that you may want to receive "
@@ -565,57 +575,57 @@ msgid ""
 "matrix when m is a matrix.**"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:438
+#: ../../../reference/arrays.classes.rst:446
 msgid ""
 "Matrix objects over-ride power to be matrix raised to a power. The same "
 "warning about using power inside a function that uses asanyarray(...) to get "
 "an array object holds for this fact."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:442
+#: ../../../reference/arrays.classes.rst:450
 msgid ""
 "The default __array_priority\\__ of matrix objects is 10.0, and therefore "
 "mixed operations with ndarrays always produce matrices."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:445
+#: ../../../reference/arrays.classes.rst:453
 msgid ""
 "Matrices have special attributes which make calculations easier. These are"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid ":py:obj:`matrix.T <numpy.matrix.T>`\\"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid "Returns the transpose of the matrix."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid ":py:obj:`matrix.H <numpy.matrix.H>`\\"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid "Returns the (complex) conjugate transpose of `self`."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid ":py:obj:`matrix.I <numpy.matrix.I>`\\"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid "Returns the (multiplicative) inverse of invertible `self`."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid ":py:obj:`matrix.A <numpy.matrix.A>`\\"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:455:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:463:<autosummary>:1
 msgid "Return `self` as an `ndarray` object."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:458
+#: ../../../reference/arrays.classes.rst:466
 msgid ""
 "Matrix objects over-ride multiplication, '*', and power, '**', to be matrix-"
 "multiplication and matrix power, respectively. If your subroutine can accept "
@@ -624,7 +634,7 @@ msgid ""
 "operation for all inputs."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:465
+#: ../../../reference/arrays.classes.rst:473
 msgid ""
 "The matrix class is a Python subclass of the ndarray and can be used as a "
 "reference for how to construct your own subclass of the ndarray. Matrices "
@@ -633,45 +643,46 @@ msgid ""
 "NumPy."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:477:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:485:<autosummary>:1
 msgid ":py:obj:`matrix <numpy.matrix>`\\ \\(data\\[\\, dtype\\, copy\\]\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:477:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:485:<autosummary>:1
 msgid "Returns a matrix from an array-like object, or from a string of data."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:477:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:485:<autosummary>:1
 msgid ":py:obj:`asmatrix <numpy.asmatrix>`\\ \\(data\\[\\, dtype\\]\\)"
 msgstr ":py:obj:`asmatrix <numpy.asmatrix>`\\ \\(data\\[\\, dtype\\]\\)"
 
-#: ../../../reference/arrays.classes.rst:477:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:485:<autosummary>:1
 msgid "Interpret the input as a matrix."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:477:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:485:<autosummary>:1
 msgid ":py:obj:`bmat <numpy.bmat>`\\ \\(obj\\[\\, ldict\\, gdict\\]\\)"
 msgstr ":py:obj:`bmat <numpy.bmat>`\\ \\(obj\\[\\, ldict\\, gdict\\]\\)"
 
-#: ../../../reference/arrays.classes.rst:477:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:485:<autosummary>:1
 msgid "Build a matrix object from a string, nested sequence, or array."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:478
+#: ../../../reference/arrays.classes.rst:486
 msgid "Example 1: Matrix creation from a string"
 msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"40641d5c-77c0-4fe0-9016-57cc26ac510e\" "
+"<div id=\"91b5705c-0a79-4f97-b4e4-a138447495b1\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('f377d2f8-6a73-4f8c-9d48-9cce1b7cc935','40641d5c-77c0-4fe0-9016-57cc26ac510e')"
-"\">Go Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('f377d2f8-6a73-4f8c-9d48-9cce1b7cc935','40641d5c-77c0-4fe0-9016-57cc26ac510e')"
-"\">Open In Tab</button></div><div "
-"id=\"8fc9d025-7d86-4237-8b6e-52954594854d\" "
+"onclick=\"window.tryExamplesHideIframe('e001272d-081b-43f9-bb37-"
+"a402e95104a2','91b5705c-0a79-4f97-b4e4-a138447495b1')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('e001272d-081b-43f9-bb37-"
+"a402e95104a2','91b5705c-0a79-4f97-b4e4-a138447495b1')\">Open In Tab</"
+"button></div><div id=\"6613b4eb-4add-4775-b0b9-8f5c1e20804b\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
@@ -681,49 +692,49 @@ msgid ""
 "{window.loadTryExamplesConfig(\"../try_examples.json\");});</script>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:489
+#: ../../../reference/arrays.classes.rst:497
 msgid "Example 2: Matrix creation from a nested sequence"
 msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"985d3b0f-4360-4d84-a39c-cef7a4ee9884\" "
+"<div id=\"6bc28819-e174-46f0-8f86-1df4cd5e8a98\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('35b07c73-accd-4310-a3b4-"
-"ab95cd219ea5','985d3b0f-4360-4d84-a39c-cef7a4ee9884')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('54a90912-e102-497b-95b8-"
+"ea5fb46367c7','6bc28819-e174-46f0-8f86-1df4cd5e8a98')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('35b07c73-accd-4310-a3b4-"
-"ab95cd219ea5','985d3b0f-4360-4d84-a39c-cef7a4ee9884')\">Open In Tab</"
-"button></div><div id=\"467e5d59-7aff-45be-9477-2b18a46d0a6a\" "
+"onclick=\"window.openInNewTab('54a90912-e102-497b-95b8-"
+"ea5fb46367c7','6bc28819-e174-46f0-8f86-1df4cd5e8a98')\">Open In Tab</"
+"button></div><div id=\"fd0cac31-e809-405b-b2c2-3bb05811704f\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:498
+#: ../../../reference/arrays.classes.rst:506
 msgid "Example 3: Matrix creation from an array"
 msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"fe21cfa2-e08e-469b-954e-5998f1862a29\" "
+"<div id=\"cf84b90b-a245-423a-b17c-c7279ac1f117\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('1731b0a5-201c-4231-a886-"
-"bddd389b90dc','fe21cfa2-e08e-469b-954e-5998f1862a29')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('1731b0a5-201c-4231-a886-"
-"bddd389b90dc','fe21cfa2-e08e-469b-954e-5998f1862a29')\">Open In Tab</"
-"button></div><div id=\"9db0d66e-588b-4e2a-9fb1-6359dc182ca1\" "
+"onclick=\"window.tryExamplesHideIframe('866ed5d3-85da-40aa-9879-4cb478514ff2','cf84b90b-"
+"a245-423a-b17c-c7279ac1f117')\">Go Back</button><button "
+"class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('866ed5d3-85da-40aa-9879-4cb478514ff2','cf84b90b-"
+"a245-423a-b17c-c7279ac1f117')\">Open In Tab</button></div><div id=\"be99125e-"
+"a480-4f60-b686-4661a931ebf3\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:510
+#: ../../../reference/arrays.classes.rst:518
 msgid "Memory-mapped file arrays"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:517
+#: ../../../reference/arrays.classes.rst:525
 msgid ""
 "Memory-mapped files are useful for reading and/or modifying small segments "
 "of a large file with regular layout, without reading the entire file into "
@@ -733,7 +744,7 @@ msgid ""
 "files using memory mapping can save considerable resources."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:525
+#: ../../../reference/arrays.classes.rst:533
 msgid ""
 "Memory-mapped-file arrays have one additional method (besides those they "
 "inherit from the ndarray): :meth:`.flush() <memmap.flush>` which must be "
@@ -741,52 +752,51 @@ msgid ""
 "get written to disk."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:535:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:543:<autosummary>:1
 msgid ""
 ":py:obj:`memmap <numpy.memmap>`\\ \\(filename\\[\\, dtype\\, mode\\, "
 "offset\\, ...\\]\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:535:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:543:<autosummary>:1
 msgid "Create a memory-map to an array stored in a *binary* file on disk."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:535:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:543:<autosummary>:1
 msgid ":py:obj:`memmap.flush <numpy.memmap.flush>`\\ \\(\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:535:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:543:<autosummary>:1
 msgid "Write any changes in the array to the file on disk."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:536
+#: ../../../reference/arrays.classes.rst:544
 msgid "Example:"
 msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"7002b6a6-c745-46fa-889e-ac8a45e894af\" "
+"<div id=\"3f386544-1df2-4a71-b23a-7557cecdd7ae\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('e77626e0-"
-"b4fe-4ef4-8870-0c92ba22aa12','7002b6a6-c745-46fa-889e-ac8a45e894af')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('e77626e0-"
-"b4fe-4ef4-8870-0c92ba22aa12','7002b6a6-c745-46fa-889e-ac8a45e894af')\">Open "
-"In Tab</button></div><div id=\"9c418bde-f5d2-470a-adf0-0d5fce9719a7\" "
-"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
-msgstr ""
-
-#: ../../../reference/arrays.classes.rst:557
-msgid "Character arrays (:mod:`numpy.char`)"
-msgstr ""
-
-#: ../../../reference/arrays.classes.rst:559
-msgid ":ref:`routines.array-creation.char`"
+"onclick=\"window.tryExamplesHideIframe('89ff95c9-8f80-4593-9246-2fba293ff629','3f386544-1df2-4a71-"
+"b23a-7557cecdd7ae')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('89ff95c9-8f80-4593-9246-2fba293ff629','3f386544-1df2-4a71-"
+"b23a-7557cecdd7ae')\">Open In Tab</button></div><div id=\"e0bdadd1-159c-4f0f-"
+"b621-69b86a6520eb\" class=\"jupyterlite_sphinx_iframe_container\"></div></"
+"div>"
 msgstr ""
 
 #: ../../../reference/arrays.classes.rst:565
+msgid "Character arrays (:mod:`numpy.char`)"
+msgstr ""
+
+#: ../../../reference/arrays.classes.rst:567
+msgid ":ref:`routines.array-creation.char`"
+msgstr ""
+
+#: ../../../reference/arrays.classes.rst:573
 msgid ""
 "The `~numpy.char.chararray` class exists for backwards compatibility with "
 "Numarray, it is not recommended for new development. Starting from numpy "
@@ -795,13 +805,13 @@ msgid ""
 "`numpy.char` module for fast vectorized string operations."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:571
+#: ../../../reference/arrays.classes.rst:579
 msgid ""
 "``numpy.char.chararray`` is deprecated. Use an ``ndarray`` with a string or "
 "bytes dtype instead."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:575
+#: ../../../reference/arrays.classes.rst:583
 msgid ""
 "These are enhanced arrays of either :class:`str_` type or :class:`bytes_` "
 "type.  These arrays inherit from the :class:`ndarray`, but specially-define "
@@ -812,22 +822,22 @@ msgid ""
 "(and :class:`bytes`) methods, executing them on an element-by-element basis. "
 "Perhaps the easiest way to create a chararray is to "
 "use :meth:`self.view(chararray) <ndarray.view>` where *self* is an ndarray "
-"of str or unicode data-type. However, a chararray can also be created using "
-"the :meth:`~numpy.char.chararray` constructor, or via "
+"of ``str_`` or ``bytes_`` data-type. However, a chararray can also be "
+"created using the :meth:`~numpy.char.chararray` constructor, or via "
 "the :func:`numpy.char.array` function:"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:594:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:602:<autosummary>:1
 msgid ""
 ":py:obj:`char.chararray <numpy.char.chararray>`\\ \\(shape\\[\\, itemsize\\, "
 "unicode\\, ...\\]\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:594:<autosummary>:1
-msgid "Provides a convenient view on arrays of string and unicode values."
+#: ../../../reference/arrays.classes.rst:602:<autosummary>:1
+msgid "Provides a convenient view on arrays of ``str_`` or ``bytes_`` values."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:594:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:602:<autosummary>:1
 msgid ""
 ":py:obj:`char.array <numpy.char.array>`\\ \\(obj\\[\\, itemsize\\, copy\\, "
 "unicode\\, order\\]\\)"
@@ -835,11 +845,11 @@ msgstr ""
 ":py:obj:`char.array <numpy.char.array>`\\ \\(obj\\[\\, itemsize\\, copy\\, "
 "unicode\\, order\\]\\)"
 
-#: ../../../reference/arrays.classes.rst:594:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:602:<autosummary>:1
 msgid "Create a `~numpy.char.chararray`."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:595
+#: ../../../reference/arrays.classes.rst:603
 msgid ""
 "Another difference with the standard ndarray of str data-type is that the "
 "chararray inherits the feature introduced by Numarray that white-space at "
@@ -847,62 +857,62 @@ msgid ""
 "comparison operations."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:604
+#: ../../../reference/arrays.classes.rst:612
 msgid "Record arrays"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:606
+#: ../../../reference/arrays.classes.rst:614
 msgid ""
 ":ref:`routines.array-"
 "creation.rec`, :ref:`routines.dtype`, :ref:`arrays.dtypes`."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:609
+#: ../../../reference/arrays.classes.rst:617
 msgid ""
 "NumPy provides the :class:`recarray` class which allows accessing the fields "
 "of a structured array as attributes, and a corresponding scalar data type "
 "object :class:`record`."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:620:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:628:<autosummary>:1
 msgid ""
 ":py:obj:`recarray <numpy.recarray>`\\ \\(shape\\[\\, dtype\\, buf\\, "
 "offset\\, ...\\]\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:620:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:628:<autosummary>:1
 msgid "Construct an ndarray that allows field access using attributes."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:620:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:628:<autosummary>:1
 msgid ""
 ":py:obj:`record <numpy.record>`\\ \\(length\\_or\\_data\\, \\/\\[\\, dtype\\]"
 "\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:620:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:628:<autosummary>:1
 msgid "A data-type scalar that allows field access as attribute lookup."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:623
+#: ../../../reference/arrays.classes.rst:631
 msgid ""
 "The pandas DataFrame is more powerful than record array. If possible, please "
 "use pandas DataFrame instead."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:627
+#: ../../../reference/arrays.classes.rst:635
 msgid "Masked arrays (:mod:`numpy.ma`)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:629
+#: ../../../reference/arrays.classes.rst:637
 msgid ":ref:`maskedarray`"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:632
+#: ../../../reference/arrays.classes.rst:640
 msgid "Standard container class"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:636
+#: ../../../reference/arrays.classes.rst:644
 msgid ""
 "For backward compatibility and as a standard \"container \"class, the "
 "UserArray from Numeric has been brought over to NumPy and "
@@ -914,28 +924,28 @@ msgid ""
 "directly if you can."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:649:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:657:<autosummary>:1
 msgid ""
 ":py:obj:`lib.user_array.container <numpy.lib.user_array.container>`\\ \\"
 "(data\\[\\, dtype\\, copy\\]\\)"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:649:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:657:<autosummary>:1
 msgid "Standard container-class for easy multiple-inheritance."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:656
+#: ../../../reference/arrays.classes.rst:664
 msgid "Array iterators"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:663
+#: ../../../reference/arrays.classes.rst:671
 msgid ""
 "Iterators are a powerful concept for array processing. Essentially, "
 "iterators implement a generalized for-loop. If *myiter* is an iterator "
 "object, then the Python code::"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:667
+#: ../../../reference/arrays.classes.rst:675
 msgid ""
 "for val in myiter:\n"
 "    ...\n"
@@ -943,7 +953,7 @@ msgid ""
 "    ..."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:672
+#: ../../../reference/arrays.classes.rst:680
 msgid ""
 "calls ``val = next(myiter)`` repeatedly until :exc:`StopIteration` is raised "
 "by the iterator. There are several ways to iterate over an array that may be "
@@ -951,24 +961,24 @@ msgid ""
 "enumeration."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:679
+#: ../../../reference/arrays.classes.rst:687
 msgid "Default iteration"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:681
+#: ../../../reference/arrays.classes.rst:689
 msgid ""
 "The default iterator of an ndarray object is the default Python iterator of "
 "a sequence type. Thus, when the array object itself is used as an iterator. "
 "The default behavior is equivalent to::"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:685
+#: ../../../reference/arrays.classes.rst:693
 msgid ""
 "for i in range(arr.shape[0]):\n"
 "    val = arr[i]"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:688
+#: ../../../reference/arrays.classes.rst:696
 msgid ""
 "This default iterator selects a sub-array of dimension :math:`N-1` from the "
 "array. This can be a useful construct for defining recursive algorithms. To "
@@ -977,32 +987,31 @@ msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"92b64983-3c17-4dff-919d-cbbd4e02f7fc\" "
+"<div id=\"28457b6b-44cd-48a9-a4d6-0ded80f3a95e\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('a96a1fe6-14b7-47f5-805a-"
-"ec657639eca6','92b64983-3c17-4dff-919d-cbbd4e02f7fc')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('a96a1fe6-14b7-47f5-805a-"
-"ec657639eca6','92b64983-3c17-4dff-919d-cbbd4e02f7fc')\">Open In Tab</"
-"button></div><div id=\"5e3eebcf-33f5-4416-be03-e744372ccbfa\" "
+"onclick=\"window.tryExamplesHideIframe('10ec088b-5f9a-401b-8c82-3ea6a626f05a','28457b6b-44cd-48a9-"
+"a4d6-0ded80f3a95e')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('10ec088b-5f9a-401b-8c82-3ea6a626f05a','28457b6b-44cd-48a9-"
+"a4d6-0ded80f3a95e')\">Open In Tab</button></div><div "
+"id=\"09d725bd-8865-4b22-921a-8b0173ae2a8b\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:707
+#: ../../../reference/arrays.classes.rst:715
 msgid "Flat iteration"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:713:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:721:<autosummary>:1
 msgid ":py:obj:`ndarray.flat <numpy.ndarray.flat>`\\"
 msgstr ":py:obj:`ndarray.flat <numpy.ndarray.flat>`\\"
 
-#: ../../../reference/arrays.classes.rst:713:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:721:<autosummary>:1
 msgid "A 1-D iterator over the array."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:714
+#: ../../../reference/arrays.classes.rst:722
 msgid ""
 "As mentioned previously, the flat attribute of ndarray objects returns an "
 "iterator that will cycle over the entire array in C-style contiguous order."
@@ -1010,38 +1019,37 @@ msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"e970da39-2870-460c-a9ee-b6a4f11d318b\" "
+"<div id=\"e835d95f-8b2f-4510-9eb6-427c76140fab\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('47fc1892-0bc3-4008-"
-"bbf5-73fb7478b8ad','e970da39-2870-460c-a9ee-b6a4f11d318b')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('47fc1892-0bc3-4008-"
-"bbf5-73fb7478b8ad','e970da39-2870-460c-a9ee-b6a4f11d318b')\">Open In Tab</"
-"button></div><div id=\"3f341e96-dc41-4434-bee8-7de6910b85da\" "
+"onclick=\"window.tryExamplesHideIframe('5f3c12aa-6912-4116-850c-1ed263fb9772','e835d95f-8b2f-4510-9eb6-427c76140fab')"
+"\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('5f3c12aa-6912-4116-850c-1ed263fb9772','e835d95f-8b2f-4510-9eb6-427c76140fab')"
+"\">Open In Tab</button></div><div "
+"id=\"1854ec15-5011-487d-9c71-517a2368a5c6\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:729
+#: ../../../reference/arrays.classes.rst:737
 msgid ""
 "Here, I've used the built-in enumerate iterator to return the iterator index "
 "as well as the value."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:734
+#: ../../../reference/arrays.classes.rst:742
 msgid "N-dimensional enumeration"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:740:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:748:<autosummary>:1
 msgid ":py:obj:`ndenumerate <numpy.ndenumerate>`\\ \\(arr\\)"
 msgstr ":py:obj:`ndenumerate <numpy.ndenumerate>`\\ \\(arr\\)"
 
-#: ../../../reference/arrays.classes.rst:740:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:748:<autosummary>:1
 msgid "Multidimensional index iterator."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:741
+#: ../../../reference/arrays.classes.rst:749
 msgid ""
 "Sometimes it may be useful to get the N-dimensional index while iterating. "
 "The ndenumerate iterator can achieve this."
@@ -1049,32 +1057,32 @@ msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"a23681a4-fd15-460e-a657-b004eb039f90\" "
+"<div id=\"516fad4f-fcd2-494b-a34c-449c8760679c\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('e5e6ac1f-653a-4c8a-87f5-79a316a9cb08','a23681a4-"
-"fd15-460e-a657-b004eb039f90')\">Go Back</button><button "
-"class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('e5e6ac1f-653a-4c8a-87f5-79a316a9cb08','a23681a4-"
-"fd15-460e-a657-b004eb039f90')\">Open In Tab</button></div><div id=\"ced4e100-"
-"b9c4-4a4d-a52e-ccf2686d6bbf\" "
+"onclick=\"window.tryExamplesHideIframe('505f61c6-"
+"fd30-4973-8f47-1a946a53245c','516fad4f-fcd2-494b-a34c-449c8760679c')\">Go "
+"Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('505f61c6-"
+"fd30-4973-8f47-1a946a53245c','516fad4f-fcd2-494b-a34c-449c8760679c')\">Open "
+"In Tab</button></div><div id=\"6a2b7b43-7bcf-4ed5-a88e-cff5e1ccd1d6\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:757
+#: ../../../reference/arrays.classes.rst:765
 msgid "Iterator for broadcasting"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:763:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:771:<autosummary>:1
 msgid ":py:obj:`broadcast <numpy.broadcast>`\\ \\(\\*arrays\\)"
 msgstr ":py:obj:`broadcast <numpy.broadcast>`\\ \\(\\*arrays\\)"
 
-#: ../../../reference/arrays.classes.rst:763:<autosummary>:1
+#: ../../../reference/arrays.classes.rst:771:<autosummary>:1
 msgid "Produce an object that mimics broadcasting."
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:764
+#: ../../../reference/arrays.classes.rst:772
 msgid ""
 "The general concept of broadcasting is also available from Python using "
 "the :class:`broadcast` iterator. This object takes :math:`N` objects as "
@@ -1084,38 +1092,39 @@ msgstr ""
 
 #: ../../../reference/arrays.classes.rst:-1
 msgid ""
-"<div id=\"0a42b19d-7957-4f93-ae97-0cc0ce2cd206\" "
+"<div id=\"032d1500-0820-47b7-82bd-e07d4fd80172\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('76c806de-926b-4b23-9562-2e26c06829f2','0a42b19d-7957-4f93-"
-"ae97-0cc0ce2cd206')\">Go Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('76c806de-926b-4b23-9562-2e26c06829f2','0a42b19d-7957-4f93-"
-"ae97-0cc0ce2cd206')\">Open In Tab</button></div><div "
-"id=\"3d6c77dc-6b7e-4403-938d-87c18b7f05b0\" "
+"onclick=\"window.tryExamplesHideIframe('b3533f07-c886-44d1-89fb-"
+"e0f988e8199f','032d1500-0820-47b7-82bd-e07d4fd80172')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('b3533f07-c886-44d1-89fb-"
+"e0f988e8199f','032d1500-0820-47b7-82bd-e07d4fd80172')\">Open In Tab</"
+"button></div><div id=\"9dcd448b-bb1a-46d8-a9a8-8b57d5cfe259\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:406
+#: ../../../reference/arrays.classes.rst:414
 msgid "matrix"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:512
+#: ../../../reference/arrays.classes.rst:520
 msgid "memory maps"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:561
+#: ../../../reference/arrays.classes.rst:569
 msgid "character arrays"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:650
+#: ../../../reference/arrays.classes.rst:658
 msgid "user_array"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:650
+#: ../../../reference/arrays.classes.rst:658
 msgid "container class"
 msgstr ""
 
-#: ../../../reference/arrays.classes.rst:660
+#: ../../../reference/arrays.classes.rst:668
 msgid "array iterator"
 msgstr ""

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,107 +117,104 @@ msgid "The basic type character codes are:"
 msgstr ""
 
 #: ../../../reference/arrays.interface.rst:78
-msgid "``t``"
-msgstr ""
-
-#: ../../../reference/arrays.interface.rst:78
-msgid ""
-"Bit field (following integer gives the number of bits in the bit field)."
-msgstr ""
-
-#: ../../../reference/arrays.interface.rst:80
 msgid "``b``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:80
+#: ../../../reference/arrays.interface.rst:78
 msgid "Boolean (integer type where all values are only ``True`` or ``False``)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:82
+#: ../../../reference/arrays.interface.rst:80
 msgid "``i``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:82
+#: ../../../reference/arrays.interface.rst:80
 msgid "Integer"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:83
+#: ../../../reference/arrays.interface.rst:81
 msgid "``u``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:83
+#: ../../../reference/arrays.interface.rst:81
 msgid "Unsigned integer"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:84
+#: ../../../reference/arrays.interface.rst:82
 msgid "``f``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:84
+#: ../../../reference/arrays.interface.rst:82
 msgid "Floating point"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:85
+#: ../../../reference/arrays.interface.rst:83
 msgid "``c``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:85
+#: ../../../reference/arrays.interface.rst:83
 msgid "Complex floating point"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:86
+#: ../../../reference/arrays.interface.rst:84
 msgid "``m``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:86
+#: ../../../reference/arrays.interface.rst:84
 msgid "Timedelta"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:87
+#: ../../../reference/arrays.interface.rst:85
 msgid "``M``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:87
+#: ../../../reference/arrays.interface.rst:85
 msgid "Datetime"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:88
+#: ../../../reference/arrays.interface.rst:86
 msgid "``O``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:88
+#: ../../../reference/arrays.interface.rst:86
 msgid "Object (i.e. the memory contains a pointer to :c:type:`PyObject`)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:89
+#: ../../../reference/arrays.interface.rst:87
 msgid "``S``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:89
+#: ../../../reference/arrays.interface.rst:87
 msgid "String (fixed-length sequence of char)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:90
+#: ../../../reference/arrays.interface.rst:88
 msgid "``U``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:90
+#: ../../../reference/arrays.interface.rst:88
 msgid "Unicode (fixed-length sequence of :c:type:`Py_UCS4`)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:91
+#: ../../../reference/arrays.interface.rst:89
 msgid "``V``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:91
+#: ../../../reference/arrays.interface.rst:89
 msgid "Other (void \\* -- each item is a fixed-size chunk of memory)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:94
-msgid "**descr** (optional)"
+#: ../../../reference/arrays.interface.rst:92
+msgid ""
+"NumPy does not support bit-packed arrays through this interface. Boolean "
+"elements use one byte each."
 msgstr ""
 
 #: ../../../reference/arrays.interface.rst:95
+msgid "**descr** (optional)"
+msgstr ""
+
+#: ../../../reference/arrays.interface.rst:96
 msgid ""
 "A list of tuples providing a more detailed description of the memory layout "
 "for each item in the homogeneous array.  Each tuple in the list has two or "
@@ -229,7 +226,7 @@ msgid ""
 "in the list are"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:105
+#: ../../../reference/arrays.interface.rst:106
 msgid ""
 "A string providing a name associated with this portion of the datatype.  "
 "This could also be a tuple of ``('full name', 'basic_name')`` where basic "
@@ -237,13 +234,13 @@ msgid ""
 "field."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:110
+#: ../../../reference/arrays.interface.rst:111
 msgid ""
 "Either a basic-type description string as in *typestr* or another list (for "
 "nested structured types)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:113
+#: ../../../reference/arrays.interface.rst:114
 msgid ""
 "An optional shape tuple providing how many times this part of the structure "
 "should be repeated.  No repeats are assumed if this is not given.  Very "
@@ -252,35 +249,35 @@ msgid ""
 "type.  Some examples of using this interface are given below."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:121
+#: ../../../reference/arrays.interface.rst:122
 msgid "**Default**: ``[('', typestr)]``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:123
+#: ../../../reference/arrays.interface.rst:124
 msgid "**data**"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:124
+#: ../../../reference/arrays.interface.rst:125
 msgid ""
 "A 2-tuple whose first argument is a :doc:`Python integer <python:c-api/"
 "long>` that points to the data-area storing the array contents."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:128
+#: ../../../reference/arrays.interface.rst:129
 msgid ""
 "When converting from C/C++ via ``PyLong_From*`` or high-level bindings such "
 "as Cython or pybind11, make sure to use an integer of sufficiently large "
 "bitness."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:132
+#: ../../../reference/arrays.interface.rst:133
 msgid ""
 "This pointer must point to the first element of data (in other words any "
 "offset is always ignored in this case). The second entry in the tuple is a "
 "read-only flag (true means the data area is read-only)."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:137
+#: ../../../reference/arrays.interface.rst:138
 msgid ""
 "This attribute can also be an object exposing the :ref:`buffer interface "
 "<bufferobjects>` which will be used to share the data. If this key is "
@@ -290,14 +287,14 @@ msgid ""
 "must be stored by the new object if the memory area is to be secured."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:147
+#: ../../../reference/arrays.interface.rst:148
 msgid ""
 "Not specifying this field uses a \"scalar\" path that we may remove in the "
 "future as we are not aware of any users.  In this case, NumPy assigns the "
 "original object as a scalar into the array."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:151
+#: ../../../reference/arrays.interface.rst:152
 msgid ""
 "Prior to NumPy 2.4 a ``NULL`` pointer used the undocumented \"scalar\" path "
 "and was thus usually not accepted (and triggered crashes on some paths). "
@@ -305,11 +302,11 @@ msgid ""
 "sized new allocation for the array."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:157
+#: ../../../reference/arrays.interface.rst:158
 msgid "**strides** (optional)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:158
+#: ../../../reference/arrays.interface.rst:159
 msgid ""
 "Either ``None`` to indicate a C-style contiguous array or a tuple of strides "
 "which provides the number of bytes needed to jump to the next array element "
@@ -323,15 +320,15 @@ msgid ""
 "bytes long and whose shape is ``(10, 20, 30)`` would be ``(4800, 240, 8)``."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:172
+#: ../../../reference/arrays.interface.rst:173
 msgid "**Default**: ``None`` (C-style contiguous)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:174
+#: ../../../reference/arrays.interface.rst:175
 msgid "**mask** (optional)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:175
+#: ../../../reference/arrays.interface.rst:176
 msgid ""
 "``None`` or an object exposing the array interface.  All elements of the "
 "mask array should be interpreted only as true or not true indicating which "
@@ -340,46 +337,46 @@ msgid ""
 "original array."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:182
+#: ../../../reference/arrays.interface.rst:183
 msgid "**Default**: ``None`` (All array values are valid)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:184
+#: ../../../reference/arrays.interface.rst:185
 msgid "**offset** (optional)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:185
+#: ../../../reference/arrays.interface.rst:186
 msgid ""
 "An integer offset into the array data region. This can only be used when "
 "data is ``None`` or returns a :class:`memoryview` object."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:189
+#: ../../../reference/arrays.interface.rst:190
 msgid "**Default**: ``0``."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:191
+#: ../../../reference/arrays.interface.rst:192
 msgid "**version** (required)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:192
+#: ../../../reference/arrays.interface.rst:193
 msgid ""
 "An integer showing the version of the interface (i.e. 3 for this version).  "
 "Be careful not to use this to invalidate objects exposing future versions of "
 "the interface."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:198
+#: ../../../reference/arrays.interface.rst:199
 msgid "C-struct access"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:200
+#: ../../../reference/arrays.interface.rst:201
 msgid ""
 "This approach to the array interface allows for faster access to an array "
 "using only one attribute lookup and a well-defined C-structure."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:205
+#: ../../../reference/arrays.interface.rst:206
 msgid ""
 "A :c:type:`PyCapsule` whose ``pointer`` member contains a pointer to a "
 "filled :c:type:`PyArrayInterface` structure.  Memory for the structure is "
@@ -392,13 +389,13 @@ msgid ""
 "reallocate their memory if other objects are referencing them."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:217
+#: ../../../reference/arrays.interface.rst:218
 msgid ""
 "The :c:type:`PyArrayInterface` structure is defined in ``numpy/"
 "ndarrayobject.h`` as::"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:220
+#: ../../../reference/arrays.interface.rst:221
 msgid ""
 "typedef struct {\n"
 "  int two;              /* contains the integer 2 -- simple sanity check */\n"
@@ -419,7 +416,7 @@ msgid ""
 "} PyArrayInterface;"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:235
+#: ../../../reference/arrays.interface.rst:236
 msgid ""
 "The flags member may consist of 5 bits showing how the data should be "
 "interpreted and one bit showing how the Interface should be interpreted.  "
@@ -432,11 +429,11 @@ msgid ""
 "this flag is present."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:246
+#: ../../../reference/arrays.interface.rst:247
 msgid "New since June 16, 2006:"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:248
+#: ../../../reference/arrays.interface.rst:249
 msgid ""
 "In the past most implementations used the ``desc`` member of the "
 "``PyCObject`` (now :c:type:`PyCapsule`) itself (do not confuse this with the "
@@ -448,31 +445,31 @@ msgid ""
 "reference."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:259
+#: ../../../reference/arrays.interface.rst:260
 msgid ""
 ":obj:`~object.__array_struct__` is considered legacy and should not be used "
 "for new code. Use the :doc:`buffer protocol <python:c-api/buffer>` or the "
 "DLPack protocol `numpy.from_dlpack` instead."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:265
+#: ../../../reference/arrays.interface.rst:266
 msgid "Type description examples"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:267
+#: ../../../reference/arrays.interface.rst:268
 msgid ""
 "For clarity it is useful to provide some examples of the type description "
 "and corresponding :data:`~object.__array_interface__` 'descr' entries.  "
 "Thanks to Scott Gilbert for these examples:"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:271
+#: ../../../reference/arrays.interface.rst:272
 msgid ""
 "In every case, the 'descr' key is optional, but of course provides more "
 "information which may be important for various applications::"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:274
+#: ../../../reference/arrays.interface.rst:275
 msgid ""
 "* Float data\n"
 "    typestr == '>f4'\n"
@@ -520,29 +517,29 @@ msgid ""
 "    descr == [('ival','>i4'),('','|V4'),('dval','>f8')]"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:318
+#: ../../../reference/arrays.interface.rst:319
 msgid ""
 "It should be clear that any structured type could be described using this "
 "interface."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:322
+#: ../../../reference/arrays.interface.rst:323
 msgid "Differences with array interface (version 2)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:324
+#: ../../../reference/arrays.interface.rst:325
 msgid ""
 "The version 2 interface was very similar.  The differences were largely "
 "aesthetic.  In particular:"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:327
+#: ../../../reference/arrays.interface.rst:328
 msgid ""
 "The PyArrayInterface structure had no descr member at the end (and therefore "
 "no flag ARR_HAS_DESCR)"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:330
+#: ../../../reference/arrays.interface.rst:331
 msgid ""
 "The ``context`` member of the :c:type:`PyCapsule` (formally the ``desc`` "
 "member of the ``PyCObject``) returned from ``__array_struct__`` was not "
@@ -552,18 +549,18 @@ msgid ""
 "some way to hold a reference to the owning object."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:339
+#: ../../../reference/arrays.interface.rst:340
 msgid "Until August 2020, this said:"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:341
+#: ../../../reference/arrays.interface.rst:342
 msgid ""
 "Now it must be a tuple whose first element is a string with "
 "\"PyArrayInterface Version #\" and whose second element is the object "
 "exposing the array."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:345
+#: ../../../reference/arrays.interface.rst:346
 msgid ""
 "This design was retracted almost immediately after it was proposed, in "
 "<https://mail.python.org/pipermail/numpy-discussion/2006-June/020995.html>. "
@@ -571,13 +568,13 @@ msgid ""
 "to assume that ``__array_interface__`` capsules held this tuple content."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:351
+#: ../../../reference/arrays.interface.rst:352
 msgid ""
 "The tuple returned from ``__array_interface__['data']`` used to be a hex-"
 "string (now it is an integer or a long integer)."
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:354
+#: ../../../reference/arrays.interface.rst:355
 msgid ""
 "There was no ``__array_interface__`` attribute instead all of the keys "
 "(except for version) in the ``__array_interface__`` dictionary were their "
@@ -585,31 +582,31 @@ msgid ""
 "separately the attributes:"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:359
+#: ../../../reference/arrays.interface.rst:360
 msgid "``__array_data__``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:360
+#: ../../../reference/arrays.interface.rst:361
 msgid "``__array_shape__``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:361
+#: ../../../reference/arrays.interface.rst:362
 msgid "``__array_strides__``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:362
+#: ../../../reference/arrays.interface.rst:363
 msgid "``__array_typestr__``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:363
+#: ../../../reference/arrays.interface.rst:364
 msgid "``__array_descr__``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:364
+#: ../../../reference/arrays.interface.rst:365
 msgid "``__array_offset__``"
 msgstr ""
 
-#: ../../../reference/arrays.interface.rst:365
+#: ../../../reference/arrays.interface.rst:366
 msgid "``__array_mask__``"
 msgstr ""
 

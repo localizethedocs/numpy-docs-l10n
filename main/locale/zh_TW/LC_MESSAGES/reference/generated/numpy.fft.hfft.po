@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -98,12 +98,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:30
-msgid "The \"backward\", \"forward\" values were added."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:32 numpy.fft.hfft:42
+#: of numpy.fft.hfft:28 numpy.fft.hfft:38
 msgid "**out**"
 msgstr "**out**"
 
@@ -113,7 +108,7 @@ msgid "ndarray, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:33
+#: of numpy.fft.hfft:29
 msgid ""
 "If provided, the result will be placed in this array. It should be of the "
 "appropriate shape and dtype."
@@ -130,7 +125,7 @@ msgid "ndarray"
 msgstr "ndarray"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:43
+#: of numpy.fft.hfft:39
 msgid ""
 "The truncated or zero-padded input, transformed along the axis indicated by "
 "`axis`, or the last one if `axis` is not specified. The length of the "
@@ -146,42 +141,42 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:55
+#: of numpy.fft.hfft:51
 msgid "IndexError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:56
+#: of numpy.fft.hfft:52
 msgid "If `axis` is not a valid axis of `a`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:63
+#: of numpy.fft.hfft:59
 msgid ":obj:`rfft`"
 msgstr ":obj:`rfft`"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:64
+#: of numpy.fft.hfft:60
 msgid "Compute the one-dimensional FFT for real input."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:65
+#: of numpy.fft.hfft:61
 msgid ":obj:`ihfft`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:66
+#: of numpy.fft.hfft:62
 msgid "The inverse of `hfft`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:70
+#: of numpy.fft.hfft:66
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:71
+#: of numpy.fft.hfft:67
 msgid ""
 "`hfft`/`ihfft` are a pair analogous to `rfft`/`irfft`, but for the opposite "
 "case: here the signal has Hermitian symmetry in the time domain and is real "
@@ -190,17 +185,17 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:76
+#: of numpy.fft.hfft:72
 msgid "even: ``ihfft(hfft(a, 2*len(a) - 2)) == a``, within roundoff error,"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:77
+#: of numpy.fft.hfft:73
 msgid "odd: ``ihfft(hfft(a, 2*len(a) - 1)) == a``, within roundoff error."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:79
+#: of numpy.fft.hfft:75
 msgid ""
 "The correct interpretation of the hermitian input depends on the length of "
 "the original data, as given by `n`. This is because each input shape could "
@@ -212,23 +207,23 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
-#: of numpy.fft.hfft:89
+#: of numpy.fft.hfft:85
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/fft/__init__.py:docstring
 #: of numpy.fft.hfft:-1
 msgid ""
-"<div id=\"1b0d85b7-8198-47bb-824a-65f80ba1fddf\" "
+"<div id=\"d7cf0c3c-21f1-4024-abac-2ac9c6016c21\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('2b5ece70-68b8-433d-"
-"b8ad-78c71856fde3','1b0d85b7-8198-47bb-824a-65f80ba1fddf')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('1d675aee-9934-4581-8e6e-"
+"ab74627cb544','d7cf0c3c-21f1-4024-abac-2ac9c6016c21')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('2b5ece70-68b8-433d-"
-"b8ad-78c71856fde3','1b0d85b7-8198-47bb-824a-65f80ba1fddf')\">Open In Tab</"
-"button></div><div id=\"7791c94e-26bf-4d51-877c-d2e9140937cb\" "
+"onclick=\"window.openInNewTab('1d675aee-9934-4581-8e6e-"
+"ab74627cb544','d7cf0c3c-21f1-4024-abac-2ac9c6016c21')\">Open In Tab</"
+"button></div><div id=\"d49a1817-0934-423b-a6c6-3b1dac381ecf\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

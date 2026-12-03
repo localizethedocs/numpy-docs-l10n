@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -177,7 +177,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:53
+#: of numpy.nanstd:51
 msgid "**mean**"
 msgstr ""
 
@@ -187,7 +187,7 @@ msgid "array_like, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:54
+#: of numpy.nanstd:52
 msgid ""
 "Provide the mean to prevent its recalculation. The mean should have a shape "
 "as if it was calculated with ``keepdims=True``. The axis for the calculation "
@@ -195,12 +195,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:61
+#: of numpy.nanstd:59
 msgid "**correction**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:62
+#: of numpy.nanstd:60
 msgid ""
 "Array API compatible name for the ``ddof`` parameter. Only one of them can "
 "be provided at the same time."
@@ -212,7 +212,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:71
+#: of numpy.nanstd:69
 msgid "**standard_deviation**"
 msgstr ""
 
@@ -222,7 +222,7 @@ msgid "ndarray, see dtype parameter above."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:72
+#: of numpy.nanstd:70
 msgid ""
 "If `out` is None, return a new array containing the standard deviation, "
 "otherwise return a reference to the output array. If ddof is >= the number "
@@ -231,34 +231,34 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:86
+#: of numpy.nanstd:84
 msgid ":obj:`var`, :obj:`mean`, :obj:`std`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:88
+#: of numpy.nanstd:86
 msgid ":obj:`nanvar`, :obj:`nanmean`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:90
+#: of numpy.nanstd:88
 msgid ":ref:`ufuncs-output-type`"
 msgstr ":ref:`ufuncs-output-type`"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:94
+#: of numpy.nanstd:92
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:95
+#: of numpy.nanstd:93
 msgid ""
 "The standard deviation is the square root of the average of the squared "
 "deviations from the mean: ``std = sqrt(mean(abs(x - x.mean())**2))``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:98
+#: of numpy.nanstd:96
 msgid ""
 "The average squared deviation is normally calculated as ``x.sum() / N``, "
 "where ``N = len(x)``.  If, however, `ddof` is specified, the divisor ``N - "
@@ -272,14 +272,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:108
+#: of numpy.nanstd:106
 msgid ""
 "Note that, for complex numbers, `std` takes the absolute value before "
 "squaring, so that the result is always real and nonnegative."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:111
+#: of numpy.nanstd:109
 msgid ""
 "For floating-point input, the *std* is computed using the same precision the "
 "input has. Depending on the input data, this can cause the results to be "
@@ -288,23 +288,22 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.nanstd:119
+#: of numpy.nanstd:117
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.nanstd:-1
 msgid ""
-"<div id=\"782a5a23-c043-4582-8d2a-e1f1d490720a\" "
+"<div id=\"537f8aad-00e6-4bac-adaa-ae4727640545\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('0b21939d-"
-"dccf-4576-86e9-206894eecf2b','782a5a23-c043-4582-8d2a-e1f1d490720a')\">Go "
-"Back</button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('0b21939d-"
-"dccf-4576-86e9-206894eecf2b','782a5a23-c043-4582-8d2a-e1f1d490720a')\">Open "
-"In Tab</button></div><div id=\"ed10e634-9bda-4ab1-bb91-bbb2808b448b\" "
+"onclick=\"window.tryExamplesHideIframe('8c5bc95f-395c-41d5-9d5a-4f49bd9c1b00','537f8aad-00e6-4bac-"
+"adaa-ae4727640545')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('8c5bc95f-395c-41d5-9d5a-4f49bd9c1b00','537f8aad-00e6-4bac-"
+"adaa-ae4727640545')\">Open In Tab</button></div><div id=\"db2ab61f-"
+"d728-46c2-9b6d-3f8eb23402ac\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

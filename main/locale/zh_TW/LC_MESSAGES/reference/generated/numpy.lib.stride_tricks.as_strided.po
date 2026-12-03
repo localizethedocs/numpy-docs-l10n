@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -48,7 +48,7 @@ msgstr "ndarray"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
 #: of numpy.lib.stride_tricks.as_strided:9
-msgid "Array to create a new."
+msgid "Array to create a new view of."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
@@ -111,12 +111,14 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
 #: of numpy.lib.stride_tricks.as_strided:-1
-msgid "bool or None"
+msgid "bool or None, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
 #: of numpy.lib.stride_tricks.as_strided:26
-msgid "Check new stride and shape for potential out of bound memory access."
+msgid ""
+"If True, check that the new shape and strides cannot access memory outside "
+"of the base array. Defaults to None, which performs no check."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
@@ -125,7 +127,7 @@ msgid "Returns"
 msgstr "回傳值"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:33
+#: of numpy.lib.stride_tricks.as_strided:34
 msgid "**view**"
 msgstr ""
 
@@ -135,54 +137,54 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:41
+#: of numpy.lib.stride_tricks.as_strided:42
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:42
+#: of numpy.lib.stride_tricks.as_strided:43
 msgid ""
 "If `check_bounds` is True the given shape and strides could result in out-of-"
 "bounds memory access."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:50
+#: of numpy.lib.stride_tricks.as_strided:51
 msgid ":obj:`broadcast_to`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:51
+#: of numpy.lib.stride_tricks.as_strided:52
 msgid "broadcast an array to a given shape."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:52
+#: of numpy.lib.stride_tricks.as_strided:53
 msgid ":obj:`reshape`"
 msgstr ":obj:`reshape`"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:53
+#: of numpy.lib.stride_tricks.as_strided:54
 msgid "reshape an array."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:54
+#: of numpy.lib.stride_tricks.as_strided:55
 msgid ":obj:`lib.stride_tricks.sliding_window_view`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:55
-msgid "userfriendly and safe function for a creation of sliding window views."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:59
-msgid "Notes"
+#: of numpy.lib.stride_tricks.as_strided:56
+msgid "user-friendly and safe function for creating sliding window views."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
 #: of numpy.lib.stride_tricks.as_strided:60
+msgid "Notes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
+#: of numpy.lib.stride_tricks.as_strided:61
 msgid ""
 "`as_strided` creates a view into the array given the exact strides and "
 "shape. This means it manipulates the internal data structure of ndarray and, "
@@ -193,56 +195,56 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:68
+#: of numpy.lib.stride_tricks.as_strided:69
 msgid ""
-"Furthermore, arrays created with this function often contain self "
+"Furthermore, arrays created with this function often contain self-"
 "overlapping memory, so that two elements are identical. Vectorized write "
 "operations on such arrays will typically be unpredictable. They may even "
 "give different results for small, large, or transposed arrays."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:74
+#: of numpy.lib.stride_tricks.as_strided:75
 msgid ""
 "Since writing to these arrays has to be tested and done with great care, you "
 "may want to use ``writeable=False`` to avoid accidental write operations."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:78
+#: of numpy.lib.stride_tricks.as_strided:79
 msgid "For these reasons it is advisable to avoid `as_strided` when possible."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:83
+#: of numpy.lib.stride_tricks.as_strided:84
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:95
+#: of numpy.lib.stride_tricks.as_strided:96
 msgid ""
-"Attempting to create an out-of-bounds view and use ``check_bounds=True`` "
-"as_strided will raises an error:"
+"With ``check_bounds=True``, attempting to create an out-of-bounds view "
+"raises an error:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
-#: of numpy.lib.stride_tricks.as_strided:103
+#: of numpy.lib.stride_tricks.as_strided:104
 msgid "When working with views, bounds are checked against the base array:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/stride_tricks.py:docstring
 #: of numpy.lib.stride_tricks.as_strided:-1
 msgid ""
-"<div id=\"f866a8b1-5af5-46a2-85a1-2f514267f362\" "
+"<div id=\"3d420d08-47e4-4259-8e23-c026f4f62a6f\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('309d490b-9336-4148-"
-"ad1d-69e545ddc1d5','f866a8b1-5af5-46a2-85a1-2f514267f362')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('fc91b498-7cd2-4362-"
+"a169-7b3a88bd6ab4','3d420d08-47e4-4259-8e23-c026f4f62a6f')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('309d490b-9336-4148-"
-"ad1d-69e545ddc1d5','f866a8b1-5af5-46a2-85a1-2f514267f362')\">Open In Tab</"
-"button></div><div id=\"354d800f-5864-46df-a80c-143669d55aca\" "
+"onclick=\"window.openInNewTab('fc91b498-7cd2-4362-"
+"a169-7b3a88bd6ab4','3d420d08-47e4-4259-8e23-c026f4f62a6f')\">Open In Tab</"
+"button></div><div id=\"668ae168-c25c-4cdb-9aa3-4a733ea1d5ec\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 

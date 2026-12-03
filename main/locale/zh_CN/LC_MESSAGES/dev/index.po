@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -233,7 +233,7 @@ msgstr ""
 
 #: ../../../dev/index.rst:112
 msgid ""
-"Note that non-maintainers may only have one non-draft pull request open for "
+"Note that non-maintainers may only have two non-draft pull requests open for "
 "review at a time. See :ref:`pull-request-limit` for details and how to be "
 "allowed more open pull requests."
 msgstr ""
@@ -412,12 +412,12 @@ msgstr ""
 msgid ""
 "Running NumPy's test suite locally requires some additional packages, such "
 "as ``pytest`` and ``hypothesis``. The additional testing dependencies are "
-"listed in ``requirements/test_requirements.txt`` in the top-level directory, "
-"and can conveniently be installed with::"
+"defined in the ``test`` dependency group in ``pyproject.toml``, and can "
+"conveniently be installed with::"
 msgstr ""
 
 #: ../../../dev/index.rst:226
-msgid "$ python -m pip install -r requirements/test_requirements.txt"
+msgid "$ python -m pip install --group test"
 msgstr ""
 
 #: ../../../dev/index.rst:228
@@ -434,8 +434,7 @@ msgid ""
 msgstr ""
 
 #: ../../../dev/index.rst:235
-msgid ""
-"$ python -m pip install coverage gcovr -r requirements/test_requirements.txt"
+msgid "$ python -m pip install coverage gcovr --group test"
 msgstr ""
 
 #: ../../../dev/index.rst:237

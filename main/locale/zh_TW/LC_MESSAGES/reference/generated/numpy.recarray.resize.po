@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -89,37 +89,39 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.recarray.resize:27
-msgid "If `a` does not own its own data or references or views to may exist."
-msgstr ""
-
-#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:34
-msgid ":obj:`resize`"
+msgid ""
+"If `a` is read-only, does not own its data, or references or views to it may "
+"exist."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.recarray.resize:35
+msgid ":obj:`resize`"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.recarray.resize:36
 msgid "Return a new array with the specified shape."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:39
+#: of numpy.recarray.resize:40
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:40
+#: of numpy.recarray.resize:41
 msgid "This reallocates space for the data area if necessary."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:42
+#: of numpy.recarray.resize:43
 msgid ""
 "Only contiguous arrays (data elements consecutive in memory) can be resized."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:45
+#: of numpy.recarray.resize:46
 msgid ""
 "Reallocating arrays in-place can often lead to memory fragmentation and "
 "should be avoided. If the goal is to reclaim over-allocated memory, "
@@ -131,14 +133,14 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:53
+#: of numpy.recarray.resize:54
 msgid ""
 "The purpose of the reference count check is to make sure you do not use this "
 "array as a buffer for another Python object and then reallocate the memory."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:57
+#: of numpy.recarray.resize:58
 msgid ""
 "On Python 3.13 and older, the check allows objects with exactly one "
 "reference to be reallocated in-place. On Python 3.14 and newer, the array "
@@ -146,70 +148,70 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:61
+#: of numpy.recarray.resize:62
 msgid ""
 "If you are sure that you have not shared the memory for this array with "
 "another Python object, then you may safely set `refcheck` to False."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:65
+#: of numpy.recarray.resize:66
 msgid "References"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:66
+#: of numpy.recarray.resize:67
 msgid ""
 "Python 3.14 What's New, https://docs.python.org/3/whatsnew/"
 "3.14.html#whatsnew314-refcount"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:70
+#: of numpy.recarray.resize:71
 msgid "[R108e13ef21b2-1]_"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:73
+#: of numpy.recarray.resize:74
 msgid "Examples"
 msgstr "範例"
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:78
+#: of numpy.recarray.resize:79
 msgid ""
 "Shrinking an array: array is flattened (in the order that the data are "
 "stored in memory), resized, and reshaped:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:95
+#: of numpy.recarray.resize:96
 msgid ""
 "Enlarging an array: as above, but missing entries are filled with zeros:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:103
+#: of numpy.recarray.resize:104
 msgid "Referencing an array prevents resizing..."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.recarray.resize:111
+#: of numpy.recarray.resize:113
 msgid "Unless `refcheck` is False:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.recarray.resize:-1
 msgid ""
-"<div id=\"c873f24e-3d59-461a-a251-28f94b61fa41\" "
+"<div id=\"f975c7dd-44b6-416d-b8c5-7b570a40a8b0\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('4f5598d2-c308-4262-bd12-"
-"c4f854957234','c873f24e-3d59-461a-a251-28f94b61fa41')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('5217004b-9cf0-459c-8097-"
+"c0a6bc9a8797','f975c7dd-44b6-416d-b8c5-7b570a40a8b0')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('4f5598d2-c308-4262-bd12-"
-"c4f854957234','c873f24e-3d59-461a-a251-28f94b61fa41')\">Open In Tab</"
-"button></div><div id=\"f6c1af30-87cc-4650-bf25-ddb7410e4b01\" "
+"onclick=\"window.openInNewTab('5217004b-9cf0-459c-8097-"
+"c0a6bc9a8797','f975c7dd-44b6-416d-b8c5-7b570a40a8b0')\">Open In Tab</"
+"button></div><div id=\"c792e7dc-f86b-4718-88d0-96d923f6e8e6\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
