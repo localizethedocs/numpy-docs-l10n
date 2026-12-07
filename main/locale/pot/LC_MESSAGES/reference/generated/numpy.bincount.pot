@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:04+0000\n"
+"POT-Creation-Date: 2026-12-07 21:30+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -71,11 +71,12 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.bincount:19
-msgid "Weights, array of the same shape as `x`."
+msgid ""
+"Weights must have the same shape as `x` and be convertible to ``float64``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:21
+#: of numpy.bincount:22
 msgid "**minlength**"
 msgstr ""
 
@@ -85,7 +86,7 @@ msgid "int, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:22
+#: of numpy.bincount:23
 msgid "A minimum number of bins for the output array."
 msgstr ""
 
@@ -95,20 +96,21 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:28
+#: of numpy.bincount:29
 msgid "**out**"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.bincount:-1
-msgid "ndarray of ints"
+msgid "ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:29
+#: of numpy.bincount:30
 msgid ""
-"The result of binning the input array. The length of `out` is equal to "
-"``np.amax(x)+1``."
+"Bin counts with dtype ``intp``, or weighted sums with dtype ``float64`` if "
+"`weights` is given. The length is one more than the largest value in `x`, or "
+"`minlength` if that is larger. If `x` is empty, the length is `minlength`."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
@@ -117,46 +119,49 @@ msgid "Raises"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:37
+#: of numpy.bincount:40
 msgid "ValueError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:38
+#: of numpy.bincount:41
 msgid ""
 "If the input is not 1-dimensional, or contains elements with negative "
-"values, or if `minlength` is negative."
+"values, or if `minlength` is negative. Also raised if `weights` and `x` have "
+"different shapes."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:41
+#: of numpy.bincount:45
 msgid "TypeError"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:42
-msgid "If the type of the input is float or complex."
+#: of numpy.bincount:46
+msgid ""
+"If the type of the input is float or complex, or if `weights` is an array "
+"whose dtype cannot be safely cast to ``float64``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:49
+#: of numpy.bincount:54
 msgid ":obj:`histogram`, :obj:`digitize`, :obj:`unique`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:55
+#: of numpy.bincount:60
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:70
+#: of numpy.bincount:75
 msgid ""
 "The input array needs to be of integer dtype, otherwise a TypeError is "
 "raised:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.bincount:79
+#: of numpy.bincount:84
 msgid ""
 "A possible use of ``bincount`` is to perform sums over variable-size chunks "
 "of an array, using the ``weights`` keyword."
@@ -165,16 +170,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.bincount:-1
 msgid ""
-"<div id=\"8d7f7a6c-1318-4af2-b7a5-f240890ff5a2\" "
+"<div id=\"bb2cc8fa-696c-478f-90d0-8202ce35930b\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('7e0f5032-d810-4ca1-ab4f-"
-"b278df6f6c0b','8d7f7a6c-1318-4af2-b7a5-f240890ff5a2')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('7e0f5032-d810-4ca1-ab4f-"
-"b278df6f6c0b','8d7f7a6c-1318-4af2-b7a5-f240890ff5a2')\">Open In Tab</"
-"button></div><div id=\"803776b2-37d6-407c-a9db-9646357333cb\" "
+"onclick=\"window.tryExamplesHideIframe('42808284-"
+"eba8-4356-866a-33c4fcf71d27','bb2cc8fa-696c-478f-90d0-8202ce35930b')\">Go "
+"Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('42808284-"
+"eba8-4356-866a-33c4fcf71d27','bb2cc8fa-696c-478f-90d0-8202ce35930b')\">Open "
+"In Tab</button></div><div id=\"cbeb93a9-d9fe-47e2-9291-7408a92528bb\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
