@@ -1,0 +1,2566 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2008-2026, NumPy Developers
+# This file is distributed under the same license as the NumPy package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: NumPy main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 11:04+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../release/2.6.0-notes.rst:7
+msgid "NumPy 2.6.0 Release Notes"
+msgstr ""
+
+#: ../../../release/2.6.0-notes.rst:11
+msgid "*Unreleased.*"
+msgstr ""
+
+#: ../../../release/2.6.0-notes.rst:15 ../../../release/notes-towncrier.rst:3
+msgid "Highlights"
+msgstr ""
+
+#: ../../../release/2.6.0-notes.rst:17
+msgid ""
+"*We'll choose highlights for this release near the end of the release cycle.*"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:5
+msgid "Shape-typing support for almost all of the NumPy API."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:7
+#: ../../../release/notes-towncrier.rst:1183
+msgid "(`gh-32835 <https://github.com/numpy/numpy/pull/32835>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:11
+msgid "New functions"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:14
+msgid "New function `numpy.ma.assert_array_equal`"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:15
+msgid ""
+"`numpy.ma.assert_array_equal` checks that two masked arrays have the same "
+"mask and that their data is equal wherever it is not masked. Unlike "
+"`numpy.testing.assert_array_equal`, which ignores masked values, a value "
+"that is masked in only one of the arrays is reported as a mismatch, and the "
+"error message lists the positions where the masks differ."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:21
+msgid "(`gh-30617 <https://github.com/numpy/numpy/pull/30617>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:24
+msgid "New function `numpy.top_k`"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:26
+msgid ""
+"A new function ``np.top_k(array, k, axis=..., mode=..., sorted=...)`` was "
+"added, which returns the largest/smallest k values of an array along a given "
+"axis. If ``axis`` is None, the input array is flattened."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:30
+msgid ""
+"(`gh-31659 <https://github.com/numpy/numpy/pull/31659>`__, `gh-33110 "
+"<https://github.com/numpy/numpy/pull/33110>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:33
+msgid "Abstract DType classes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:34
+msgid ""
+"The `numpy.dtypes` namespace now exposes new abstract DType classes: "
+"``NumberAbstractDType``, ``IntegerAbstractDType``, "
+"``SignedIntegerAbstractDType``, ``UnsignedIntegerAbstractDType``, "
+"``InexactAbstractDType``, ``FloatingAbstractDType``, and "
+"``ComplexFloatingAbstractDType``. These support checks such as "
+"``isinstance(arr.dtype, np.dtypes.NumberAbstractDType)`` and can be passed "
+"as the ``kind`` argument to `numpy.isdtype`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:41
+msgid ""
+"They are also exposed through the C API, for example for promotion rules "
+"(some of these previously already existed in C). Custom DTypes can opt in by "
+"inheriting from the appropriate abstract class."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:45
+msgid "(`gh-31755 <https://github.com/numpy/numpy/pull/31755>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:48
+msgid "New function `numpy.minmax`"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:50
+msgid ""
+"A new function ``np.minmax(a, axis=..., out=..., keepdims=..., initial=..., "
+"where=...)`` was added, which returns a ``(min, max)`` tuple holding the "
+"minimum and the maximum of an array along a given axis.  It is equivalent to "
+"``(np.min(a, ...), np.max(a, ...))`` but computes both in a single fused "
+"pass over the data.  For dtypes that support ``min``/``max`` but have no "
+"fused ``minmax`` loop (such as the string DType and other user DTypes), it "
+"falls back to two separate reductions.  A masked-array counterpart "
+"``np.ma.minmax`` was also added, which simply returns ``(np.ma.min(a, ...), "
+"np.ma.max(a, ...))``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:59
+msgid "(`gh-32231 <https://github.com/numpy/numpy/pull/32231>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:63
+msgid "Deprecations"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:65
+msgid ""
+"When `numpy.einsum` extracts a diagonal or transposes an array without "
+"``out``, it ignores a ``dtype`` that ``casting`` does not allow and returns "
+"a view. This now gives a `DeprecationWarning` and will raise ``TypeError`` "
+"in the future, as other subscripts already do."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:70
+#: ../../../release/notes-towncrier.rst:1265
+msgid "(`gh-33366 <https://github.com/numpy/numpy/pull/33366>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:73
+msgid "``numpy.linalg.lapack_lite`` is deprecated"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:75
+msgid ""
+"Importing ``numpy.linalg.lapack_lite`` is deprecated. The module is an "
+"internal implementation detail of `numpy.linalg` and was never intended as a "
+"public API. Users that need LAPACK or BLAS routines should use "
+"``scipy.linalg.lapack`` or ``scipy.linalg.blas`` instead."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:80
+msgid "(`gh-32015 <https://github.com/numpy/numpy/pull/32015>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:83
+msgid "``numpy.isfortran`` is deprecated"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:85
+msgid ""
+"`numpy.isfortran` has been deprecated. Use ``a.flags.fnc`` to check if an "
+"array is Fortran contiguous but not C contiguous. If you only want to check "
+"if an array is Fortran contiguous use ``a.flags.f_contiguous`` instead."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:90
+msgid "(`gh-32722 <https://github.com/numpy/numpy/pull/32722>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:93
+msgid "``np.dot`` with ``a.ndim >= 2`` and ``b.ndim > 2`` is deprecated"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:95
+msgid ""
+"When the first argument has 2 or more dimensions and the second argument has "
+"more than 2 dimensions, `numpy.dot` and `numpy.ndarray.dot` place the "
+"leading dimensions of the second argument in the middle of the result. This "
+"behavior is confusing and rarely intended, and is now deprecated. Use "
+"``numpy.tensordot(a, b, axes=[-1, -2])`` for the same result, or "
+"``numpy.matmul`` / ``@`` for standard batched matrix multiplication."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:102
+msgid ""
+"The C-API functions ``PyArray_MatrixProduct`` and ``PyArray_MatrixProduct2`` "
+"emit the same `DeprecationWarning` for these inputs."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:105
+msgid "(`gh-32759 <https://github.com/numpy/numpy/pull/32759>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:108
+msgid ""
+"Passing several requirements as one string to ``np.require`` is deprecated"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:109
+msgid ""
+"`numpy.require` accepted a string such as ``\"CAW\"`` as shorthand for "
+"``[\"C\", \"A\", \"W\"]`` only because strings are iterable. This was never "
+"documented and is now deprecated. Pass a list of requirements instead."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:113
+msgid "(`gh-33472 <https://github.com/numpy/numpy/pull/33472>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:117
+msgid "Future Changes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:120
+msgid "Python scalar promotion in ``append`` will change"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:122
+msgid ""
+"In a future NumPy verison, `numpy.append` will follow the scalar promotion "
+"rules of `numpy.concatenate`.  For example, appending ``1`` to a ``uint8`` "
+"array will leave the dtype of the result ``uint8``. Appending ``300`` will "
+"raise ``OverflowError``. Operations that will result in a different dtype or "
+"a warning in the future now generate a ``FutureWarning``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:128
+msgid ""
+"Use ``np.concatenate((arr, values), axis=None)`` to adopt the future "
+"behavior, or specify its ``dtype=`` argument to choose the result dtype "
+"explicitly. To preserve the current behavior of `append`, wrap each Python "
+"scalar in a list or convert it with `asarray`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:133
+#: ../../../release/notes-towncrier.rst:466
+msgid "(`gh-32642 <https://github.com/numpy/numpy/pull/32642>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:137
+msgid "Expired deprecations"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:139
+msgid ""
+"The deprecated ``'full'``, ``'f'``, ``'economic'``, and ``'e'`` modes of "
+"`numpy.linalg.qr` have been removed. These were deprecated in NumPy 1.8. Use "
+"``'reduced'`` instead of ``'full'``/``'f'``, and ``'raw'`` instead of "
+"``'economic'``/``'e'``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:144
+msgid "(`gh-31387 <https://github.com/numpy/numpy/pull/31387>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:146
+msgid ""
+"The ``numpy.typing.mypy_plugin`` mypy plugin (deprecated since NumPy 2.3) "
+"did not affect type-safety and has been removed in favor of platform- and "
+"type-checker-agnostic static typing."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:150
+msgid "(`gh-31931 <https://github.com/numpy/numpy/pull/31931>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:154
+msgid "Compatibility notes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:156
+msgid ""
+"Casting a structured void dtype or subarray dtype to "
+"`numpy.dtypes.StringDType` now raises a ``TypeError`` instead of "
+"interpreting the raw bytes of each element as UTF-8."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:160
+msgid "(`gh-33298 <https://github.com/numpy/numpy/pull/33298>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:162
+msgid ""
+"`numpy.intersect1d` now returns ``int64`` instead of ``float64`` for a "
+"signed integer array and a ``uint64`` array, so the result is numerically "
+"exact."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:165
+msgid "(`gh-33442 <https://github.com/numpy/numpy/pull/33442>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:168
+msgid "`numpy.insert` out-of-bounds index detection"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:169
+msgid ""
+"``numpy.insert`` now consistently raises ``IndexError`` for any out-of-"
+"bounds index, including when out-of-bounds and in-bounds indices are mixed "
+"in the same call. Previously such cases could silently succeed or produce "
+"incorrect results."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:174
+msgid "(`gh-31782 <https://github.com/numpy/numpy/pull/31782>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:177
+msgid "``ufunc.reduce`` on a multi-output ufunc now raises ``TypeError``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:178
+msgid ""
+"Calling :meth:`~numpy.ufunc.reduce` on a ufunc with more than one output "
+"that does not register a reduction loop now raises a :exc:`TypeError` "
+"instead of a :exc:`ValueError`. Of NumPy's own ufuncs only `numpy.divmod` is "
+"affected."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:183
+#: ../../../release/notes-towncrier.rst:309
+msgid "(`gh-31816 <https://github.com/numpy/numpy/pull/31816>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:186
+msgid ""
+"Casting and validation changes for fixed-width to variable-width string "
+"conversions"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:187
+msgid ""
+"Casts from fixed-width `numpy.bytes_` and `numpy.str_` arrays to "
+"`numpy.dtypes.StringDType` are now considered `\"safe\"` rather than `\"same-"
+"kind\"`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:190
+msgid ""
+"These casts from `numpy.bytes_` to `numpy.dtypes.StringDType` now validate "
+"the bytes are valid UTF-8 and raise a ``UnicodeDecodeError`` otherwise."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:192
+msgid ""
+"Casting a fixed-width `numpy.void_` array containing invalid UTF-8 now "
+"triggers a ``UnicodeDecodeError`` rather than a ``TypeError``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:195
+#: ../../../release/notes-towncrier.rst:665
+msgid "(`gh-32095 <https://github.com/numpy/numpy/pull/32095>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:198
+msgid "``ufunc.reduceat`` on a multi-output ufunc now raises ``TypeError``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:199
+msgid ""
+"Calling :meth:`~numpy.ufunc.reduceat` on a ufunc with more than one output "
+"that does not register a reduction loop now raises a :exc:`TypeError` "
+"instead of a :exc:`ValueError`. Of NumPy's own ufuncs only `numpy.divmod` is "
+"affected."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:204
+#: ../../../release/notes-towncrier.rst:318
+msgid "(`gh-32212 <https://github.com/numpy/numpy/pull/32212>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:207
+msgid "``ufunc.accumulate`` on a multi-output ufunc now raises ``TypeError``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:208
+msgid ""
+"Calling :meth:`~numpy.ufunc.accumulate` on a ufunc with more than one output "
+"that does not register a reduction loop now raises a :exc:`TypeError` "
+"instead of a :exc:`ValueError`. Of NumPy's own ufuncs only `numpy.divmod` is "
+"affected."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:213
+#: ../../../release/notes-towncrier.rst:328
+msgid "(`gh-32213 <https://github.com/numpy/numpy/pull/32213>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:216
+msgid "Python scalar promotion and casting"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:218
+msgid ""
+"`numpy.concatenate` with ``axis=None`` and `numpy.choose` now raise "
+"``OverflowError`` for Python integers outside the result dtype's range, "
+"instead of wrapping."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:221
+msgid ""
+"Ufuncs, `numpy.copyto`, and `numpy.concatenate` now enforce the same Python "
+"scalar restrictions for ``casting=\"no\"`` as for ``casting=\"equiv\"``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:224
+msgid ""
+"See :ref:`arrays.promotion.python-scalar-casting` for the detailed rules."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:226
+#: ../../../release/notes-towncrier.rst:418
+msgid "(`gh-32497 <https://github.com/numpy/numpy/pull/32497>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:229
+msgid "StringDType NaN-like inequality comparisons"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:230
+msgid ""
+"Inequality comparisons involving a NaN-like ``StringDType`` missing value "
+"now return ``True``, matching floating-point NaN behavior. Previously, both "
+"equality and inequality returned ``False``. Equality and ordered comparisons "
+"still return ``False`` for NaN-like missing values."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:235
+msgid ""
+"Filtering with ``arr[arr != \"excluded\"]`` therefore retains NaN-like "
+"missing values. To exclude them, use ``arr[(~np.isnan(arr)) & (arr != "
+"\"excluded\")]``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:238
+#: ../../../release/notes-towncrier.rst:712
+msgid "(`gh-32564 <https://github.com/numpy/numpy/pull/32564>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:241
+msgid ""
+"Undocumented ``dtype`` argument of ``ndarray.any`` and ``ndarray.all`` "
+"removed"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:242
+msgid ""
+"Since NumPy 1.7, ``ndarray.any`` and ``ndarray.all`` accidentally accepted "
+"an undocumented ``dtype`` argument in the second positional position, which "
+"contradicted their documented signature ``(axis=None, out=None, "
+"keepdims=False)``. As a result, ``a.any(axis, out)`` raised a ``TypeError`` "
+"instead of writing to ``out``, which also broke NumPy's own "
+"``np.matrix.any`` and ``np.matrix.all`` when called with ``out``. The "
+"argument has been removed, so the methods now follow their documented "
+"signature."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:250
+msgid ""
+"Code that relied on it now raises a ``TypeError``. Use "
+"``np.logical_or.reduce(..., dtype=..., ...)`` or "
+"``np.logical_and.reduce(..., dtype=..., ...)`` instead."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:254
+msgid "(`gh-33471 <https://github.com/numpy/numpy/pull/33471>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:258
+msgid "C API changes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:260
+msgid ""
+"Legacy user DTypes that use the new API and register a "
+"``NPY_DT_common_dtype`` will now have to promote correctly with the abstract "
+"DTypes ``PyArray_PyLongDType``, ``PyArray_PyFloatDType``, "
+"``PyArray_PyComplexDType``. On older versions, a fallback is activated which "
+"may guess wrong for narrow DTypes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:265
+msgid "(`gh-33104 <https://github.com/numpy/numpy/pull/33104>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:267
+msgid "``NpyString_pack`` now preserves the existing value when packing fails"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:269
+msgid "(`gh-33328 <https://github.com/numpy/numpy/pull/33328>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:272
+msgid "NumPy DTypes are heap-allocated and can use ``PyType_FromMetaType``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:273
+msgid ""
+"Most of NumPy DType classes, except ``np.dtype`` itself, are now heap-"
+"allocated types and downstream DTypes can now create their own DType classes "
+"using ``PyType_FromMetaType``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:277
+msgid ""
+"DType authors using ``PyArrayInitDTypeMeta_FromSpec`` may notice this if the "
+"DType has incorrect reference counting, since DTypes are no longer immortal. "
+"In theory this also means that you cannot subclass abstract DTypes anymore "
+"unless converting your DType to a heap-allocated type itself."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:282
+msgid "(`gh-31364 <https://github.com/numpy/numpy/pull/31364>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:285
+msgid "``PyArray_StringDTypeObject`` is opaque under the abi3t stable ABI"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:287
+msgid ""
+"The ``PyArray_StringDTypeObject`` was accidentally exposed in NumPy 2.5 when "
+"targeting the free-threading-compatible stable ABI (``Py_TARGET_ABI3T``). "
+"``PyArray_StringDTypeObject`` is now an opaque struct: extensions compiled "
+"that way cannot access its fields, since the struct layout depends on the "
+"size of the object header. Any code that accessed "
+"``PyArray_StringDTypeObject`` fields in an abi3t build would have crashed, "
+"so we are making this API change in a bugfix release."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:296
+msgid ""
+"The ``NpyString`` allocator API remains usable by passing the descriptor "
+"object pointer, e.g. "
+"``NpyString_acquire_allocator((PyArray_StringDTypeObject *)descr)``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:300
+msgid "(`gh-31771 <https://github.com/numpy/numpy/pull/31771>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:303
+msgid ""
+"New mechanism to register reduction loops to ufuncs for multi-output "
+"reductions"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:304
+msgid ""
+"Ufuncs with more than one output can now support :meth:`~numpy.ufunc.reduce` "
+"by registering a dedicated reduction loop (and, optionally, per-output "
+"identities) on their ``ArrayMethod``. The reduction returns one array per "
+"output. See :ref:`c-api.reduction-loop-tutorial` for a worked example."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:312
+msgid "Reduction loops are now used by ``reduceat``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:313
+msgid ""
+"Ufuncs with more than one output that register a dedicated reduction loop on "
+"their ``ArrayMethod`` now support :meth:`~numpy.ufunc.reduceat` as well "
+"as :meth:`~numpy.ufunc.reduce`. Both return a tuple with one array per "
+"output. See :ref:`c-api.reduction-loop-tutorial` for a worked example."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:321
+msgid "Reduction loops are now used by ``accumulate``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:322
+msgid ""
+"Ufuncs with more than one output that register a dedicated reduction loop on "
+"their ``ArrayMethod`` now support :meth:`~numpy.ufunc.accumulate` as well "
+"as :meth:`~numpy.ufunc.reduce` and :meth:`~numpy.ufunc.reduceat`. All of "
+"them return a tuple with one array per output. See :ref:`c-api.reduction-"
+"loop-tutorial` for a worked example."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:331
+msgid "``PyArray`` allocator helpers are now deprecated"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:333
+msgid ""
+"The following macro and C API helper functions for allocating data are now "
+"`soft-deprecated <https://docs.python.org/3/glossary.html#term-soft-"
+"deprecated>`_:"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:337
+msgid "``NPY_USE_PYMEM``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:338
+msgid "``PyArray_malloc``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:339
+msgid "``PyArray_realloc``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:340
+msgid "``PyArray_free``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:342
+msgid ""
+"If you are using these in your extensions, we suggest migrating to use `the "
+"Python Raw Memory Interface instead <https://docs.python.org/3/c-api/"
+"memory.html#raw-memory-interface>`_."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:346
+msgid "(`gh-32334 <https://github.com/numpy/numpy/pull/32334>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:350
+msgid "New Features"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:353
+msgid "Recognize ISO Fortran Environment kinds in F2Py"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:355
+msgid ""
+"This adds the ``int16``, ``int32``, and ``int64`` integer kinds and the "
+"``real32`` and ``real64`` real kinds from the ISO Fortran Environment module "
+"to F2Py."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:359
+msgid "(`gh-28574 <https://github.com/numpy/numpy/pull/28574>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:362
+msgid ""
+"New ``descending`` keyword argument for `numpy.partition` and "
+"`numpy.argpartition`"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:363
+msgid ""
+"Users can now pass the ``descending=True`` keyword argument to "
+"`numpy.partition` and `numpy.argpartition` to partition and argpartition "
+"arrays in descending order. NaN values, if present, are partitioned to the "
+"end of the array in both ascending and descending sorts. This feature is "
+"available for all built-in dtypes except ``void`` and ``generic``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:369
+msgid "(`gh-31511 <https://github.com/numpy/numpy/pull/31511>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:372
+msgid "DType partitioning and argpartitioning supports the ArrayMethod API"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:373
+msgid ""
+"User-defined dtypes can now implement custom partitioning and "
+"argpartitioning using the ArrayMethod API in a fashion similar to sorting "
+"and argsorting. These methods are used by `numpy.partition` and "
+"`numpy.argpartition` when called with arrays of the user-defined dtype."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:378
+msgid ""
+"The partitioning and argpartitioning methods are registered by passing the "
+"arraymethod specs that implement the operations to the "
+"`PyUFunc_AddLoopsFromSpecs` function. See the ``ArrayMethod`` API "
+"documentation for details."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:382
+msgid "(`gh-31614 <https://github.com/numpy/numpy/pull/31614>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:385
+msgid "Add DLPack support to NumPy scalars"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:386
+msgid ""
+"``scalar.__dlpack__`` and ``scalar.__dlpack_device__`` methods have been "
+"added to NumPy scalars to allow exporting them to DLPack, similarly to "
+"ndarrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:389
+msgid "(`gh-32029 <https://github.com/numpy/numpy/pull/32029>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:392
+msgid "``numpy.ma.unwrap`` has been added"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:393
+msgid ""
+"`numpy.ma.unwrap` is the mask-aware equivalent of `numpy.unwrap`. It skips "
+"over the masked elements, computing each correction from the delta to the "
+"closest preceding unmasked element rather than from the data underlying the "
+"mask, and carries the mask through to the output."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:398
+msgid "(`gh-32091 <https://github.com/numpy/numpy/pull/32091>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:401
+msgid ""
+"Size inference when converting ``StringDType`` arrays to fixed-width strings"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:402
+msgid ""
+"Previously, converting a `numpy.dtypes.StringDType` array to a fixed-width "
+"string dtype with an unspecified size, such as ``arr.astype(np.str_)`` or "
+"``np.array(arr, dtype=\"S\")``, raised a ``TypeError`` asking for an "
+"explicit size. NumPy now inspects the array values and infers a size big "
+"enough to store the widest entry without truncation, matching the existing "
+"behavior when converting sequences of Python strings. Passing an explicit "
+"size still truncates entries that do not fit."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:410
+msgid "(`gh-32097 <https://github.com/numpy/numpy/pull/32097>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:414
+msgid "Improvements"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:420
+msgid "StringDType comparisons now correctly handle embedded NULL bytes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:422
+msgid "(`gh-31662 <https://github.com/numpy/numpy/pull/31662>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:424
+msgid ""
+"`numpy.i0` no longer returns ``inf`` for large inputs such as "
+"``np.i0(713.0)``. The function now avoids intermediate overflow and returns "
+"the correct finite value."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:426
+msgid ""
+"`numpy.i0(np.inf)` no longer triggers a spurious ``RuntimeWarning`` due to "
+"divide-by-zero in the implementation and returns `np.inf` rather than "
+"`np.nan`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:428
+msgid "(`gh-32223 <https://github.com/numpy/numpy/pull/32223>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:430
+msgid ""
+"`np.copyto`, `np.full`, `np.where`, `np.concatenate` with ``axis=None``, and "
+"`np.choose` now convert an exact Python ``str`` scalar directly with the "
+"resolved dtype instead of through a fixed-width unicode intermediate, so a "
+"trailing null is no longer lost for ``StringDType`` or ``object``. For "
+"example, ``np.full(2, \"x\\0\", dtype=np.dtypes.StringDType())[0]`` now "
+"gives ``\"x\\0\"`` rather than ``\"x\"``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:437
+msgid "(`gh-32356 <https://github.com/numpy/numpy/pull/32356>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:439
+msgid ""
+"Casting a StringDType array to bool now correctly handles missing data that "
+"is a string. Previously it would treat an empty string as truthy and a non-"
+"empty string as falsey."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:442
+msgid "`numpy.nonzero` now correctly classifies non-empty strings as nonzero."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:444
+msgid "(`gh-32418 <https://github.com/numpy/numpy/pull/32418>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:446
+msgid ""
+"`numpy.minimum` and `numpy.maximum` along with the ``min`` and ``max`` "
+"reductions now correctly handle cases when one operand is a fixed-width "
+"string array and one operand is StringDType. These cases used to raise "
+"`numpy._UFuncNoLoopError`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:451
+msgid "(`gh-32419 <https://github.com/numpy/numpy/pull/32419>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:453
+msgid "Added support for dividing ``timedelta64`` by ``bool``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:455
+msgid "(`gh-32555 <https://github.com/numpy/numpy/pull/32555>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:457
+msgid ""
+"`numpy.linalg.svd` and `numpy.linalg.lstsq` now raise for inputs containing "
+"infinities instead of returning garbage results."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:458
+msgid ""
+"Fixed hangs in `numpy.linalg.svd` and `numpy.linalg.lstsq` for certain "
+"inputs containing infinities for recent versions of some LAPACK "
+"implementations."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:459
+msgid "`numpy.linalg.cond` now handles non-finite inputs more consistently."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:461
+msgid "(`gh-32593 <https://github.com/numpy/numpy/pull/32593>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:463
+msgid ""
+"`numpy.append` now preserves trailing NUL characters in Python strings when "
+"the result uses `~numpy.dtypes.StringDType`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:468
+msgid ""
+"`numpy.minimum` and `numpy.maximum` for StringDType arrays, and "
+"`numpy.argmin` and `numpy.argmax` for StringDType and object arrays, now "
+"stop on comparison errors instead of continuing to write to ``out``. "
+"StringDType ``argmin`` and ``argmax`` also propagate the original exception "
+"instead of raising ``SystemError``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:474
+msgid "(`gh-33214 <https://github.com/numpy/numpy/pull/33214>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:476
+msgid ""
+"Casts between `numpy.dtypes.StringDType` and the fixed-width string, bytes "
+"and void dtypes now support unaligned data directly instead of going through "
+"an intermediate buffer. They are up to twice as fast. As a consequence of "
+"this change, these casts no longer leak memory."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:481
+msgid "(`gh-33297 <https://github.com/numpy/numpy/pull/33297>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:483
+msgid ""
+"`numpy.take_along_axis` with ``axis=None`` now preserves array subclasses, "
+"as it already did for integer axes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:486
+msgid "(`gh-33449 <https://github.com/numpy/numpy/pull/33449>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:488
+msgid ""
+"Equality of ``datetime64`` and ``timedelta64`` dtypes whose units differ by "
+"a metric prefix, such as ``m8[ns]`` and ``m8[1000ps]``, no longer depends on "
+"the operand order, and units that only nearly match, such as ``m8[2ns]`` and "
+"``m8[2001ps]``, are no longer considered equal."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:493
+msgid "(`gh-33455 <https://github.com/numpy/numpy/pull/33455>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:495
+msgid ""
+"The hash of ``datetime64`` and ``timedelta64`` dtypes now includes the time "
+"unit. Previously all such dtypes hashed to the same value regardless of "
+"their unit, so dtypes with different units, such as ``m8[Y]`` and ``m8[s]``, "
+"collided in dicts, sets and caches."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:500
+msgid "(`gh-33484 <https://github.com/numpy/numpy/pull/33484>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:502
+msgid ""
+"Sums of ``StringDType`` arrays now define the empty string, as the default "
+"initial value, so `numpy.sum` works on empty arrays and with ``where=`` "
+"without passing ``initial=``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:505
+msgid ""
+"`numpy.cumulative_sum` with ``include_initial=True`` now uses the correct "
+"initial value for user dtypes that define a custom initial value for "
+"addition."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:509
+msgid "(`gh-33516 <https://github.com/numpy/numpy/pull/33516>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:512
+msgid "`np.show_runtime` has display modes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:514
+msgid ""
+"``np.show_runtime`` now has a new optional parameter ``mode`` to help "
+"customize the output."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:517
+msgid "(`gh-26255 <https://github.com/numpy/numpy/pull/26255>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:520
+msgid "``f2py`` ignores names inside character literals"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:521
+msgid ""
+"``f2py`` no longer records a dependency on a name that appears only inside a "
+"character literal. Signature generation no longer crashes on a parameter "
+"such as ``mkdir = 'mkdir '``. ``f2py`` now orders cyclic initializers by "
+"what each one uses. ``lda = MAX(1, n)`` runs after ``n = shape(a, 1)`` in "
+"either declaration order."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:529
+msgid "(`gh-30363 <https://github.com/numpy/numpy/pull/30363>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:532
+msgid "`numpy.common_type` now raises a clear error for non-array input"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:533
+msgid ""
+"Passing a dtype or scalar type to `numpy.common_type`, such as "
+"``np.common_type(np.dtype(\"f4\"))``, used to raise a confusing "
+"``AttributeError``. It now raises a ``TypeError`` that points to "
+"`numpy.result_type` and `numpy.promote_types`, which are the tools meant for "
+"combining dtypes and scalar types."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:539
+msgid "(`gh-30890 <https://github.com/numpy/numpy/pull/30890>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:542
+msgid ""
+"``nanmean``, ``nanstd`` and ``nanvar`` no longer fail on read-only reductions"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:543
+msgid ""
+"These functions divide the running sum by the count in place, which assumed "
+"the sum was writeable. When it was not they raised ``ValueError: output "
+"array is read-only`` instead of returning a result and they now allocate the "
+"output in that case, keeping the dtype the in-place divide would have "
+"produced. This is what made ``np.nanmean``, ``np.nanstd`` and ``np.nanvar`` "
+"fail on a ``MaskedArray`` whose values are all masked, since ``numpy.ma`` "
+"reduces that to the read-only ``np.ma.masked``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:551
+msgid "(`gh-31069 <https://github.com/numpy/numpy/pull/31069>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:554
+msgid "Structured dtypes now support larger field sizes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:555
+msgid ""
+"It is now possible to construct structured data types with field sizes and "
+"offsets that exceed the size of a standard C integer. Arrays using these "
+"structured data types are now also possible to construct."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:560
+msgid "(`gh-31332 <https://github.com/numpy/numpy/pull/31332>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:563
+msgid "Object and ``StringDType`` array sorting supports ``descending=True``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:564
+msgid ""
+"`np.sort` and `np.argsort` with arrays of dtype ``object`` or "
+"``StringDType`` now support passing `descending=True` to sort in descending "
+"order. Objects that compare as not equal to themselves (``obj != obj``), "
+"such as NaN-like objects, and missing strings with a nan-like ``na_object`` "
+"are considered unordered and are sorted to the end of the array, regardless "
+"of the value of ``descending``. Because `np.partition` and `np.argpartition` "
+"fall back to a full sort for these dtypes, they now accept "
+"``descending=True`` for them as well."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:572
+msgid ""
+"(`gh-31431 <https://github.com/numpy/numpy/pull/31431>`__, `gh-32286 "
+"<https://github.com/numpy/numpy/pull/32286>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:575
+msgid "``dot``, ``vdot`` and ``inner`` now work for user-defined DTypes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:576
+msgid ""
+"`numpy.dot`, `numpy.vdot`, `numpy.inner`, and code paths built on them (such "
+"as `numpy.tensordot` and `numpy.cov`) previously required the legacy "
+"``dotfunc`` slot.  DTypes without it now fall back to the `numpy.matmul` "
+"gufunc (`numpy.vecdot` for `numpy.vdot`), so these functions work whenever "
+"the DType implements those.  The gufunc is called with ``dot``'s common "
+"DType and handles output allocation, subclass wrapping, and floating point "
+"errors.  Explicit ``out`` arrays retain ``dot``'s validation rules.  Array "
+"subclasses that override ``__array_ufunc__`` receive the gufunc call itself. "
+"The stacked case ``a.ndim >= 2`` with ``b.ndim >= 3`` is not reproduced and "
+"raises a ``ValueError`` pointing to `numpy.tensordot`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:587
+#: ../../../release/notes-towncrier.rst:1270
+msgid "(`gh-31574 <https://github.com/numpy/numpy/pull/31574>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:590
+msgid "``np.linspace`` no longer returns NaN for equal infinite endpoints"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:591
+msgid ""
+"``np.linspace(np.inf, np.inf, N)`` (and ``-np.inf``) now correctly returns "
+"an array filled with ``inf`` instead of ``nan``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:594
+msgid "(`gh-31620 <https://github.com/numpy/numpy/pull/31620>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:597
+msgid ""
+"``numpy.unwrap`` is now implemented as a generalized ufunc and preserves "
+"array subclasses"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:598
+msgid ""
+"The core of ``numpy.unwrap`` is now a generalized ufunc in C++ (signature "
+"``(n),(),()->(n)``) covering the floating point and signed integer dtypes "
+"while performing the operation in a single pass without the intermediate "
+"arrays the previous Python implementation had to allocate. As a result, "
+"``numpy.unwrap`` now preserves the ``ndarray`` subclasses rather than always "
+"returning a base ``ndarray``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:604
+msgid "(`gh-31848 <https://github.com/numpy/numpy/pull/31848>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:607
+msgid "``DataSource`` accepts path-like local paths"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:608
+msgid ""
+"``numpy.lib._datasource.DataSource`` and ``Repository`` now accept "
+"``os.PathLike`` local paths in the same places that accepted string paths. "
+"This includes ``open``, ``exists``, and ``abspath`` methods, as well as the "
+"module-level ``numpy.lib._datasource.open`` helper."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:613
+msgid "(`gh-31906 <https://github.com/numpy/numpy/pull/31906>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:616
+msgid "``f2py`` handles platform-specific separators in ``--include-paths``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:617
+msgid ""
+"``f2py --include-paths`` now splits include directories using the platform "
+"path separator, fixing parsing of Windows paths containing drive letters."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:620
+msgid "(`gh-31934 <https://github.com/numpy/numpy/pull/31934>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:623
+msgid "Poisson sampling is more accurate for large ``lam``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:624
+msgid ""
+"The transformed rejection method used by `numpy.random.Generator.poisson` "
+"now evaluates the Poisson probability without cancellation. This prevents "
+"the sampled variance from becoming inaccurate for large values of ``lam``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:628
+msgid ""
+"As a result, ``Generator.poisson`` and ``Generator.negative_binomial`` "
+"(which uses Poisson internally) may now return different samples for the "
+"same seed."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:631
+msgid ""
+"The legacy `numpy.random.RandomState.poisson` and "
+"`numpy.random.RandomState.negative_binomial` are not affected: they preserve "
+"the original behavior, so existing streams remain reproducible."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:635
+msgid "(`gh-32026 <https://github.com/numpy/numpy/pull/32026>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:638
+msgid "StringDType ``partition`` accepts ``str`` separators"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:639
+msgid ""
+"`np.strings.partition` and `np.strings.rpartition` now accept a Python "
+"``str`` or fixed-width unicode separator when operating on ``StringDType`` "
+"arrays. Previously the separator had to be a ``StringDType`` array itself."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:643
+#: ../../../release/notes-towncrier.rst:1375
+msgid "(`gh-32040 <https://github.com/numpy/numpy/pull/32040>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:646
+msgid "Ensure F2Py defines required typedefs in generated C wrapper"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:648
+msgid ""
+"Ensure F2Py includes the typedefs required for kinds in the ISO C Binding "
+"module and the ISO Fortran Environment module in the generated C wrapper."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:652
+msgid ""
+"This also allows the ``int8`` integer kind from the ISO Fortran Environment "
+"module and the ``c_int8_t`` integer kind from the ISO C Binding module to "
+"work."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:656
+msgid "(`gh-32043 <https://github.com/numpy/numpy/pull/32043>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:659
+msgid "Fixed-width string to ``StringDType`` casts are now safe and validated"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:660
+msgid ""
+"The casts from fixed-width `numpy.bytes_` and `numpy.str_` to "
+"`numpy.dtypes.StringDType` are now marked `\"safe\"` rather than `\"same-"
+"kind\"`. We also now validate that `numpy.bytes_`, `numpy.void`, and "
+"`numpy.str_` arrays contain valid UTF-8 before converting to "
+"`numpy.dtypes.StringDType`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:668
+msgid ""
+"np.positive no longer raises _UfuncNoLoopError when called on boolean arrays"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:669
+msgid ""
+"``np.positive`` and the unary ``+`` operator now register a loop for boolean "
+"arrays. ``np.positive(np.array([True, False]))`` now returns ``[True, "
+"False]``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:672
+msgid "(`gh-32100 <https://github.com/numpy/numpy/pull/32100>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:675
+msgid "Improved error for non-ASCII ``nditer`` flags"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:676
+msgid ""
+"``numpy.nditer`` and ``numpy.nested_iters`` now read flag names from Python "
+"strings instead of encoding them to ASCII first. Flags containing non-ASCII "
+"characters used to raise ``UnicodeEncodeError``, but now raise "
+"``ValueError``, which makes it consistent with the error given for other "
+"unrecognized flag names."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:678
+msgid "(`gh-32232 <https://github.com/numpy/numpy/pull/32232>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:681
+msgid "`numpy.digitize` preserves integer ordering for large values"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:683
+msgid ""
+"`numpy.digitize` no longer loses ordering information for large integer bin "
+"edges that cannot be distinguished after conversion to ``float64``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:686
+msgid "(`gh-32467 <https://github.com/numpy/numpy/pull/32467>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:689
+msgid "StringDType hashing with NaN sentinels"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:690
+msgid ""
+"``StringDType`` instances with equivalent floating-point NaN sentinels now "
+"have equal hashes. Previously, distinct NaN objects could produce equal "
+"dtype instances with different hashes, causing dictionary lookups and set "
+"deduplication to fail."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:695
+msgid "(`gh-32563 <https://github.com/numpy/numpy/pull/32563>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:698
+msgid "StringDType missing-value handling"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:699
+msgid ""
+"NumPy's array equality assertions now handle matching missing values in "
+"``StringDType`` arrays whose sentinel is a NumPy floating-point NaN, such as "
+"``numpy.float32(\"nan\")``. Previously, these assertions could incorrectly "
+"report unequal arrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:704
+msgid ""
+"For `numpy.unique`, requesting indices, inverse indices, or counts now "
+"handles NaN-like sentinels consistently: ``equal_nan=True`` groups missing "
+"entries, while ``equal_nan=False`` keeps them separate. With "
+"``return_index=True``, the index returned for grouped missing values now "
+"identifies their first occurrence."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:709
+msgid ""
+"Comparisons also correctly distinguish ``None``-like missing values from "
+"empty strings."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:715
+msgid "``np.repeat`` accepts any integer dtype as ``repeats``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:716
+msgid ""
+"`numpy.repeat` now casts ``repeats`` with same-kind casting, like "
+"`numpy.take`. Integer arrays such as ``uint64``, or ``int64`` on 32-bit "
+"platforms, no longer raise a ``TypeError``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:719
+msgid "(`gh-32665 <https://github.com/numpy/numpy/pull/32665>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:722
+msgid "``np.put`` accepts any integer dtype as indices"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:723
+msgid ""
+"`numpy.put` now casts ``ind`` with same-kind casting, like `numpy.take`. "
+"Integer arrays such as ``uint64``, or ``int64`` on 32-bit platforms, no "
+"longer raise a ``TypeError``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:726
+msgid "(`gh-32666 <https://github.com/numpy/numpy/pull/32666>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:729
+msgid "``np.choose`` accepts any integer dtype as indices"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:730
+msgid ""
+"`numpy.choose` now casts ``a`` with same-kind casting, like `numpy.take`. "
+"Integer arrays such as ``uint64``, or ``int64`` on 32-bit platforms, no "
+"longer raise a ``TypeError``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:733
+msgid "(`gh-32667 <https://github.com/numpy/numpy/pull/32667>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:736
+msgid "``np.searchsorted`` accepts any integer dtype as ``sorter``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:737
+msgid ""
+"`numpy.searchsorted` now casts ``sorter`` with same-kind casting, like "
+"`numpy.take`. Integer arrays such as ``uint64``, or ``int64`` on 32-bit "
+"platforms, no longer raise an error."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:740
+msgid "(`gh-32668 <https://github.com/numpy/numpy/pull/32668>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:743
+msgid "``open_memmap`` accepts integer-like objects in ``shape``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:744
+msgid ""
+"`numpy.lib.format.open_memmap` now accepts integer-like objects in ``shape`` "
+"similar to `numpy.memmap`. Before, non Python ints would lead to a corrupt "
+"header in the `.npy` file."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:748
+msgid "(`gh-32698 <https://github.com/numpy/numpy/pull/32698>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:751
+msgid "``np.log`` no longer warns when propagating complex NaNs"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:752
+msgid ""
+"For complex inputs with at least one NaN component and no infinite "
+"component, `numpy.log` now returns ``NaN + NaN j`` without emitting an "
+"invalid floating-point warning."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:756
+msgid "(`gh-32706 <https://github.com/numpy/numpy/pull/32706>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:759
+msgid "``logaddexp`` and ``logaddexp2`` no longer warn for NaN inputs"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:760
+msgid ""
+"`numpy.logaddexp` and `numpy.logaddexp2` now propagate NaN inputs without "
+"emitting an invalid floating-point warning."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:763
+msgid "(`gh-32733 <https://github.com/numpy/numpy/pull/32733>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:766
+msgid "``numpy.reciprocal`` of complex zero now matches division"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:767
+msgid ""
+"`numpy.reciprocal` of a complex zero now returns ``inf+nanj`` and sets the "
+"divide-by-zero floating point flag, matching ``1 / x``. It previously "
+"returned ``nan+nanj``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:771
+msgid "(`gh-32812 <https://github.com/numpy/numpy/pull/32812>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:774
+msgid "``out`` can be combined with any ``s`` in N-D FFTs"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:775
+msgid ""
+"`numpy.fft.fftn`, `numpy.fft.ifftn`, `numpy.fft.rfftn` and their 2-D "
+"counterparts now accept ``out`` together with an ``s`` that changes the "
+"shape along any of the transformed axes; previously, this raised an error "
+"unless only the last of the given axes changed. In addition, intermediate "
+"results are now transformed in-place where possible, also if ``out`` is not "
+"given, which avoids allocating a new array for every transformed axis."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:782
+msgid "(`gh-32973 <https://github.com/numpy/numpy/pull/32973>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:785
+msgid "NaN-aware functions now skip ``NaT`` consistently"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:786
+msgid ""
+"All NaN-aware functions such as `numpy.nanargmin` or `numpy.nansum` now "
+"consistently skip ``NaT`` in ``datetime64`` and ``timedelta64`` arrays the "
+"same way they skip ``NaN`` in floating point arrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:790
+msgid "(`gh-33212 <https://github.com/numpy/numpy/pull/33212>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:793
+msgid "``take_along_axis`` and ``apply_over_axes`` accept array-likes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:794
+msgid ""
+"`numpy.take_along_axis` and `numpy.apply_over_axes` now accept array-likes "
+"such as lists, which previously raised an ``AttributeError``. "
+"`numpy.apply_over_axes` also no longer converts array subclasses such as "
+"masked arrays to base-class ndarrays before calling ``func``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:799
+msgid "(`gh-33382 <https://github.com/numpy/numpy/pull/33382>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:803
+msgid "Performance improvements and changes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:805
+msgid "`numpy.isin` is now much faster for large ``StringDType`` arrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:807
+msgid "(`gh-32693 <https://github.com/numpy/numpy/pull/32693>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:809
+msgid "``numpy.repeat`` now releases the GIL while copying elements."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:811
+msgid "(`gh-32910 <https://github.com/numpy/numpy/pull/32910>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:813
+msgid ""
+"Reduced the fixed overhead of allocating and freeing array data with the "
+"default memory handler, which speeds up operations that create small arrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:816
+msgid "(`gh-33549 <https://github.com/numpy/numpy/pull/33549>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:819
+msgid "Faster ufunc calls through inner-loop caching"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:820
+msgid ""
+"Ufuncs implemented through the legacy ufunc API (which includes most ufuncs "
+"provided by NumPy itself) now cache the selected inner-loop function instead "
+"of looking it up on every call. This speeds up ufunc calls, most notably for "
+"scalar and small-array inputs (roughly 10% faster). Note that as a "
+"consequence, loops must be registered through the official API (e.g. "
+"``PyUFunc_ReplaceLoopBySignature``); directly modifying the ``functions`` "
+"member of a ufunc no longer takes effect."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:828
+msgid "(`gh-31068 <https://github.com/numpy/numpy/pull/31068>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:831
+msgid "Faster selected ``numpy.pad`` modes for zero-width axes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:832
+msgid ""
+"``numpy.pad`` is now faster for axes with pad width ``(0, 0)`` when using "
+"``mode=\"linear_ramp\"`` or one of the statistic modes ``\"maximum\"``, "
+"``\"mean\"``, ``\"median\"``, and ``\"minimum\"``. These modes now skip "
+"unnecessary mode-specific work for axes where no values are added."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:837
+msgid "(`gh-31791 <https://github.com/numpy/numpy/pull/31791>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:840
+msgid "Faster reductions on small arrays"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:841
+msgid ""
+"``numpy.sum``, ``numpy.prod``, ``numpy.min``, ``numpy.max``, ``numpy.any``, "
+"and ``numpy.all`` are now faster for small arrays. This reduces the Python-"
+"level overhead of calling these reductions, which is most noticeable when "
+"the reduction itself is cheap."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:846
+msgid "(`gh-31845 <https://github.com/numpy/numpy/pull/31845>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:849
+msgid "Faster reductions for exact ndarrays"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:850
+msgid ""
+"`numpy.sum`, `numpy.prod`, `numpy.min`, `numpy.max`, `numpy.amin`, "
+"`numpy.amax`, `numpy.any`, and `numpy.all` now avoid Python dispatch "
+"overhead for exact `numpy.ndarray` inputs, reducing call times for "
+"benchmarked small-array reductions by approximately 30%-50%. Subclasses and "
+"custom array types continue to use the original ``__array_function__`` "
+"dispatch path."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:856
+msgid "(`gh-32041 <https://github.com/numpy/numpy/pull/32041>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:859
+msgid ""
+"Faster method dispatch for ``np.take``, ``np.argsort`` and similar functions"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:860
+msgid ""
+"The internal helpers that forward functions such as `numpy.take`, "
+"`numpy.reshape`, `numpy.transpose`, `numpy.argsort`, `numpy.argmax`, "
+"`numpy.cumsum`, `numpy.round` and `numpy.searchsorted` to the corresponding "
+"ndarray method are now implemented in C. This reduces the Python-level call "
+"overhead of about 25 dispatched functions, which is most noticeable for "
+"small arrays (typically 5%-30% faster)."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:867
+msgid "(`gh-32165 <https://github.com/numpy/numpy/pull/32165>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:870
+msgid "Full reductions skip the temporary 0-d array"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:871
+msgid ""
+"Full reductions (``axis=None``) such as ``numpy.sum``, ``numpy.prod``, "
+"``numpy.min``, ``numpy.max``, ``numpy.all`` and ``numpy.any`` now create "
+"their scalar result directly instead of going through a temporary 0-d array. "
+"This makes full reductions of small arrays up to 1.5x faster."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:876
+msgid "(`gh-32269 <https://github.com/numpy/numpy/pull/32269>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:879
+msgid ""
+"Better multithreaded scaling when using float constants on free-threaded "
+"Python"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:880
+msgid ""
+"On free-threaded builds, float constants such as ``np.pi`` and ``np.nan`` "
+"are now immortal, which removes reference count contention between threads "
+"using them concurrently."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:884
+msgid "(`gh-32513 <https://github.com/numpy/numpy/pull/32513>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:887
+msgid ""
+"Better multithreaded scaling of promotion and ``__array_function__`` dispatch"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:888
+msgid ""
+"On free-threaded Python, ``np.result_type`` with identical dtypes and "
+"dispatching through ``__array_function__`` avoid shared reference counts and "
+"scale much better across threads."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:892
+msgid "(`gh-32538 <https://github.com/numpy/numpy/pull/32538>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:895
+msgid "Faster casts from fixed-width strings and faster ``str_`` scalars"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:896
+msgid ""
+"Casting fixed-width string arrays (``S`` and ``U`` dtypes) to numeric "
+"dtypes, for example ``np.array([\"1\", \"2\"]).astype(int)``, is now 1.4-3x "
+"faster. Creating `numpy.str_` scalars, for instance when indexing or "
+"iterating over a ``U`` array, is about 1.5x faster."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:901
+msgid "(`gh-32550 <https://github.com/numpy/numpy/pull/32550>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:904
+msgid "Faster standard normal sampling"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:905
+msgid ""
+"`numpy.random.Generator.standard_normal` now applies the sign of each "
+"variate with a multiplication rather than a branch on a random bit, which "
+"the processor cannot predict. This reduces the time per variate by roughly "
+"30% to 40% on x86-64, for both ``float64`` and ``float32``. aarch64 is "
+"unaffected, as compilers already emit a conditional select there, and the "
+"legacy `numpy.random.RandomState` normal variates are unaffected as they use "
+"a different algorithm. The generated stream is unchanged."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:913
+msgid "(`gh-32568 <https://github.com/numpy/numpy/pull/32568>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:916
+msgid "Use ``minmax`` reductions internally"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:918
+msgid ""
+"Many NumPy operations now use `numpy.minmax` internally instead of computing "
+"the minimum and maximum separately. For supported dtypes, this reduces two "
+"passes over the data to one, improving performance in array formatting, "
+"histogram calculations, and other operations that need both extrema."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:924
+msgid ""
+"The function `numpy.ptp` does not use it yet because of downstream "
+"compatibility concerns but we plan to use it there too in a future NumPy "
+"version."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:928
+msgid "(`gh-32577 <https://github.com/numpy/numpy/pull/32577>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:931
+msgid "Faster broadcasting in ufuncs"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:932
+msgid ""
+"Ufunc calls such as ``a + v`` with ``a.shape == (n, 3)`` and ``v.shape == "
+"(3,)`` that include broadcasts now re-use iterator buffer more reliably. "
+"This can lead to significant speed-ups for such operations."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:936
+#: ../../../release/notes-towncrier.rst:1306
+msgid "(`gh-32595 <https://github.com/numpy/numpy/pull/32595>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:939
+msgid "Faster Laplace sampling"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:940
+msgid ""
+"`numpy.random.Generator.laplace` and `numpy.random.RandomState.laplace` now "
+"select between the two halves of the inverse CDF without branching on an "
+"unpredictable bit, and evaluate a single logarithm rather than one per "
+"branch. This reduces the time per variate by roughly 20% on x86-64 and 40% "
+"on aarch64. The generated stream is unchanged."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:946
+msgid "(`gh-32601 <https://github.com/numpy/numpy/pull/32601>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:949
+msgid "Descending sorts and partitions are now SIMD accelerated on x86"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:950
+msgid ""
+"`numpy.sort`, `numpy.argsort`, `numpy.partition` and `numpy.argpartition` "
+"with ``descending=True`` no longer fall back to scalar code on x86, and now "
+"use the same SIMD kernels as the ascending versions for most integer and "
+"floating point dtypes.  On AVX2 this is 2-9x faster than before."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:955
+msgid "(`gh-32690 <https://github.com/numpy/numpy/pull/32690>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:959
+msgid "Typing improvements and changes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:962
+msgid "Generic `numpy.object_` type"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:963
+msgid ""
+"The `numpy.object_` scalar type is now a generic type, with its type "
+"parameter representing the wrapped Python object, defaulting to ``Any`` if "
+"omitted."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:966
+msgid "(`gh-32075 <https://github.com/numpy/numpy/pull/32075>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:969
+msgid "Promotion-aware ufunc return types"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:970
+msgid ""
+"All ufuncs in the main namespace are now individually annotated, instead of "
+"sharing one generic ``numpy.ufunc`` type. Their ``__call__``, ``reduce``, "
+"``accumulate``, ``reduceat``, ``outer``, and ``at`` methods now follow "
+"NumPy's promotion rules, so that the output dtype is inferred instead of "
+"``Any``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:975
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"x: npt.NDArray[np.float32]\n"
+"y: npt.NDArray[np.int16]\n"
+"\n"
+"reveal_type(np.sqrt(y))\n"
+"# before: npt.NDArray[Any]\n"
+"# after:  npt.NDArray[np.float32]\n"
+"\n"
+"reveal_type(np.multiply(x, y))\n"
+"# before: npt.NDArray[Any]\n"
+"# after:  npt.NDArray[np.float32]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:991
+msgid ""
+"This took 44 pull requests and over 20,000 lines of *hand-written* code, "
+"spread over 1,905 overloads."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:994
+msgid "(`gh-32198 <https://github.com/numpy/numpy/pull/32198>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:997
+msgid "`numpy.random.Generator` shape-typing"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:998
+msgid ""
+"The random sampling methods of `numpy.random.Generator` now use the ``size`` "
+"parameter to infer the shape-type of the returned array."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1001
+msgid ""
+"rng = np.random.default_rng()\n"
+"\n"
+"reveal_type(rng.normal(size=(2, 3)))\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]\n"
+"\n"
+"reveal_type(rng.dirichlet([0.3, 0.7], size=(2, 3)))  # appends a dimension\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int, int, int], dtype[float64]]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1013
+msgid "(`gh-32357 <https://github.com/numpy/numpy/pull/32357>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1016
+msgid "`numpy.linalg` shape-typing"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1017
+msgid ""
+"The `numpy.linalg` functions now use the shape-types of their input(s) to "
+"infer the shape-type of the returned array(s). Due to limitations of "
+"Python's type system, this usually only applies to low-rank array-likes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1021
+msgid ""
+"A = np.array([[1.1, 1.2], [2.1, 2.2]])\n"
+"b = np.array([1.0, 2.0])\n"
+"reveal_type(np.linalg.solve(A, b))\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int], dtype[float64]]\n"
+"\n"
+"stacked = np.array([[[1.0, 0.0], [0.0, 1.0]]])\n"
+"reveal_type(np.linalg.inv(stacked))\n"
+"# before: ndarray[tuple[Any, ...], dtype[Any]]\n"
+"# after:  ndarray[tuple[int, int, int], dtype[float64]]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1034
+msgid "(`gh-32424 <https://github.com/numpy/numpy/pull/32424>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1037
+msgid "`numpy.ndarray` shape-typing"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1038
+msgid ""
+"The methods and operators of `numpy.ndarray` now use the shape-type of the "
+"array to infer the shape-type of the result. This includes indexing, "
+"iteration, reductions along an ``axis``, and the arithmetic, bitwise, and "
+"comparison operators. Due to limitations of Python's type system, binary "
+"operators usually only do so for scalar operands and for arrays with the "
+"same shape-type."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1044
+msgid ""
+"x = np.ones((2, 3))\n"
+"\n"
+"reveal_type(x[0])\n"
+"# before: Any\n"
+"# after:  ndarray[tuple[int], dtype[float64]]\n"
+"\n"
+"reveal_type(x.sum(axis=0))\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int], dtype[float64]]\n"
+"\n"
+"reveal_type(x + x)\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1060
+msgid "(`gh-32540 <https://github.com/numpy/numpy/pull/32540>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1063
+msgid "`numpy.lib.stride_tricks` shape-typing"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1064
+msgid ""
+"The `numpy.lib.stride_tricks` functions now use the ``shape`` and "
+"``window_shape`` argument types to infer the shape-type of the returned "
+"array."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1067
+msgid ""
+"x = np.arange(6.0)\n"
+"\n"
+"reveal_type(np.lib.stride_tricks.as_strided(x, shape=(2, 3)))\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]\n"
+"\n"
+"reveal_type(np.lib.stride_tricks.sliding_window_view(x, 3))\n"
+"# before: ndarray[tuple[Any, ...], dtype[float64]]\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1079
+msgid "(`gh-32736 <https://github.com/numpy/numpy/pull/32736>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1082
+msgid "`numpy.strings` shape-typing"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1083
+msgid ""
+"The `numpy.strings` functions now use the shape-types of their input(s) to "
+"infer the shape-type of the returned array(s). For scalar inputs, individual "
+"outputs are typed as NumPy scalars or 0-d arrays, matching the runtime."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1087
+msgid ""
+"reveal_type(np.strings.replace([\"a-b\", \"c-d\"], \"-\", \"_\"))\n"
+"# before: ndarray[tuple[Any, ...], dtype[str_]]\n"
+"# after:  ndarray[tuple[int], dtype[str_]]\n"
+"\n"
+"reveal_type(np.strings.strip(\" x \"))\n"
+"# before: ndarray[tuple[Any, ...], dtype[str_]]\n"
+"# after:  str_"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1097
+msgid "(`gh-32749 <https://github.com/numpy/numpy/pull/32749>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1100
+msgid "``numpy.emath`` shape-typing and dtype inference"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1101
+msgid ""
+"The ``numpy.emath`` functions now infer the shape-type of the returned array "
+"from their inputs. For nested sequences this is limited to 1-d and 2-d "
+"inputs, and for ``ndarray`` all shape-types are preserved."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1105
+msgid ""
+"reveal_type(np.emath.sqrt([-1, 4]))\n"
+"# before: ndarray[tuple[Any, ...], dtype[Any]]\n"
+"# after:  ndarray[tuple[int], dtype[complex128 | float64]]\n"
+"\n"
+"z = np.array([[1.0, -1.0]], dtype=np.complex64)\n"
+"reveal_type(np.emath.log(z))\n"
+"# before: ndarray[tuple[Any, ...], dtype[complexfloating]]\n"
+"# after:  ndarray[tuple[int, int], dtype[complex64]]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1116
+msgid ""
+"Scalar return types are also more precise. For floating-point inputs, the "
+"return type is a union of the corresponding real and complex scalar types, "
+"since the result depends on the input *values*."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1120
+msgid ""
+"reveal_type(np.emath.sqrt(-1.0))\n"
+"# before: Any\n"
+"# after:  complex128 | float64"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1126
+msgid "(`gh-32762 <https://github.com/numpy/numpy/pull/32762>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1129
+msgid "`numpy.polynomial` shape-typing and dtype inference"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1130
+msgid ""
+"The `numpy.polynomial` series classes and functions now use the shape-types "
+"of their input(s) to infer the shape-type of the returned array. Due to "
+"limitations of Python's type system, this usually only applies to low-rank "
+"array-likes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1134
+msgid ""
+"The functions' dtypes and scalar return types are also more precise, e.g. "
+"``float64`` instead of ``floating``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1137
+msgid "(`gh-32829 <https://github.com/numpy/numpy/pull/32829>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1140
+msgid "Shape-typing for the main ``numpy`` namespace"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1141
+msgid ""
+"The functions in the main ``numpy`` namespace now use the shape-types of "
+"their input(s) to infer the shape-type of the returned array(s). Due to "
+"limitations of Python's type system, this usually only applies to low-rank "
+"array-likes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1145
+msgid ""
+"a = np.array([[1.0, 2.0], [3.0, 4.0]])\n"
+"x = np.array([1.0, 2.0])\n"
+"\n"
+"reveal_type(a)\n"
+"# before: ndarray[tuple[Any, ...], dtype[Any]]\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]\n"
+"\n"
+"reveal_type(np.stack([x, x]))\n"
+"# before: ndarray[tuple[Any, ...], dtype[Any]]\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]\n"
+"\n"
+"reveal_type(np.sum(a, axis=0))\n"
+"# before: ndarray[Any, Any]\n"
+"# after:  ndarray[tuple[int], dtype[float64]]\n"
+"\n"
+"reveal_type(np.dot(a, x))\n"
+"# before: Any\n"
+"# after:  ndarray[tuple[int], dtype[float64]]\n"
+"\n"
+"reveal_type(np.percentile(a, [25, 75], axis=0))\n"
+"# before: Any\n"
+"# after:  ndarray[tuple[int, int], dtype[float64]]"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1170
+msgid ""
+"This allows type-checkers to catch shape mismatches that previously went "
+"unnoticed:"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1172
+msgid ""
+"def center(v: np.ndarray[tuple[int], np.dtype[np.float64]]) -> None: ...\n"
+"\n"
+"mu = np.mean(a, axis=0, keepdims=True)\n"
+"center(mu)\n"
+"# before: no error\n"
+"# after:  error: incompatible type \"ndarray[tuple[int, int], dtype[float64]]"
+"\""
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1181
+msgid "This took 93 pull requests."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1186
+msgid "New ``numpy.typing.Array{0,1,2,3,4}D`` shape-typed array aliases"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1187
+msgid ""
+"``numpy.typing`` now provides the ``Array0D``, ``Array1D``, ``Array2D``, "
+"``Array3D``, and ``Array4D`` generic type aliases for arrays with a known "
+"number of dimensions. For example, ``npt.Array2D[np.float64]`` is equivalent "
+"to ``np.ndarray[tuple[int, int], np.dtype[np.float64]]``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1191
+msgid "(`gh-32837 <https://github.com/numpy/numpy/pull/32837>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1194
+msgid "Generic ``numpy.poly1d`` and improved type inference"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1195
+msgid ""
+"``numpy.poly1d`` is now generic over the scalar type of its coefficients, to "
+"allow for more precise type inference."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1198
+msgid "(`gh-32850 <https://github.com/numpy/numpy/pull/32850>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1201
+msgid "Concrete scalar types"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1202
+msgid ""
+"The sized scalar types, such as ``uint8``, ``int64``, ``float32``, and "
+"``complex64``, are now concrete subclasses instead of aliases of generic "
+"types. This matches their runtime definitions, and allows them to be used in "
+"``isinstance`` checks. Their arithmetic and bitwise operators also follow "
+"NumPy's scalar promotion rules more closely."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1208
+msgid ""
+"x = np.float32(1)\n"
+"\n"
+"reveal_type(x)\n"
+"# before: floating[_32Bit]\n"
+"# after:  float32\n"
+"\n"
+"isinstance(x, np.float32)\n"
+"# before: ERROR\n"
+"# after:  ok\n"
+"\n"
+"reveal_type(np.int8(1) + np.uint8(1))\n"
+"# before: Any\n"
+"# after:  int16"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1224
+msgid ""
+"The platform-dependent aliases now point to these concrete types, assuming a "
+"64-bit platform. For example, ``intp`` and ``longlong`` are ``int64``, and "
+"``long`` is ``int32`` on Windows and ``int64`` otherwise. Similarly, "
+"``float96`` and ``float128`` are now equivalent aliases of ``longdouble``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1229
+msgid "(`gh-33052 <https://github.com/numpy/numpy/pull/33052>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1233
+msgid "Changes"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1235
+msgid ""
+"`numpy.strings.mod`, `numpy.char.join`, `numpy.char.split`, "
+"`numpy.char.rsplit`, and `numpy.strings.translate` preserve Python strings "
+"containing NULs. For `numpy.dtypes.StringDType` input, the fill character of "
+"`numpy.strings.center`, `numpy.strings.ljust`, and `numpy.strings.rjust` may "
+"also be a NUL."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1241
+msgid ""
+"`numpy.char.join` returns `numpy.dtypes.StringDType` when either operand has "
+"that dtype, and rejects incompatible missing-value settings."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1244
+msgid ""
+"`numpy.strings.encode` no longer truncates encoding and error-handler names "
+"at a NUL for `numpy.dtypes.StringDType` input. On CPython such names now "
+"raise ``ValueError``, as they do for `str.encode`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1248
+msgid "(`gh-33364 <https://github.com/numpy/numpy/pull/33364>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1250
+msgid ""
+"When `numpy.einsum` extracts a diagonal or transposes an array, it now "
+"copies the selected values directly into ``out``. This fixes an issue where "
+"copying strings into ``out`` added a ``'False'`` prefix. The values are "
+"copied unchanged, so ``-0.0`` keeps its sign and booleans copied into an "
+"object ``out`` stay booleans. Numeric casts such as NaN to integer now warn "
+"or raise according to `numpy.seterr`. Reductions that would use a non-"
+"numeric ``out`` as their running total now raise ``TypeError``. This applies "
+"to string, void and timedelta outputs, and to user-defined DTypes that do "
+"not set ``NPY_DT_NUMERIC``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1259
+msgid ""
+"`numpy.einsum` now respects the ``dtype`` keyword argument when it extracts "
+"a diagonal or transposes an array without ``out``. It returns a copy with "
+"that dtype where it used to return a view with the dtype of the input and "
+"ignore the requested ``dtype``. A ``dtype`` equivalent to that of the input "
+"still returns a view."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1267
+msgid ""
+"Some ufunc calls with ``dtype=`` now give a more different ``TypeError`` "
+"message and subclass."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1272
+msgid ""
+"With a NaN-like ``na_object`` such as ``np.nan``, casting to ``StringDType`` "
+"and item assignment now store the missing value for a NaN of any real or "
+"complex floating point type.  Missing entries now cast to floating point and "
+"complex dtypes as NaN instead of raising an error, so NaN values round-trip."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1277
+msgid "(`gh-31825 <https://github.com/numpy/numpy/pull/31825>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1279
+msgid "The minimum supported GCC version has been updated from 9.3.0 to 10.3.0"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1281
+msgid "(`gh-31843 <https://github.com/numpy/numpy/pull/31843>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1283
+msgid ""
+"Structured dtypes and subarray dtypes containing ``StringDType`` now "
+"consistently raise ``TypeError``. Formerly some structured dtpes containing "
+"``StringDType`` could be created, but this could lead to data corruption or "
+"crashes on array data accesses."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1288
+msgid "(`gh-32027 <https://github.com/numpy/numpy/pull/32027>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1290
+msgid ""
+"``ndarray.byteswap`` now supports dtypes that have no defined byte order "
+"(e.g. when ``dtype.byteorder == \"|\"``). Such values are left unchanged, "
+"including when they occur in structured dtypes."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1294
+msgid "(`gh-32150 <https://github.com/numpy/numpy/pull/32150>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1296
+msgid ""
+"Casting a fixed-width byte string array (``np.bytes_``) to ``StringDType`` "
+"now raises ``UnicodeDecodeError`` when the bytes are not valid UTF-8. "
+"Previously the invalid bytes were stored as-is and later caused undefined "
+"behavior in string operations."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1301
+msgid "(`gh-32296 <https://github.com/numpy/numpy/pull/32296>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1303
+msgid ""
+"Some reductions that use `out=` with a less precise dtype than the inputs/"
+"`dtype=` may now return different, more precise, results."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1308
+msgid "`np.spacing` with NaN input no longer emits a `RuntimeWarning`."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1310
+msgid "(`gh-32602 <https://github.com/numpy/numpy/pull/32602>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1312
+msgid ""
+"``pinv`` with ``rtol=None`` did not select the correct output dtype for "
+"integer input. It now always returns float results for integer input and no "
+"longer spuriously raises ValueError for some inputs."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1316
+msgid "(`gh-32679 <https://github.com/numpy/numpy/pull/32679>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1318
+msgid ""
+"``np.histogramdd`` now converts and returns a plain ndarray as the other "
+"histogramming functions do. Previously it only did that when it was handed a "
+"sequence of arrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1321
+msgid "(`gh-32701 <https://github.com/numpy/numpy/pull/32701>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1323
+msgid ""
+"Doing ``v[...,]`` on a void scalar previously returned a ``np.void`` scalar "
+"while ``v[...]`` returned a 0d array.  Both now return a 0d array, matching "
+"the behaviour of every other scalar type."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1326
+msgid "(`gh-32744 <https://github.com/numpy/numpy/pull/32744>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1328
+msgid ""
+"`numpy.insert` now supports 1D boolean sequences (such as Python lists or "
+"tuples of booleans) as the ``obj`` parameter, treating them as boolean masks "
+"analogous to boolean ndarrays."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1332
+msgid "(`gh-33259 <https://github.com/numpy/numpy/pull/33259>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1335
+msgid "``numpy.unwrap`` behavior changes for edge cases"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1336
+msgid ""
+"An explicitly typed ``discont`` argument passed to `numpy.unwrap` wider than "
+"the result dtype is now compared at the result dtype rather than promoting. "
+"This may change the result of `numpy.unwrap` by ~1 ULP."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1340
+msgid ""
+"Calling `numpy.unwrap` with an unsigned integer ``period`` that cannot "
+"represent the values needed internally now raises a `TypeError` (\"no loop "
+"found\" ufunc error, reporting the mismatched dtypes) instead of the "
+"``OverflowError`` raised by the previous Python implementation."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1345
+msgid "(`gh-9959 <https://github.com/numpy/numpy/pull/9959>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1348
+msgid "``f2py`` line wrapping no longer produces invalid continuation lines"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1349
+msgid ""
+"Lines exceeding the column limit in ``f2py``-generated Fortran wrappers are "
+"now split correctly for both fixed-form and free-form source."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1352
+msgid "(`gh-30967 <https://github.com/numpy/numpy/pull/30967>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1355
+msgid "``f2py`` allocatable character arrays now work correctly"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1356
+msgid ""
+"Allocatable character arrays in ``f2py``-wrapped Fortran 90 modules no "
+"longer raise ``ValueError`` when accessed after allocation."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1359
+msgid "(`gh-30971 <https://github.com/numpy/numpy/pull/30971>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1362
+msgid "NumPy's internal memory allocations now use ``PyMem_RawMalloc``"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1363
+msgid ""
+"NumPy's internal memory allocations now use ``PyMem_RawMalloc`` instead of "
+"``malloc`` and can be tracked by ``tracemalloc``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1366
+msgid "(`gh-31503 <https://github.com/numpy/numpy/pull/31503>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1369
+msgid "Python ``str`` ufunc operands convert with the resolved dtype"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1370
+msgid ""
+"A Python ``str`` scalar containing trailing nulls now preserves the trailing "
+"nulls in operations with StringDType. For example, ``np.array([\"x\\0\"], "
+"dtype=np.dtypes.StringDType()) == \"x\\0\"`` now gives ``[True]`` rather "
+"than ``[False]``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1378
+msgid "``ufunc.outer`` now follows NEP 50 promotion"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1379
+msgid ""
+"Python scalars passed to ``ufunc.outer`` were converted to arrays and thus "
+"treated as strongly typed, unlike for a normal ufunc call.  They are now "
+"weak, so that e.g. ``np.add.outer(1., np.zeros(3, dtype=\"float32\"))`` "
+"returns a ``float32`` rather than a ``float64`` array.  As a consequence, "
+"huge Python integers now raise an ``OverflowError`` here as they do for "
+"``ufunc.__call__``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1385
+msgid "(`gh-32090 <https://github.com/numpy/numpy/pull/32090>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1388
+msgid "``ufunc.at`` now follows NEP 50 promotion"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1389
+msgid ""
+"Python scalars passed as the value operand of ``ufunc.at`` were converted to "
+"arrays and thus treated as strongly typed, unlike for a normal ufunc call. "
+"They are now weak, so the operation is computed in the promoted dtype of the "
+"target array: e.g. ``np.add.at(arr, idx, 1)`` with a ``uint64`` array now "
+"uses the ``uint64`` loop rather than ``float64``, which rounded large "
+"values.  As a consequence, out-of-bounds Python integers now raise an "
+"``OverflowError`` here, as they do for ``ufunc.__call__``; previously they "
+"wrapped silently (e.g. adding ``-1`` to a ``uint8`` array produced 255)."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1398
+msgid "(`gh-32094 <https://github.com/numpy/numpy/pull/32094>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1401
+msgid "Legacy valgrind-based C coverage tool removed"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1402
+msgid ""
+"The legacy C code-coverage tooling under ``tools/c_coverage/`` (which relied "
+"on valgrind's callgrind tool) has been removed. C coverage is now collected "
+"through ``gcov``; build with ``spin build --clean --gcov`` and run the tests "
+"with ``spin test --gcov`` to generate a coverage report."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1407
+msgid "(`gh-32314 <https://github.com/numpy/numpy/pull/32314>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1410
+msgid ""
+"``numpy.generic.astype`` does not copy for immutables when data types are "
+"equivalent"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1411
+msgid ""
+"``numpy.generic.astype`` previously used to copy for immutables even when "
+"``copy`` was set to ``False``. Now, it returns the input for immutables when "
+"``copy`` is ``False`` and ``dtype`` is equivalent to the data type of the "
+"object, or regardless of ``copy`` when the scalar already has exactly the "
+"requested type."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1416
+msgid "(`gh-32379 <https://github.com/numpy/numpy/pull/32379>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1419
+msgid ""
+"``MaskedArray`` resets a fill_value that cannot be represented in a new dtype"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1420
+msgid ""
+"A fill_value copied from a source array is now reset to the default "
+"fill_value for the new dtype when it cannot be represented in that dtype.  "
+"Previously the copied value could be stale: ufuncs that change dtype left "
+"the result holding a fill_value typed for the old dtype, which raised a "
+"``TypeError`` only when something later validated it (such as ``.view()``), "
+"and a floating point fill_value that overflows an integer dtype was kept as "
+"an out-of-range value together with a ``RuntimeWarning``.  Both now fall "
+"back to the default, including when a masked array is passed to "
+"``MaskedArray`` with a different ``dtype``.  A fill_value given explicitly "
+"by the user is still validated and raises as before.  This can now raise a "
+"``ComplexWarning`` if the fill_value is complex and the new dtype is real."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1432
+msgid ""
+"(`gh-32423 <https://github.com/numpy/numpy/pull/32423>`__, `gh-32508 "
+"<https://github.com/numpy/numpy/pull/32508>`__, `gh-32562 <https://"
+"github.com/numpy/numpy/pull/32562>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1435
+#: ../../../release/notes-towncrier.rst:1436
+msgid "Update vendored meson to 1.12.1"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1438
+msgid "(`gh-32797 <https://github.com/numpy/numpy/pull/32797>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1441
+msgid ""
+"Warnings for unconsumed CPU features in environment variables are now "
+"UserWarning"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1442
+msgid ""
+"When non-dispatched or unrecognized CPU features are specified in "
+"``NPY_ENABLE_CPU_FEATURES`` or ``NPY_DISABLE_CPU_FEATURES``, or when either "
+"variable is set on a NumPy build without dispatched optimizations, NumPy now "
+"emits a visible ``UserWarning`` instead of an ``ImportWarning`` (which is "
+"ignored by Python by default)."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1448
+msgid "(`gh-33027 <https://github.com/numpy/numpy/pull/33027>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1451
+msgid ""
+"``finfo(double)`` and ``finfo(longdouble)`` are no longer identical on all "
+"platforms"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1452
+msgid ""
+"On platforms where ``np.longdouble`` shares the same bit-width as "
+"``np.double`` (such as MSVC Windows and macOS ARM64), `numpy.finfo` now "
+"maintains distinct cache entries for each dtype class. Consequently, "
+"``np.finfo(np.double)`` and ``np.finfo(np.longdouble)`` are no longer "
+"identical objects, and comparing them with ``==`` will evaluate to ``False``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1458
+msgid "(`gh-33049 <https://github.com/numpy/numpy/pull/33049>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1461
+msgid "``ndarray.resize`` now raises when the array is read-only"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1463
+msgid ""
+"``ndarray.resize`` previously reallocated read-only arrays without error, "
+"leaving the newly added elements uninitialized (and, for ``dtype=object`` "
+"arrays, could lead to a segfault). It now raises a ``ValueError`` for read-"
+"only arrays, for both growing and shrinking."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1468
+msgid "(`gh-33082 <https://github.com/numpy/numpy/pull/33082>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1471
+msgid "``np.arange`` now raises for complex arguments without a step"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1472
+msgid ""
+"Calling `numpy.arange` with a complex ``start`` or ``stop`` and without a "
+"``step`` specified now raises a ``ValueError`` instead of returning an "
+"incorrect result."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1475
+msgid "(`gh-33131 <https://github.com/numpy/numpy/pull/33131>`__)"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1478
+msgid "``np.base_repr`` now includes the zero digit when padding zero"
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1479
+msgid ""
+"``np.base_repr(0, padding=n)`` now returns ``n + 1`` zeros, consistent with "
+"other values, instead of ``n``. As a result, ``np.base_repr(0, 2, -1)`` now "
+"returns ``'0'`` instead of ``''``."
+msgstr ""
+
+#: ../../../release/notes-towncrier.rst:1483
+msgid "(`gh-33393 <https://github.com/numpy/numpy/pull/33393>`__)"
+msgstr ""
