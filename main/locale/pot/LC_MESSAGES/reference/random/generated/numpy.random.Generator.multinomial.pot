@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:04+0000\n"
+"POT-Creation-Date: 2026-12-15 04:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -52,10 +52,12 @@ msgid "int or array-like of ints"
 msgstr ""
 
 #: ../../../../docstring of numpy.random._generator.Generator.multinomial:15
-msgid "Number of experiments."
+msgid ""
+"Number of experiments. Floats are also accepted, but they will be truncated "
+"to integers before validation."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:17
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:18
 msgid "**pvals**"
 msgstr ""
 
@@ -63,7 +65,7 @@ msgstr ""
 msgid "array-like of floats"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:18
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:19
 msgid ""
 "Probabilities of each of the ``p`` different outcomes with shape ``(k0, "
 "k1, ..., kn, p)``. Each element ``pvals[i,j,...,:]`` must sum to 1 (however, "
@@ -72,7 +74,7 @@ msgid ""
 "dimension where pvals.shape[-1] > 0."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:25
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:26
 msgid "**size**"
 msgstr ""
 
@@ -80,7 +82,7 @@ msgstr ""
 msgid "int or tuple of ints, optional"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:26
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:27
 msgid ""
 "Output shape.  If the given shape is, e.g., ``(m, n, k)``, then ``m * n * "
 "k`` samples are drawn each with ``p`` elements. Default is None where the "
@@ -95,7 +97,7 @@ msgstr ""
 msgid "Returns"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:39
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:40
 msgid "**out**"
 msgstr ""
 
@@ -103,7 +105,7 @@ msgstr ""
 msgid "ndarray"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:40
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:41
 msgid ""
 "The drawn samples, of shape size, if provided. When size is provided, the "
 "output shape is size + (p,)  If not specified, the shape is determined by "
@@ -112,69 +114,69 @@ msgid ""
 "``(b0, b1, ..., bq, p)``."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:47
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:48
 msgid ""
 "Each entry ``out[i,j,...,:]`` is a ``p``-dimensional value drawn from the "
 "distribution."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:60
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:61
 msgid "Examples"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:65
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:66
 msgid "Throw a dice 20 times:"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:71
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:72
 msgid "It landed 4 times on 1, once on 2, etc."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:73
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:74
 msgid "Now, throw the dice 20 times, and 20 times again:"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:79
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:80
 msgid ""
 "For the first run, we threw 3 times 1, 4 times 2, etc.  For the second, we "
 "threw 2 times 1, 4 times 2, etc."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:82
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:83
 msgid ""
 "Now, do one experiment throwing the dice 10 time, and 10 times again, and "
 "another throwing the dice 20 times, and 20 times again:"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:91
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:92
 msgid ""
 "The first array shows the outcomes of throwing the dice 10 times, and the "
 "second shows the outcomes from throwing the dice 20 times."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:94
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:95
 msgid "A loaded die is more likely to land on number 6:"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:99
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:100
 msgid "Simulate 10 throws of a 4-sided die and 20 throws of a 6-sided die"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:105
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:106
 msgid ""
 "Generate categorical random variates from two categories where the first has "
 "3 outcomes and the second has 2."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:112
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:113
 msgid "``argmax(axis=-1)`` is then used to return the categories."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:122
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:123
 msgid "The same output dimension can be produced using broadcasting."
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:131
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:132
 msgid ""
 "The probability inputs should be normalized. As an implementation detail, "
 "the value of the last entry is ignored and assumed to take up any leftover "
@@ -182,22 +184,22 @@ msgid ""
 "twice as much weight on one side as on the other should be sampled like so:"
 msgstr ""
 
-#: ../../../../docstring of numpy.random._generator.Generator.multinomial:140
+#: ../../../../docstring of numpy.random._generator.Generator.multinomial:141
 msgid "not like:"
 msgstr ""
 
 #: ../../../../docstring of numpy.random._generator.Generator.multinomial:-1
 msgid ""
-"<div id=\"d90af256-1bbc-475c-9f3b-4996d870cd05\" "
+"<div id=\"450bd484-994f-48a3-8a01-ddf4ab4be847\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('cff4f9c6-1346-4cf8-b57f-"
-"e5aa3fac1ee7','d90af256-1bbc-475c-9f3b-4996d870cd05')\">Go Back</"
-"button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('cff4f9c6-1346-4cf8-b57f-"
-"e5aa3fac1ee7','d90af256-1bbc-475c-9f3b-4996d870cd05')\">Open In Tab</"
-"button></div><div id=\"5a543721-c96c-4cb7-93c4-6c4e88fc66ff\" "
+"onclick=\"window.tryExamplesHideIframe('5297b35b-"
+"e4d1-4b8d-97c4-451e8b76a3f4','450bd484-994f-48a3-8a01-ddf4ab4be847')\">Go "
+"Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('5297b35b-"
+"e4d1-4b8d-97c4-451e8b76a3f4','450bd484-994f-48a3-8a01-ddf4ab4be847')\">Open "
+"In Tab</button></div><div id=\"16f5b3c8-4da2-401f-bacf-e407ea497dc6\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
