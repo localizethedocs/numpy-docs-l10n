@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:04+0000\n"
+"POT-Creation-Date: 2026-12-15 04:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,11 +75,13 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
 #: of numpy.random.RandomState.multinomial:26
-msgid "Number of experiments."
+msgid ""
+"Number of experiments. Floats are also accepted, but they will be truncated "
+"to integers before validation."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:28
+#: of numpy.random.RandomState.multinomial:29
 msgid "**pvals**"
 msgstr ""
 
@@ -89,7 +91,7 @@ msgid "sequence of floats, length p"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:29
+#: of numpy.random.RandomState.multinomial:30
 msgid ""
 "Probabilities of each of the ``p`` different outcomes.  These must sum to 1 "
 "(however, the last element is always assumed to account for the remaining "
@@ -97,7 +99,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:34
+#: of numpy.random.RandomState.multinomial:35
 msgid "**size**"
 msgstr ""
 
@@ -107,7 +109,7 @@ msgid "int or tuple of ints, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:35
+#: of numpy.random.RandomState.multinomial:36
 msgid ""
 "Output shape.  If the given shape is, e.g., ``(m, n, k)``, then ``m * n * "
 "k`` samples are drawn.  Default is None, in which case a single value is "
@@ -120,7 +122,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:43
+#: of numpy.random.RandomState.multinomial:44
 msgid "**out**"
 msgstr ""
 
@@ -130,36 +132,36 @@ msgid "ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:44
+#: of numpy.random.RandomState.multinomial:45
 msgid ""
 "The drawn samples, of shape *size*, if that was provided.  If not, the shape "
 "is ``(N,)``."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:47
+#: of numpy.random.RandomState.multinomial:48
 msgid ""
 "In other words, each entry ``out[i,j,...,:]`` is an N-dimensional value "
 "drawn from the distribution."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:59
+#: of numpy.random.RandomState.multinomial:60
 msgid ":obj:`random.Generator.multinomial`"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:60
+#: of numpy.random.RandomState.multinomial:61
 msgid "which should be used for new code."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:64
+#: of numpy.random.RandomState.multinomial:65
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:65
+#: of numpy.random.RandomState.multinomial:66
 msgid ""
 "The stream of variates for a given seed once again matches NumPy 1.16 and "
 "earlier. NumPy 1.17.0 inadvertently changed the internal binomial sampler "
@@ -169,39 +171,39 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:75
+#: of numpy.random.RandomState.multinomial:76
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:80
+#: of numpy.random.RandomState.multinomial:81
 msgid "Throw a dice 20 times:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:85
+#: of numpy.random.RandomState.multinomial:86
 msgid "It landed 4 times on 1, once on 2, etc."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:87
+#: of numpy.random.RandomState.multinomial:88
 msgid "Now, throw the dice 20 times, and 20 times again:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:93
+#: of numpy.random.RandomState.multinomial:94
 msgid ""
 "For the first run, we threw 3 times 1, 4 times 2, etc.  For the second, we "
 "threw 2 times 1, 4 times 2, etc."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:96
+#: of numpy.random.RandomState.multinomial:97
 msgid "A loaded die is more likely to land on number 6:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:101
+#: of numpy.random.RandomState.multinomial:102
 msgid ""
 "The probability inputs should be normalized. As an implementation detail, "
 "the value of the last entry is ignored and assumed to take up any leftover "
@@ -210,23 +212,23 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
-#: of numpy.random.RandomState.multinomial:110
+#: of numpy.random.RandomState.multinomial:111
 msgid "not like:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/random/__init__.py:docstring
 #: of numpy.random.RandomState.multinomial:-1
 msgid ""
-"<div id=\"62a1d71c-2b53-4e7e-a41e-cd589c635887\" "
+"<div id=\"704594d5-1290-4997-931e-1d758db19675\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('f4268663-61dc-41ab-9387-"
-"ea583c651956','62a1d71c-2b53-4e7e-a41e-cd589c635887')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('56f0c3f5-c2d3-45cf-8578-"
+"d6e4f7f6ec53','704594d5-1290-4997-931e-1d758db19675')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('f4268663-61dc-41ab-9387-"
-"ea583c651956','62a1d71c-2b53-4e7e-a41e-cd589c635887')\">Open In Tab</"
-"button></div><div id=\"a716ac2d-1c07-4f43-bbb2-94fe2a1cc143\" "
+"onclick=\"window.openInNewTab('56f0c3f5-c2d3-45cf-8578-"
+"d6e4f7f6ec53','704594d5-1290-4997-931e-1d758db19675')\">Open In Tab</"
+"button></div><div id=\"fca2c546-6668-452d-a1c3-7a6d2ad4244e\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
