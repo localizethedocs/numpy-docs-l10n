@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy 2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 12:06+0000\n"
+"POT-Creation-Date: 2026-12-21 17:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -793,7 +793,7 @@ msgid ""
 msgstr ""
 
 #: ../../../reference/simd/build-options.rst:424
-#: ../../../reference/simd/build-options.rst:488
+#: ../../../reference/simd/build-options.rst:514
 msgid "For example::"
 msgstr ""
 
@@ -920,50 +920,92 @@ msgstr ""
 #: ../../../reference/simd/build-options.rst:465
 msgid ""
 "Importing NumPy triggers a scan of the available CPU features from the set "
-"of dispatchable features. You can restrict this scan by setting the "
-"environment variable ``NPY_DISABLE_CPU_FEATURES`` to a comma-, tab-, or "
-"space-separated list of features to disable."
+"of dispatchable features configured via ``cpu-dispatch`` during the build. "
+"The feature names follow :ref:`opt-supported-features`. You can override "
+"what gets used at runtime with the following environment variables (set "
+"before importing NumPy, and only one may be active at a time):"
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:470
-msgid "For instance, on ``x86_64`` this will disable ``X86_V4``::"
+#: ../../../reference/simd/build-options.rst:471
+msgid "``NPY_DISABLE_CPU_FEATURES``"
 msgstr ""
 
 #: ../../../reference/simd/build-options.rst:472
-msgid "NPY_DISABLE_CPU_FEATURES=\"X86_V4\""
+msgid ""
+"Excludes specific dispatchable features even if the CPU reports supporting "
+"them. The value is parsed as a comma-, tab-, or space-separated list. On "
+"``x86_64`` this will avoid using AVX-512 implementations::"
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:474
-msgid ""
-"This will raise an error if parsing fails or if the feature was not enabled "
-"through the ``cpu-dispatch`` build option. If the feature is supported by "
-"the build but not available on the current CPU, a warning will be emitted "
-"instead."
+#: ../../../reference/simd/build-options.rst:476
+msgid "NPY_DISABLE_CPU_FEATURES=\"X86_V4,AVX512_ICL,AVX512_SPR\""
 msgstr ""
 
 #: ../../../reference/simd/build-options.rst:478
+msgid ""
+"Attempting to disable baseline features will lead to ``RuntimeError``. When "
+"the requested feature was not included in ``cpu-dispatch`` a warning is "
+"emitted and the entry is ignored. Features that are unavailable on the "
+"current CPU are simply skipped."
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:483
+msgid "``NPY_ENABLE_CPU_FEATURES``"
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:484
+msgid ""
+"Limits NumPy to the listed dispatchable features and disables the rest "
+"except for baseline features. This is useful when you want to force NumPy to "
+"behave like an older CPU generation for debugging or testing. For example, "
+"to only enable ``X86_V3`` kernels even if ``X86_V4`` is available::"
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:490
+msgid "NPY_ENABLE_CPU_FEATURES=\"X86_V3\""
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:492
+msgid ""
+"Enabling features that are not supported by the CPU results in a "
+"``RuntimeError``. Features that were not compiled in are ignored with a "
+"warning, and baseline features are ignored silently."
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:496
+msgid ""
+"Trying to set both variables simultaneously raises an ``ImportError`` during "
+"import. If NumPy was built without dispatched features, the variables are "
+"ignored and a ``UserWarning`` is going to be emitted."
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:500
+msgid "The warnings above were ``ImportWarning`` before NumPy 2.6."
+msgstr ""
+
+#: ../../../reference/simd/build-options.rst:504
 msgid "Tracking Dispatched Functions"
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:480
+#: ../../../reference/simd/build-options.rst:506
 msgid ""
 "You can discover which CPU targets are enabled for different optimized "
 "functions using the Python function ``numpy.lib.introspect.opt_func_info``."
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:483
+#: ../../../reference/simd/build-options.rst:509
 msgid "This function offers two optional arguments for filtering results:"
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:485
+#: ../../../reference/simd/build-options.rst:511
 msgid "``func_name`` - For refining function names"
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:486
+#: ../../../reference/simd/build-options.rst:512
 msgid "``signature`` - For specifying data types in the signatures"
 msgstr ""
 
-#: ../../../reference/simd/build-options.rst:490
+#: ../../../reference/simd/build-options.rst:516
 msgid ""
 " >> func_info = numpy.lib.introspect.opt_func_info(func_name='add|abs', "
 "signature='float64|complex64')\n"
