@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-28 06:37+0000\n"
+"POT-Creation-Date: 2026-12-21 17:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -24,9 +24,9 @@ msgstr ""
 #: ../../../dev/development_workflow.rst:7
 msgid ""
 "You already have your own forked copy of the NumPy repository, have "
-"configured Git, and have linked the upstream repository as explained in :ref:"
-"`development-process-summary`. What is described below is a recommended "
-"workflow with Git."
+"configured Git, and have linked the upstream repository as explained "
+"in :ref:`development-process-summary`. What is described below is a "
+"recommended workflow with Git."
 msgstr ""
 
 #: ../../../dev/development_workflow.rst:13
@@ -39,8 +39,8 @@ msgstr ""
 
 #: ../../../dev/development_workflow.rst:17
 msgid ""
-"Start a new *feature branch* for each set of edits that you do. See :ref:"
-"`below <making-a-new-feature-branch>`."
+"Start a new *feature branch* for each set of edits that you do. "
+"See :ref:`below <making-a-new-feature-branch>`."
 msgstr ""
 
 #: ../../../dev/development_workflow.rst:20
@@ -53,8 +53,8 @@ msgstr ""
 
 #: ../../../dev/development_workflow.rst:24
 msgid ""
-"*Contributors*: push your feature branch to your own GitHub repo, and :ref:"
-"`create a pull request <asking-for-merging>`."
+"*Contributors*: push your feature branch to your own GitHub repo, "
+"and :ref:`create a pull request <asking-for-merging>`."
 msgstr ""
 
 #: ../../../dev/development_workflow.rst:27
@@ -78,7 +78,7 @@ msgid "First, fetch new commits from the ``upstream`` repository:"
 msgstr ""
 
 #: ../../../dev/development_workflow.rst:42
-#: ../../../dev/development_workflow.rst:311
+#: ../../../dev/development_workflow.rst:312
 msgid "git fetch upstream"
 msgstr ""
 
@@ -173,8 +173,8 @@ msgstr ""
 
 #: ../../../dev/development_workflow.rst:109
 msgid ""
-"In some cases, you will see this form of the commit command: ``git commit -"
-"a``. The extra ``-a`` flag automatically commits all modified files and "
+"In some cases, you will see this form of the commit command: ``git commit "
+"-a``. The extra ``-a`` flag automatically commits all modified files and "
 "removes all deleted files. This can save you some typing of numerous ``git "
 "add`` commands; however, it can add unwanted changes to a commit if you're "
 "not careful."
@@ -270,6 +270,7 @@ msgid ""
 "ENH: enhancement\n"
 "MAINT: maintenance commit (refactoring, typos, etc.)\n"
 "MNT: alias for MAINT\n"
+"PERF: performance improvement\n"
 "NEP: NumPy enhancement proposals\n"
 "REL: related to releasing numpy\n"
 "REV: revert an earlier commit\n"
@@ -279,11 +280,11 @@ msgid ""
 "WIP: work in progress, do not merge"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:185
+#: ../../../dev/development_workflow.rst:186
 msgid "Commands to skip continuous integration"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:187
+#: ../../../dev/development_workflow.rst:188
 msgid ""
 "By default a lot of continuous integration (CI) jobs are run for every PR, "
 "from running the test suite on different operating systems and hardware "
@@ -294,21 +295,21 @@ msgid ""
 "more of these fragments in each commit message of a PR:"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:195
+#: ../../../dev/development_workflow.rst:196
 msgid "``[skip ci]``: skip all CI"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:197
+#: ../../../dev/development_workflow.rst:198
 msgid ""
 "Only recommended if you are still not ready for the checks to run on your PR "
 "(for example, if this is only a draft.)"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:200
+#: ../../../dev/development_workflow.rst:201
 msgid "``[skip actions]``: skip GitHub Actions jobs"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:202
+#: ../../../dev/development_workflow.rst:203
 msgid ""
 "`GitHub Actions <https://docs.github.com/actions>`__ is where most of the CI "
 "checks are run, including the linter, benchmarking, running basic tests for "
@@ -317,26 +318,26 @@ msgid ""
 "numpy/numpy/tree/main/.github/workflows>`__"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:208
+#: ../../../dev/development_workflow.rst:209
 msgid "``[skip circle]``: skip CircleCI jobs"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:210
+#: ../../../dev/development_workflow.rst:211
 msgid ""
 "`CircleCI <https://circleci.com/>`__ is where we build the documentation and "
 "store the generated artifact for preview in each PR. This check will also "
 "run all the docstrings examples and verify their results. If you don't make "
 "documentation changes, but you make changes to a function's API, for "
 "example, you may need to run these tests to verify that the doctests are "
-"still valid. `See the configuration file for these checks. <https://github."
-"com/numpy/numpy/blob/main/.circleci/config.yml>`__"
+"still valid. `See the configuration file for these checks. <https://"
+"github.com/numpy/numpy/blob/main/.circleci/config.yml>`__"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:218
+#: ../../../dev/development_workflow.rst:219
 msgid "Test building wheels"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:220
+#: ../../../dev/development_workflow.rst:221
 msgid ""
 "NumPy currently uses `cibuildwheel <https://cibuildwheel.readthedocs.io/en/"
 "stable/>`_ in order to build wheels through continuous integration services. "
@@ -344,7 +345,7 @@ msgid ""
 "every single PR or commit to main."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:224
+#: ../../../dev/development_workflow.rst:225
 msgid ""
 "If you would like to test that your pull request do not break the wheel "
 "builders, you can do so by appending ``[wheel build]`` to the first line of "
@@ -352,38 +353,38 @@ msgid ""
 "build-related PRs, because running all wheel builds is slow and expensive."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:229
+#: ../../../dev/development_workflow.rst:230
 msgid ""
 "The wheels built via github actions (including 64-bit Linux, x86-64 macOS, "
 "and 32/64-bit Windows) will be uploaded as artifacts in zip files. You can "
 "access them from the Summary page of the \"Wheel builder\" action. The "
 "aarch64 Linux and arm64 macOS wheels built via Cirrus CI are not available "
-"as artifacts. Additionally, the wheels will be uploaded to https://anaconda."
-"org/scientific-python-nightly-wheels/ on the following conditions:"
-msgstr ""
-
-#: ../../../dev/development_workflow.rst:236
-msgid "by a weekly cron job or"
+"as artifacts. Additionally, the wheels will be uploaded to https://"
+"anaconda.org/scientific-python-nightly-wheels/ on the following conditions:"
 msgstr ""
 
 #: ../../../dev/development_workflow.rst:237
+msgid "by a weekly cron job or"
+msgstr ""
+
+#: ../../../dev/development_workflow.rst:238
 msgid ""
 "if the GitHub Actions or Cirrus build has been manually triggered, which "
 "requires appropriate permissions"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:240
+#: ../../../dev/development_workflow.rst:241
 msgid ""
 "The wheels will be uploaded to https://anaconda.org/multibuild-wheels-"
 "staging/ if the build was triggered by a tag to the repo that begins with "
 "``v``"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:247
+#: ../../../dev/development_workflow.rst:248
 msgid "Get the mailing list's opinion"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:249
+#: ../../../dev/development_workflow.rst:250
 msgid ""
 "If you plan a new feature or API change, it's wisest to first email the "
 "NumPy `mailing list <https://mail.python.org/mailman/listinfo/numpy-"
@@ -391,11 +392,11 @@ msgid ""
 "OK to ping the list again."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:258
+#: ../../../dev/development_workflow.rst:259
 msgid "Asking for your changes to be merged with the main repo"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:260
+#: ../../../dev/development_workflow.rst:261
 msgid ""
 "When you feel your work is finished, you can create a pull request (PR). If "
 "your changes involve modifications to the API or addition/modification of a "
@@ -404,18 +405,18 @@ msgid ""
 "upcoming_changes/README.rst`` file."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:266
+#: ../../../dev/development_workflow.rst:267
 msgid ""
 "Use the same prefix convention for your pull request title as for commit "
 "messages (e.g., ``BUG:``, ``ENH:``, ``DOC:``). This enables automated "
 "labeling of your PR."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:274
+#: ../../../dev/development_workflow.rst:275
 msgid "Open pull request limit"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:276
+#: ../../../dev/development_workflow.rst:277
 msgid ""
 "To keep the review queue manageable, GitHub is configured to allow only two "
 "open non-draft pull requests per non-maintainer at a time. Draft pull "
@@ -427,34 +428,34 @@ msgid ""
 "times."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:288
+#: ../../../dev/development_workflow.rst:289
 msgid "Getting your PR reviewed"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:290
+#: ../../../dev/development_workflow.rst:291
 msgid ""
 "We review pull requests as soon as we can, typically within a week. If you "
 "get no review comments within two weeks, feel free to ask for feedback by "
 "adding a comment on your PR (this will notify maintainers)."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:294
+#: ../../../dev/development_workflow.rst:295
 msgid ""
 "If your PR is large or complicated, asking for input on the numpy-discussion "
 "mailing list may also be useful."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:297
+#: ../../../dev/development_workflow.rst:298
 msgid ""
 "Pull requests that go stale or do not meet our quality standards may be "
 "labeled by a triager and closed automatically by a bot."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:304
+#: ../../../dev/development_workflow.rst:305
 msgid "Rebasing on main"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:306
+#: ../../../dev/development_workflow.rst:307
 msgid ""
 "This updates your feature branch with changes from the upstream NumPy GitHub "
 "repo. If you do not absolutely need to do this, try to avoid doing it, "
@@ -462,11 +463,11 @@ msgid ""
 "remote repository with new commits from upstream::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:313
+#: ../../../dev/development_workflow.rst:314
 msgid "Next, you need to update the feature branch::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:315
+#: ../../../dev/development_workflow.rst:316
 msgid ""
 "# go to the feature branch\n"
 "git checkout my-new-feature\n"
@@ -476,61 +477,61 @@ msgid ""
 "git rebase upstream/main"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:322
+#: ../../../dev/development_workflow.rst:323
 msgid ""
 "If you have made changes to files that have changed also upstream, this may "
-"generate merge conflicts that you need to resolve. See :ref:"
-"`below<recovering-from-mess-up>` for help in this case."
+"generate merge conflicts that you need to resolve. "
+"See :ref:`below<recovering-from-mess-up>` for help in this case."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:326
+#: ../../../dev/development_workflow.rst:327
 msgid "Finally, remove the backup branch upon a successful rebase::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:328
+#: ../../../dev/development_workflow.rst:329
 msgid "git branch -D tmp"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:333
+#: ../../../dev/development_workflow.rst:334
 msgid ""
 "Rebasing on main is preferred over merging upstream back to your branch. "
 "Using ``git merge`` and ``git pull`` is discouraged when working on feature "
 "branches."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:340
+#: ../../../dev/development_workflow.rst:341
 msgid "Recovering from mess-ups"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:342
+#: ../../../dev/development_workflow.rst:343
 msgid ""
 "Sometimes, you mess up merges or rebases. Luckily, in Git it is relatively "
 "straightforward to recover from such mistakes."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:345
+#: ../../../dev/development_workflow.rst:346
 msgid "If you mess up during a rebase::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:347
+#: ../../../dev/development_workflow.rst:348
 msgid "git rebase --abort"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:349
+#: ../../../dev/development_workflow.rst:350
 msgid "If you notice you messed up after the rebase::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:351
+#: ../../../dev/development_workflow.rst:352
 msgid ""
 "# reset branch back to the saved point\n"
 "git reset --hard tmp"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:354
+#: ../../../dev/development_workflow.rst:355
 msgid "If you forgot to make a backup branch::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:356
+#: ../../../dev/development_workflow.rst:357
 msgid ""
 "# look at the reflog of the branch\n"
 "git reflog show my-feature-branch\n"
@@ -547,39 +548,39 @@ msgid ""
 "git reset --hard my-feature-branch@{2}"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:367
+#: ../../../dev/development_workflow.rst:368
 msgid ""
 "If you didn't actually mess up but there are merge conflicts, you need to "
 "resolve those."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:372
+#: ../../../dev/development_workflow.rst:373
 msgid "Additional things you might want to do"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:377
+#: ../../../dev/development_workflow.rst:378
 msgid "Rewriting commit history"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:381
+#: ../../../dev/development_workflow.rst:382
 msgid "Do this only for your own feature branches."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:383
+#: ../../../dev/development_workflow.rst:384
 msgid ""
 "There's an embarrassing typo in a commit you made? Or perhaps you made "
 "several false starts you would like the posterity not to see."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:386
+#: ../../../dev/development_workflow.rst:387
 msgid "This can be done via *interactive rebasing*."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:388
+#: ../../../dev/development_workflow.rst:389
 msgid "Suppose that the commit history looks like this::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:390
+#: ../../../dev/development_workflow.rst:391
 msgid ""
 "git log --oneline\n"
 "eadc391 Fix some remaining bugs\n"
@@ -591,26 +592,26 @@ msgid ""
 "..."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:399
+#: ../../../dev/development_workflow.rst:400
 msgid ""
 "and ``6ad92e5`` is the last commit in the ``main`` branch. Suppose we want "
 "to make the following changes:"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:402
+#: ../../../dev/development_workflow.rst:403
 msgid "Rewrite the commit message for ``13d7934`` to something more sensible."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:403
+#: ../../../dev/development_workflow.rst:404
 msgid ""
 "Combine the commits ``2dec1ac``, ``a815645``, ``eadc391`` into a single one."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:405
+#: ../../../dev/development_workflow.rst:406
 msgid "We do as follows::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:407
+#: ../../../dev/development_workflow.rst:408
 msgid ""
 "# make a backup of the current state\n"
 "git branch tmp HEAD\n"
@@ -618,11 +619,11 @@ msgid ""
 "git rebase -i 6ad92e5"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:412
+#: ../../../dev/development_workflow.rst:413
 msgid "This will open an editor with the following text in it::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:414
+#: ../../../dev/development_workflow.rst:415
 msgid ""
 "pick 13d7934 First implementation\n"
 "pick 2dec1ac Fix a few bugs + disable\n"
@@ -643,11 +644,11 @@ msgid ""
 "#"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:432
+#: ../../../dev/development_workflow.rst:433
 msgid "To achieve what we want, we will make the following changes to it::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:434
+#: ../../../dev/development_workflow.rst:435
 msgid ""
 "r 13d7934 First implementation\n"
 "pick 2dec1ac Fix a few bugs + disable\n"
@@ -655,20 +656,20 @@ msgid ""
 "f eadc391 Fix some remaining bugs"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:439
+#: ../../../dev/development_workflow.rst:440
 msgid ""
 "This means that (i) we want to edit the commit message for ``13d7934``, and "
 "(ii) collapse the last three commits into one. Now we save and quit the "
 "editor."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:443
+#: ../../../dev/development_workflow.rst:444
 msgid ""
 "Git will then immediately bring up an editor for editing the commit message. "
 "After revising it, we get the output::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:446
+#: ../../../dev/development_workflow.rst:447
 msgid ""
 "[detached HEAD 721fc64] FOO: First implementation\n"
 " 2 files changed, 199 insertions(+), 66 deletions(-)\n"
@@ -677,28 +678,28 @@ msgid ""
 "Successfully rebased and updated refs/heads/my-feature-branch."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:452
+#: ../../../dev/development_workflow.rst:453
 msgid "and the history looks now like this::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:454
+#: ../../../dev/development_workflow.rst:455
 msgid ""
 "0f22701 Fix a few bugs + disable\n"
 "721fc64 ENH: Sophisticated feature\n"
 "6ad92e5 * masked is now an instance of a new object, MaskedConstant"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:458
+#: ../../../dev/development_workflow.rst:459
 msgid ""
 "If it went wrong, recovery is again possible as explained :ref:`above "
 "<recovering-from-mess-up>`."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:462
+#: ../../../dev/development_workflow.rst:463
 msgid "Deleting a branch on GitHub"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:466
+#: ../../../dev/development_workflow.rst:467
 msgid ""
 "git checkout main\n"
 "# delete branch locally\n"
@@ -707,132 +708,132 @@ msgid ""
 "git push origin --delete my-unwanted-branch"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:472
+#: ../../../dev/development_workflow.rst:473
 msgid ""
 "See also: https://stackoverflow.com/questions/2003505/how-do-i-delete-a-git-"
 "branch-locally-and-remotely"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:477
+#: ../../../dev/development_workflow.rst:478
 msgid "Several people sharing a single repository"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:479
+#: ../../../dev/development_workflow.rst:480
 msgid ""
 "If you want to work on some stuff with other people, where you are all "
 "committing into the same repository, or even the same branch, then just "
 "share it via GitHub."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:483
+#: ../../../dev/development_workflow.rst:484
 msgid ""
 "First fork NumPy into your account, as from :ref:`development-process-"
 "summary`."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:485
+#: ../../../dev/development_workflow.rst:486
 msgid ""
 "Then, go to your forked repository github page, say ``https://github.com/"
 "your-user-name/numpy``"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:488
+#: ../../../dev/development_workflow.rst:489
 msgid ""
 "Click on the 'Admin' button, and add anyone else to the repo as a "
 "collaborator:"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:493
+#: ../../../dev/development_workflow.rst:494
 msgid "Now all those people can do::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:495
+#: ../../../dev/development_workflow.rst:496
 msgid "git clone git@github.com:your-user-name/numpy.git"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:497
+#: ../../../dev/development_workflow.rst:498
 msgid ""
 "Remember that links starting with ``git@`` use the ssh protocol and are read-"
 "write; links starting with ``git://`` are read-only."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:500
+#: ../../../dev/development_workflow.rst:501
 msgid ""
 "Your collaborators can then commit directly into that repo with the usual::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:503
+#: ../../../dev/development_workflow.rst:504
 msgid ""
 "git commit -am 'ENH - much better code'\n"
 "git push origin my-feature-branch # pushes directly into your repo"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:508
+#: ../../../dev/development_workflow.rst:509
 msgid "Checkout changes from an existing pull request"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:510
+#: ../../../dev/development_workflow.rst:511
 msgid ""
 "If you want to test the changes in a pull request or continue the work in a "
 "new pull request, the commits are to be cloned into a local branch in your "
 "forked repository"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:514
+#: ../../../dev/development_workflow.rst:515
 msgid ""
-"First ensure your upstream points to the main repo, as from :ref:"
-"`development-process-summary`"
+"First ensure your upstream points to the main repo, as "
+"from :ref:`development-process-summary`"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:517
+#: ../../../dev/development_workflow.rst:518
 msgid ""
 "Then, fetch the changes and create a local branch. Assuming ``$ID`` is the "
 "pull request number and ``$BRANCHNAME`` is the name of the *new local* "
 "branch you wish to create::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:520
+#: ../../../dev/development_workflow.rst:521
 msgid "git fetch upstream pull/$ID/head:$BRANCHNAME"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:522
+#: ../../../dev/development_workflow.rst:523
 msgid "Checkout the newly created branch::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:524
+#: ../../../dev/development_workflow.rst:525
 msgid "git checkout $BRANCHNAME"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:526
+#: ../../../dev/development_workflow.rst:527
 msgid "You now have the changes in the pull request."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:530
+#: ../../../dev/development_workflow.rst:531
 msgid "Exploring your repository"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:532
+#: ../../../dev/development_workflow.rst:533
 msgid ""
 "To see a graphical representation of the repository branches and commits::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:535
+#: ../../../dev/development_workflow.rst:536
 msgid "gitk --all"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:537
+#: ../../../dev/development_workflow.rst:538
 msgid "To see a linear list of commits for this branch::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:539
+#: ../../../dev/development_workflow.rst:540
 msgid "git log"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:543
+#: ../../../dev/development_workflow.rst:544
 msgid "Backporting"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:545
+#: ../../../dev/development_workflow.rst:546
 msgid ""
 "Backporting is the process of copying new feature/fixes committed in NumPy's "
 "``main`` branch back to stable release branches. To do this you make a "
@@ -841,26 +842,26 @@ msgid ""
 "containing the backport."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:551
+#: ../../../dev/development_workflow.rst:552
 msgid ""
 "First, you need to make the branch you will work on. This needs to be based "
 "on the older version of NumPy (not main)::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:554
+#: ../../../dev/development_workflow.rst:555
 msgid ""
 "# Make a new branch based on numpy/maintenance/1.8.x,\n"
 "# backport-3324 is our new name for the branch.\n"
 "git checkout -b backport-3324 upstream/maintenance/1.8.x"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:558
+#: ../../../dev/development_workflow.rst:559
 msgid ""
 "Now you need to apply the changes from main to this branch using ``git "
 "cherry-pick``::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:561
+#: ../../../dev/development_workflow.rst:562
 msgid ""
 "# Update remote\n"
 "git fetch upstream\n"
@@ -875,7 +876,7 @@ msgid ""
 "git cherry-pick --continue"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:573
+#: ../../../dev/development_workflow.rst:574
 msgid ""
 "You might run into some conflicts cherry picking here. These are resolved "
 "the same way as merge/rebase conflicts. Except here you can use ``git "
@@ -883,83 +884,83 @@ msgid ""
 "sure nothing gets screwed up."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:578
+#: ../../../dev/development_workflow.rst:579
 msgid "Push the new branch to your GitHub repository::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:580
+#: ../../../dev/development_workflow.rst:581
 msgid "git push -u origin backport-3324"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:582
+#: ../../../dev/development_workflow.rst:583
 msgid ""
 "Finally make a pull request using GitHub. Make sure it is against the "
 "maintenance branch and not main, GitHub will usually suggest you make the "
 "pull request against main."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:589
+#: ../../../dev/development_workflow.rst:590
 msgid "Pushing changes to the main repo"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:591
+#: ../../../dev/development_workflow.rst:592
 msgid "*Requires commit rights to the main NumPy repo.*"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:593
+#: ../../../dev/development_workflow.rst:594
 msgid ""
 "When you have a set of \"ready\" changes in a feature branch ready for "
 "NumPy's ``main`` or ``maintenance`` branches, you can push them to "
 "``upstream`` as follows:"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:597
+#: ../../../dev/development_workflow.rst:598
 msgid "First, merge or rebase on the target branch."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:599
+#: ../../../dev/development_workflow.rst:600
 msgid "Only a few, unrelated commits then prefer rebasing::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:601
+#: ../../../dev/development_workflow.rst:602
 msgid ""
 "git fetch upstream\n"
 "git rebase upstream/main"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:604
+#: ../../../dev/development_workflow.rst:605
 msgid "See :ref:`rebasing-on-main`."
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:606
+#: ../../../dev/development_workflow.rst:607
 msgid "If all of the commits are related, create a merge commit::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:608
+#: ../../../dev/development_workflow.rst:609
 msgid ""
 "git fetch upstream\n"
 "git merge --no-ff upstream/main"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:611
+#: ../../../dev/development_workflow.rst:612
 msgid "Check that what you are going to push looks sensible::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:613
+#: ../../../dev/development_workflow.rst:614
 msgid ""
 "git log -p upstream/main..\n"
 "git log --oneline --graph"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:616
+#: ../../../dev/development_workflow.rst:617
 msgid "Push to upstream::"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:618
+#: ../../../dev/development_workflow.rst:619
 msgid "git push upstream my-feature-branch:main"
 msgstr ""
 
-#: ../../../dev/development_workflow.rst:622
+#: ../../../dev/development_workflow.rst:623
 msgid ""
 "It's usually a good idea to use the ``-n`` flag to ``git push`` to check "
 "first that you're about to push the changes you want to the place you want."
