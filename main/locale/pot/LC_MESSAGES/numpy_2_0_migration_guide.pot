@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-23 08:59+0000\n"
+"POT-Creation-Date: 2026-12-21 17:57+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,8 +42,8 @@ msgstr ""
 msgid ""
 "Many of the changes covered in the 2.0 release notes and in this migration "
 "guide can be automatically adapted in downstream code with a dedicated `Ruff "
-"<https://docs.astral.sh/ruff/>`__ rule, namely rule `NPY201 <https://docs."
-"astral.sh/ruff/rules/numpy2-deprecation/>`__."
+"<https://docs.astral.sh/ruff/>`__ rule, namely rule `NPY201 <https://"
+"docs.astral.sh/ruff/rules/numpy2-deprecation/>`__."
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:26
@@ -141,8 +141,8 @@ msgid ""
 "Most end-users should not be affected by this change.  Some operations will "
 "use more memory, but some operations may actually become faster. If you "
 "experience issues due to calling a library written in a compiled language it "
-"may help to explicitly cast to a ``long``, for example with: ``arr = arr."
-"astype(\"long\", copy=False)``."
+"may help to explicitly cast to a ``long``, for example with: ``arr = "
+"arr.astype(\"long\", copy=False)``."
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:84
@@ -262,9 +262,9 @@ msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:151
 msgid ""
-"**Custom User DTypes:** Existing user dtypes must now use :c:type:"
-"`PyArray_DescrProto` to define their dtype and slightly modify the code. See "
-"note in :c:func:`PyArray_RegisterDataType`."
+"**Custom User DTypes:** Existing user dtypes must now "
+"use :c:type:`PyArray_DescrProto` to define their dtype and slightly modify "
+"the code. See note in :c:func:`PyArray_RegisterDataType`."
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:156
@@ -363,9 +363,9 @@ msgid ""
 "This has implications for Cython. It is recommended to always use the native "
 "typedefs ``cfloat_t``, ``cdouble_t``, ``clongdouble_t`` rather than the "
 "NumPy types ``npy_cfloat``, etc, unless you have to interface with C code "
-"written using the NumPy types. You can still write cython code using the ``c."
-"real`` and ``c.imag`` attributes (using the native typedefs), but you can no "
-"longer use in-place operators ``c.imag += 1`` in Cython's c++ mode."
+"written using the NumPy types. You can still write cython code using the "
+"``c.real`` and ``c.imag`` attributes (using the native typedefs), but you "
+"can no longer use in-place operators ``c.imag += 1`` in Cython's c++ mode."
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:223
@@ -418,8 +418,8 @@ msgid "removed member"
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:257
-#: ../../../numpy_2_0_migration_guide.rst:337
-#: ../../../numpy_2_0_migration_guide.rst:396
+#: ../../../numpy_2_0_migration_guide.rst:338
+#: ../../../numpy_2_0_migration_guide.rst:397
 msgid "migration guideline"
 msgstr ""
 
@@ -501,7 +501,7 @@ msgid "clongfloat"
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:268
-#: ../../../numpy_2_0_migration_guide.rst:302
+#: ../../../numpy_2_0_migration_guide.rst:303
 msgid "Use ``np.clongdouble`` instead."
 msgstr ""
 
@@ -548,8 +548,8 @@ msgstr ""
 #: ../../../numpy_2_0_migration_guide.rst:274
 #: ../../../numpy_2_0_migration_guide.rst:276
 msgid ""
-"Emit ``DeprecationWarning`` with ``warnings.warn`` directly, or use ``typing."
-"deprecated``."
+"Emit ``DeprecationWarning`` with ``warnings.warn`` directly, or use "
+"``typing.deprecated``."
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:276
@@ -608,7 +608,7 @@ msgid "geterrobj"
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:287
-#: ../../../numpy_2_0_migration_guide.rst:315
+#: ../../../numpy_2_0_migration_guide.rst:316
 msgid "Use the np.errstate context manager instead."
 msgstr ""
 
@@ -619,7 +619,7 @@ msgstr ""
 #: ../../../numpy_2_0_migration_guide.rst:288
 #: ../../../numpy_2_0_migration_guide.rst:289
 #: ../../../numpy_2_0_migration_guide.rst:290
-#: ../../../numpy_2_0_migration_guide.rst:306
+#: ../../../numpy_2_0_migration_guide.rst:307
 msgid "Use ``np.inf`` instead."
 msgstr ""
 
@@ -674,215 +674,223 @@ msgid ""
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:298
-msgid "NaN"
+msgid "msort"
 msgstr ""
 
 #: ../../../numpy_2_0_migration_guide.rst:298
+msgid "Use ``np.sort(a, axis=0)`` instead."
+msgstr ""
+
+#: ../../../numpy_2_0_migration_guide.rst:299
+msgid "NaN"
+msgstr ""
+
+#: ../../../numpy_2_0_migration_guide.rst:299
 msgid "Use ``np.nan`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:299
+#: ../../../numpy_2_0_migration_guide.rst:300
 msgid "nbytes"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:299
+#: ../../../numpy_2_0_migration_guide.rst:300
 msgid "Use ``np.dtype(<dtype>).itemsize`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:300
+#: ../../../numpy_2_0_migration_guide.rst:301
 msgid "NINF"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:300
+#: ../../../numpy_2_0_migration_guide.rst:301
 msgid "Use ``-np.inf`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:301
+#: ../../../numpy_2_0_migration_guide.rst:302
 msgid "NZERO"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:301
+#: ../../../numpy_2_0_migration_guide.rst:302
 msgid "Use ``-0.0`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:302
+#: ../../../numpy_2_0_migration_guide.rst:303
 msgid "longcomplex"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:303
+#: ../../../numpy_2_0_migration_guide.rst:304
 msgid "longfloat"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:303
+#: ../../../numpy_2_0_migration_guide.rst:304
 msgid "Use ``np.longdouble`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:304
+#: ../../../numpy_2_0_migration_guide.rst:305
 msgid "lookfor"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:304
+#: ../../../numpy_2_0_migration_guide.rst:305
 msgid "Search NumPy's documentation directly."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:305
+#: ../../../numpy_2_0_migration_guide.rst:306
 msgid "obj2sctype"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:305
+#: ../../../numpy_2_0_migration_guide.rst:306
 msgid "Use ``np.dtype(obj).type`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:306
+#: ../../../numpy_2_0_migration_guide.rst:307
 msgid "PINF"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:307
+#: ../../../numpy_2_0_migration_guide.rst:308
 msgid "product"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:307
+#: ../../../numpy_2_0_migration_guide.rst:308
 msgid "Use ``np.prod`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:308
+#: ../../../numpy_2_0_migration_guide.rst:309
 msgid "PZERO"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:308
+#: ../../../numpy_2_0_migration_guide.rst:309
 msgid "Use ``0.0`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:309
+#: ../../../numpy_2_0_migration_guide.rst:310
 msgid "recfromcsv"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:309
+#: ../../../numpy_2_0_migration_guide.rst:310
 msgid "Use ``np.genfromtxt`` with comma delimiter instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:310
+#: ../../../numpy_2_0_migration_guide.rst:311
 msgid "recfromtxt"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:310
+#: ../../../numpy_2_0_migration_guide.rst:311
 msgid "Use ``np.genfromtxt`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:311
+#: ../../../numpy_2_0_migration_guide.rst:312
 msgid "round\\_"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:311
+#: ../../../numpy_2_0_migration_guide.rst:312
 msgid "Use ``np.round`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:312
+#: ../../../numpy_2_0_migration_guide.rst:313
 msgid "safe_eval"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:312
+#: ../../../numpy_2_0_migration_guide.rst:313
 msgid "Use ``ast.literal_eval`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:313
+#: ../../../numpy_2_0_migration_guide.rst:314
 msgid "sctype2char"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:313
+#: ../../../numpy_2_0_migration_guide.rst:314
 msgid "Use ``np.dtype(obj).char`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:314
+#: ../../../numpy_2_0_migration_guide.rst:315
 msgid "sctypes"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:314
+#: ../../../numpy_2_0_migration_guide.rst:315
 msgid "Access dtypes explicitly instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:315
+#: ../../../numpy_2_0_migration_guide.rst:316
 msgid "seterrobj"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:316
+#: ../../../numpy_2_0_migration_guide.rst:317
 msgid "set_numeric_ops"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:316
+#: ../../../numpy_2_0_migration_guide.rst:317
 msgid ""
 "For the general case, use ``PyUFunc_ReplaceLoopBySignature``. For ndarray "
 "subclasses, define the ``__array_ufunc__`` method and override the relevant "
 "ufunc."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:319
+#: ../../../numpy_2_0_migration_guide.rst:320
 msgid "set_string_function"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:319
+#: ../../../numpy_2_0_migration_guide.rst:320
 msgid ""
 "Use ``np.set_printoptions`` instead with a formatter for custom printing of "
 "NumPy objects."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:321
+#: ../../../numpy_2_0_migration_guide.rst:322
 msgid "singlecomplex"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:321
+#: ../../../numpy_2_0_migration_guide.rst:322
 msgid "Use ``np.complex64`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:322
+#: ../../../numpy_2_0_migration_guide.rst:323
 msgid "string\\_"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:322
+#: ../../../numpy_2_0_migration_guide.rst:323
 msgid "Use ``np.bytes_`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:323
+#: ../../../numpy_2_0_migration_guide.rst:324
 msgid "sometrue"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:323
+#: ../../../numpy_2_0_migration_guide.rst:324
 msgid "Use ``np.any`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:324
+#: ../../../numpy_2_0_migration_guide.rst:325
 msgid "source"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:324
+#: ../../../numpy_2_0_migration_guide.rst:325
 msgid "Use ``inspect.getsource`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:325
+#: ../../../numpy_2_0_migration_guide.rst:326
 msgid "tracemalloc_domain"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:325
+#: ../../../numpy_2_0_migration_guide.rst:326
 msgid "It's now available from ``np.lib``."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:326
+#: ../../../numpy_2_0_migration_guide.rst:327
 msgid "unicode\\_"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:326
+#: ../../../numpy_2_0_migration_guide.rst:327
 msgid "Use ``np.str_`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:327
+#: ../../../numpy_2_0_migration_guide.rst:328
 msgid "who"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:327
+#: ../../../numpy_2_0_migration_guide.rst:328
 msgid "Use an IDE variable explorer or ``locals()`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:330
+#: ../../../numpy_2_0_migration_guide.rst:331
 msgid ""
 "If the table doesn't contain an item that you were using but was removed in "
 "``2.0``, then it means it was a private member. You should either use the "
@@ -890,47 +898,47 @@ msgid ""
 "restore the removed entry."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:334
+#: ../../../numpy_2_0_migration_guide.rst:335
 msgid ""
 "The next table presents deprecated members, which will be removed in a "
 "release after ``2.0``:"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:337
+#: ../../../numpy_2_0_migration_guide.rst:338
 msgid "deprecated member"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:339
+#: ../../../numpy_2_0_migration_guide.rst:340
 msgid "in1d"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:339
+#: ../../../numpy_2_0_migration_guide.rst:340
 msgid "Use ``np.isin`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:340
+#: ../../../numpy_2_0_migration_guide.rst:341
 msgid "row_stack"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:340
+#: ../../../numpy_2_0_migration_guide.rst:341
 msgid "Use ``np.vstack`` instead (``row_stack`` was an alias for ``vstack``)."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:341
+#: ../../../numpy_2_0_migration_guide.rst:342
 msgid "trapz"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:341
+#: ../../../numpy_2_0_migration_guide.rst:342
 msgid "Use ``np.trapezoid`` or a ``scipy.integrate`` function instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:345
+#: ../../../numpy_2_0_migration_guide.rst:346
 msgid ""
 "Finally, a set of internal enums has been removed. As they weren't used in "
 "downstream libraries we don't provide any information on how to replace them:"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:348
+#: ../../../numpy_2_0_migration_guide.rst:349
 msgid ""
 "[``FLOATING_POINT_SUPPORT``, ``FPE_DIVIDEBYZERO``, ``FPE_INVALID``, "
 "``FPE_OVERFLOW``, ``FPE_UNDERFLOW``, ``UFUNC_BUFSIZE_DEFAULT``, "
@@ -938,11 +946,11 @@ msgid ""
 "``ALLOW_THREADS``, ``MAXDIMS``, ``MAY_SHARE_EXACT``, ``MAY_SHARE_BOUNDS``]"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:355
+#: ../../../numpy_2_0_migration_guide.rst:356
 msgid "numpy.lib namespace"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:357
+#: ../../../numpy_2_0_migration_guide.rst:358
 msgid ""
 "Most of the functions available within ``np.lib`` are also present in the "
 "main namespace, which is their primary location. To make it unambiguous how "
@@ -950,25 +958,25 @@ msgid ""
 "handful of specialized submodules, classes and functions:"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:362
+#: ../../../numpy_2_0_migration_guide.rst:363
 msgid ""
 "``array_utils``, ``format``, ``introspect``, ``mixins``, ``npyio``, "
 "``scimath`` and ``stride_tricks`` submodules,"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:365
+#: ../../../numpy_2_0_migration_guide.rst:366
 msgid "``Arrayterator`` and ``NumpyVersion`` classes,"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:367
+#: ../../../numpy_2_0_migration_guide.rst:368
 msgid "``add_docstring`` and ``add_newdoc`` functions,"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:369
+#: ../../../numpy_2_0_migration_guide.rst:370
 msgid "``tracemalloc_domain`` constant."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:371
+#: ../../../numpy_2_0_migration_guide.rst:372
 msgid ""
 "If you get an ``AttributeError`` when accessing an attribute from ``np.lib`` "
 "you should try accessing it from the main ``np`` namespace then. If an item "
@@ -977,11 +985,11 @@ msgid ""
 "out to us with a request to restore the removed entry."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:378
+#: ../../../numpy_2_0_migration_guide.rst:379
 msgid "numpy.core namespace"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:380
+#: ../../../numpy_2_0_migration_guide.rst:381
 msgid ""
 "The ``np.core`` namespace is now officially private and has been renamed to "
 "``np._core``. The user should never fetch members from the ``_core`` "
@@ -993,49 +1001,49 @@ msgid ""
 "us with a request to restore the removed entry."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:390
+#: ../../../numpy_2_0_migration_guide.rst:391
 msgid "ndarray and scalar methods"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:392
+#: ../../../numpy_2_0_migration_guide.rst:393
 msgid ""
 "A few methods from ``np.ndarray`` and ``np.generic`` scalar classes have "
 "been removed. The table below provides replacements for the removed members:"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:396
+#: ../../../numpy_2_0_migration_guide.rst:397
 msgid "expired member"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:398
+#: ../../../numpy_2_0_migration_guide.rst:399
 msgid "newbyteorder"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:398
+#: ../../../numpy_2_0_migration_guide.rst:399
 msgid "Use ``arr.view(arr.dtype.newbyteorder(order))`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:399
+#: ../../../numpy_2_0_migration_guide.rst:400
 msgid "ptp"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:399
+#: ../../../numpy_2_0_migration_guide.rst:400
 msgid "Use ``np.ptp(arr, ...)`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:400
+#: ../../../numpy_2_0_migration_guide.rst:401
 msgid "setitem"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:400
+#: ../../../numpy_2_0_migration_guide.rst:401
 msgid "Use ``arr[index] = value`` instead."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:405
+#: ../../../numpy_2_0_migration_guide.rst:406
 msgid "numpy.strings namespace"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:407
+#: ../../../numpy_2_0_migration_guide.rst:408
 msgid ""
 "A new `numpy.strings` namespace has been created, where most of the string "
 "operations are implemented as ufuncs. The old `numpy.char` namespace still "
@@ -1044,33 +1052,33 @@ msgid ""
 "forward. The `~numpy.char` namespace may be deprecated in the future."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:415
+#: ../../../numpy_2_0_migration_guide.rst:416
 msgid "Other changes"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:419
+#: ../../../numpy_2_0_migration_guide.rst:420
 msgid "Note about pickled files"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:421
+#: ../../../numpy_2_0_migration_guide.rst:422
 msgid ""
 "NumPy 2.0 is designed to load pickle files created with NumPy 1.26, and vice "
 "versa. For versions 1.25 and earlier loading NumPy 2.0 pickle file will "
 "throw an exception."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:427
+#: ../../../numpy_2_0_migration_guide.rst:428
 msgid "Adapting to changes in the ``copy`` keyword"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:429
+#: ../../../numpy_2_0_migration_guide.rst:430
 msgid ""
 "The :ref:`copy keyword behavior changes <copy-keyword-changes-2.0>` in "
-"`~numpy.asarray`, `~numpy.array` and `ndarray.__array__ <numpy.ndarray."
-"__array__>` may require these changes:"
+"`~numpy.asarray`, `~numpy.array` and `ndarray.__array__ "
+"<numpy.ndarray.__array__>` may require these changes:"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:433
+#: ../../../numpy_2_0_migration_guide.rst:434
 msgid ""
 "Code using ``np.array(..., copy=False)`` can in most cases be changed to "
 "``np.asarray(...)``. Older code tended to use ``np.array`` like this because "
@@ -1079,7 +1087,7 @@ msgid ""
 "function."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:437
+#: ../../../numpy_2_0_migration_guide.rst:438
 msgid ""
 "For code that explicitly needs to pass ``None``/``False`` meaning \"copy if "
 "needed\" in a way that's compatible with NumPy 1.x and 2.x, see `scipy#20172 "
@@ -1087,7 +1095,7 @@ msgid ""
 "so."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:441
+#: ../../../numpy_2_0_migration_guide.rst:442
 msgid ""
 "For any ``__array__`` method on a non-NumPy array-like object, "
 "``dtype=None`` and ``copy=None`` keywords must be added to the signature - "
@@ -1096,25 +1104,25 @@ msgid ""
 "the ``__array__`` signature, then for:"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:446
+#: ../../../numpy_2_0_migration_guide.rst:447
 msgid "``copy=True`` and any ``dtype`` value always return a new copy,"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:447
+#: ../../../numpy_2_0_migration_guide.rst:448
 msgid "``copy=None`` create a copy if required (for example by ``dtype``),"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:448
+#: ../../../numpy_2_0_migration_guide.rst:449
 msgid ""
 "``copy=False`` a copy must never be made. If a copy is needed to return a "
 "numpy array or satisfy ``dtype``, then raise an exception (``ValueError``)."
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:452
+#: ../../../numpy_2_0_migration_guide.rst:453
 msgid "Writing numpy-version-dependent code"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:454
+#: ../../../numpy_2_0_migration_guide.rst:455
 msgid ""
 "It should be fairly rare to have to write code that explicitly branches on "
 "the ``numpy`` version - in most cases, code can be rewritten to be "
@@ -1122,7 +1130,7 @@ msgid ""
 "here is a suggested code pattern to use, using `numpy.lib.NumpyVersion`::"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:459
+#: ../../../numpy_2_0_migration_guide.rst:460
 msgid ""
 "# example with AxisError, which is no longer available in\n"
 "# the main namespace in 2.0, and not available in the\n"
@@ -1134,7 +1142,7 @@ msgid ""
 "    from numpy import AxisError"
 msgstr ""
 
-#: ../../../numpy_2_0_migration_guide.rst:468
+#: ../../../numpy_2_0_migration_guide.rst:469
 msgid ""
 "This pattern will work correctly including with NumPy release candidates, "
 "which is important during the 2.0.0 release period."
