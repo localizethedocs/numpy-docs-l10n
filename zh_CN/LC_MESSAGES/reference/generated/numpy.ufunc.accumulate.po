@@ -1,0 +1,220 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2008-2026, NumPy Developers
+# This file is distributed under the same license as the NumPy package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: NumPy 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/generated/numpy.ufunc.accumulate.rst:4
+msgid "numpy.ufunc.accumulate"
+msgstr ""
+
+#: ../../../reference/generated/numpy.ufunc.accumulate.rst:8
+msgid "method"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:2
+msgid "Accumulate the result of applying the operator to all elements."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:4
+msgid ""
+"For a one-dimensional array, accumulate produces results equivalent to::"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:6
+msgid ""
+"r = np.empty(len(A))\n"
+"t = op.identity        # op = the ufunc being applied to A's  elements\n"
+"for i in range(len(A)):\n"
+"    t = op(t, A[i])\n"
+"    r[i] = t\n"
+"return r"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:13
+msgid "For example, add.accumulate() is equivalent to np.cumsum()."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:15
+msgid ""
+"For a multi-dimensional array, accumulate is applied along only one axis "
+"(axis zero by default; see Examples below) so repeated use is necessary if "
+"one wants to accumulate over multiple axes."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:0
+msgid "Parameters"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:21
+msgid "**array**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid "array_like"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:22
+msgid "The array to act on."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:24
+msgid "**axis**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid "int, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:25
+msgid "The axis along which to apply the accumulation; default is zero."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:27
+msgid "**dtype**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid "data-type code, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:28
+msgid ""
+"The data-type used to represent the intermediate results. Defaults to the "
+"data-type of the output array if such is provided, or the data-type of the "
+"input array if no output array is provided."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:32
+msgid "**out**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid "ndarray, None, or tuple of ndarray and None, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:33
+msgid ""
+"Location into which the result is stored. If not provided or None, a freshly-"
+"allocated array is returned. For consistency with ``ufunc.__call__``, if "
+"passed as a keyword argument, can be Ellipses (``out=...``, which has the "
+"same effect as None as an array is always returned), or a tuple with one "
+"entry per output. For a ufunc with a single output, a 1-element tuple is "
+"also accepted."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:0
+msgid "Returns"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:45
+msgid "**r**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid "ndarray or tuple of ndarray"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:46
+msgid ""
+"The accumulated values. If `out` was supplied, `r` is a reference to `out`. "
+"For a ufunc with more than one output whose loop implementation registers a "
+"reduction loop, `r` is instead a tuple with one array per output."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:59
+msgid "Notes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:60
+msgid ""
+"``accumulate`` normally only supports ufuncs with a single output. A ufunc "
+"with more than one output can still be used if its loop implementation "
+"registers a dedicated reduction loop. Otherwise, calling it raises a "
+"``TypeError``."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:67
+msgid "Examples"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:72
+msgid "1-D array examples:"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:80
+msgid "2-D array examples:"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:87
+msgid "Accumulate along axis 0 (rows), down columns:"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:96
+msgid "Accumulate along axis 1 (columns), through rows:"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid ""
+"<div id=\"47130b93-ea2f-436a-89c2-d90fec62d111\" "
+"class=\"try_examples_outer_iframe  hidden\"><div "
+"class=\"try_examples_button_container\"><button "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('bb800aae-2eac-41f0-"
+"b259-39900ce2b32c','47130b93-ea2f-436a-89c2-d90fec62d111')\">Go Back</"
+"button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('bb800aae-2eac-41f0-"
+"b259-39900ce2b32c','47130b93-ea2f-436a-89c2-d90fec62d111')\">Open In Tab</"
+"button></div><div id=\"a2dabc10-4d3e-4fe5-9b43-a55751c4d8bc\" "
+"class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.accumulate:-1
+msgid ""
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+msgstr ""

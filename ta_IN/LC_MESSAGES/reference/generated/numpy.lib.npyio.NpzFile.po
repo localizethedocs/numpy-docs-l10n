@@ -1,0 +1,271 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2008-2026, NumPy Developers
+# This file is distributed under the same license as the NumPy package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: NumPy 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ta_IN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../reference/generated/numpy.lib.npyio.NpzFile.rst:2
+msgid "numpy.lib.npyio.NpzFile"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:2
+msgid ""
+"A dictionary-like object with lazy-loading of files in the zipped archive "
+"provided on construction."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:5
+msgid ""
+"`NpzFile` is used to load files in the NumPy ``.npz`` data archive format. "
+"Files containing arrays in ``.npy`` format are loaded as arrays; other files "
+"are returned as bytes."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:9
+msgid ""
+"The arrays and bytes are lazily loaded on either getitem access using "
+"``obj['key']`` or attribute lookup using ``obj.f.key``. Full file names, "
+"including the ``.npy`` suffix, can also be used for getitem access and "
+"membership tests. A list of all file names, with the ``.npy`` suffix removed "
+"where present, can be obtained with ``obj.files`` and the ZipFile object "
+"itself using ``obj.zip``."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:0
+msgid "Parameters"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:18
+msgid "**fid**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "file, str, or pathlib.Path"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:19
+msgid ""
+"The zipped archive to open. This is either a file-like object or a string "
+"containing the path to the archive."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:22
+msgid "**own_fid**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "bool, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:23
+msgid ""
+"Whether NpzFile should close the file handle. Requires that `fid` is a file-"
+"like object."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:0
+msgid "Attributes"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:28
+msgid "**files**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "list of str"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:29
+msgid ""
+"List of all file names in the archive, with the ``.npy`` suffix removed "
+"where present."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:32
+msgid "**zip**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "ZipFile instance"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:33
+msgid "The ZipFile object initialized with the zipped archive."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:35
+msgid "**f**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "BagObj instance"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:36
+msgid ""
+"An object on which attribute can be performed as an alternative to getitem "
+"access on the `NpzFile` instance itself."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:39
+msgid "**allow_pickle**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:40
+msgid "Allow loading pickled data. Default: False"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:42
+msgid "**pickle_kwargs**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "dict, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:43
+msgid ""
+"Additional keyword arguments to pass on to pickle.load. These are only "
+"useful when loading object arrays saved on Python 2."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:47
+msgid "**max_header_size**"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid "int, optional"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:48
+msgid ""
+"Maximum allowed size of the header.  Large headers may not be safe to load "
+"securely and thus require explicitly passing a larger value. "
+"See :py:func:`ast.literal_eval()` for details. This option is ignored when "
+"`allow_pickle` is passed.  In that case the file is by definition trusted "
+"and the limit is unnecessary."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:55
+msgid "Methods"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid ":py:obj:`close <numpy.lib.npyio.NpzFile.close>`\\ \\(\\)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid "Close the file."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid ""
+":py:obj:`get <numpy.lib.npyio.NpzFile.get>`\\ \\(key\\[\\, default\\]\\)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid "D.get(k,[,d]) returns D[k] if k in D, else d."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid ":py:obj:`items <numpy.lib.npyio.NpzFile.items>`\\ \\(\\)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid "D.items() returns a set-like object providing a view on the items"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid ":py:obj:`keys <numpy.lib.npyio.NpzFile.keys>`\\ \\(\\)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid "D.keys() returns a set-like object providing a view on the keys"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid ":py:obj:`values <numpy.lib.npyio.NpzFile.values>`\\ \\(\\)"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:74:<autosummary>:1
+msgid "D.values() returns a set-like object providing a view on the values"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:76
+msgid "Examples"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid ""
+"<div id=\"72d04c68-11ca-4422-ba1d-aaceb506fb70\" "
+"class=\"try_examples_outer_iframe  hidden\"><div "
+"class=\"try_examples_button_container\"><button "
+"class=\"try_examples_button\" "
+"onclick=\"window.tryExamplesHideIframe('b6abf26c-6afd-44b1-8a53-728b33394943','72d04c68-11ca-4422-"
+"ba1d-aaceb506fb70')\">Go Back</button><button class=\"try_examples_button\" "
+"onclick=\"window.openInNewTab('b6abf26c-6afd-44b1-8a53-728b33394943','72d04c68-11ca-4422-"
+"ba1d-aaceb506fb70')\">Open In Tab</button></div><div id=\"5f3757c7-2cb1-4723-"
+"a144-dd50ddebe92b\" class=\"jupyterlite_sphinx_iframe_container\"></div></"
+"div>"
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/lib/npyio.py:docstring
+#: of numpy.lib.npyio.NpzFile:-1
+msgid ""
+"<script>document.addEventListener(\"DOMContentLoaded\", function() "
+"{window.loadTryExamplesConfig(\"../../try_examples.json\");});</script>"
+msgstr ""

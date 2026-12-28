@@ -1,0 +1,1090 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2008-2026, NumPy Developers
+# This file is distributed under the same license as the NumPy package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: NumPy 2\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 12:06+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../user/basics.typing.rst:5
+msgid "Static typing"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:7
+msgid ""
+"The ``numpy`` package includes `type stubs`_ (``.pyi`` files) for static "
+"type-checkers. The stubs have no effect at runtime. This page covers type "
+"inference, annotations, shape-typing, and datetime types."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:11
+msgid ""
+"The public typing aliases, which can also be used at runtime, are documented "
+"in `numpy.typing`, together with the assumptions that the stubs make about "
+"the platform and the type-checker."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:15
+msgid ""
+"This page is specific to NumPy, and isn't an introduction to static typing "
+"in Python. For that, see the `Python typing documentation`_."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:20
+msgid ""
+"``reveal_type(x)  # T`` means that static type-checkers infer the type ``T`` "
+"for ``x``, see |reveal_type|_."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:25
+msgid "Introduction"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:27
+msgid ""
+"Static type-checkers use NumPy's stubs to determine, or *infer*, the type of "
+"each expression, without running the code. This also works for code without "
+"annotations:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:30
+msgid ""
+"import numpy as np\n"
+"\n"
+"x = np.linspace(0, 1, 50)\n"
+"reveal_type(x)                 # npt.Array1D[np.float64]\n"
+"\n"
+"grid = x.reshape(5, 10)\n"
+"reveal_type(grid)              # npt.Array2D[np.float64]\n"
+"reveal_type(grid.sum(axis=0))  # npt.Array1D[np.float64]\n"
+"reveal_type(grid > 0.5)        # npt.Array2D[np.bool]\n"
+"reveal_type(grid[0, 0])        # np.float64"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:43
+msgid ""
+"Here ``npt`` is `numpy.typing`, and ``npt.Array1D[np.float64]`` is the type "
+"of a 1-d array with dtype ``np.float64``. The inferred types describe the "
+"number of dimensions and the dtype of each array, "
+"see :ref:`basics.typing.shape-typing`. ``npt.Array1D`` and ``npt.Array2D`` "
+"are new in NumPy 2.6. Type-checkers can display an equivalent form, such as "
+"``np.ndarray[tuple[int], np.dtype[np.float64]]`` for "
+"``npt.Array1D[np.float64]``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:49
+msgid "With these types, type-checkers report mistakes before the code is run:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:51
+msgid ""
+"rows, cols = x.shape  # error: x is 1-d, so its shape has 1 value\n"
+"np.zeros(3, 4)        # error: 4 isn't a dtype; a 2-d shape must be a tuple\n"
+"x[0.5]                # error: a float isn't a valid index\n"
+"len(x.mean())         # error: the mean of x is a scalar"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:58
+msgid "They can also report the use of deprecated functionality:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:60
+msgid ""
+"grid.shape = (10, 5)  # deprecated: use reshape instead\n"
+"np.fix(x)             # deprecated: use np.trunc instead"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:65
+msgid ""
+"The types of some functions depend on the values of their arguments. For "
+"example, for commonly used subscripts, the number of dimensions of the "
+"result of `np.einsum <numpy.einsum>` is inferred from the subscripts:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:69
+msgid ""
+"reveal_type(np.einsum(\"ij,kj->ik\", grid, grid))  # "
+"npt.Array2D[np.float64]\n"
+"reveal_type(np.einsum(\"ij,ij->i\", grid, grid))   # "
+"npt.Array1D[np.float64]\n"
+"reveal_type(np.einsum(\"ij,ij->\", grid, grid))    # np.float64"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:77
+msgid "Summary"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:79
+msgid "The main recommendations of this page are:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:85
+msgid "Use"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:86
+msgid "Instead of"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:87
+msgid "Details"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:88
+msgid "``dtype=np.float64``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:89
+msgid "``dtype=float`` or ``dtype=\"float64\"``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:90
+msgid "`dtype arguments`_"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:91
+msgid "``npt.Array2D[np.float64]``, if the number of dimensions is known"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:92
+msgid "``np.ndarray``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:93
+msgid "`Function annotations`_, `Shape-typing`_"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:94
+msgid "``npt.NDArray[np.float64]``, if the number of dimensions is unknown"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:95
+msgid "``np.ndarray[tuple[int, ...], ...]`` or ``np.ndarray[Any, ...]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:96
+msgid "`Unknown number of dimensions`_"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:97
+msgid "Concrete return types, such as ``npt.Array2D[np.float64]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:98
+msgid "``npt.ArrayLike`` or ``npt.DTypeLike`` as return types"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:99
+msgid "`ArrayLike and DTypeLike inputs`_"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:100
+msgid ":class:`int` axis sizes, as in ``tuple[int, int]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:101 ../../../user/basics.typing.rst:609
+msgid "``Literal`` axis sizes"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:102
+msgid "`Literal axis sizes`_"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:106
+msgid "Type inference"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:109
+msgid "``dtype`` arguments"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:111
+msgid ""
+"To specify a dtype, pass a NumPy scalar type, such as `np.float64 "
+"<numpy.float64>`, as the ``dtype`` argument. A dtype with a known scalar "
+"type, such as the ``dtype`` attribute of an ``npt.NDArray[np.float64]``, "
+"also works. The following arrays have the same dtype at runtime, but due to "
+"limitations in Python's type system, only the first has a known dtype for "
+"type-checkers:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:117
+msgid ""
+"import numpy as np\n"
+"\n"
+"a = np.zeros((2, 3), dtype=np.float64)   # yes\n"
+"reveal_type(a)                           # npt.Array2D[np.float64]\n"
+"\n"
+"b = np.eye(3, dtype=float)               # no\n"
+"reveal_type(b)                           # npt.Array2D[Any]\n"
+"\n"
+"c = np.zeros(5, dtype=\"float\")           # no\n"
+"reveal_type(c)                           # npt.Array1D[Any]\n"
+"\n"
+"d = np.ones((2, 3, 4), dtype=\"float64\")  # no\n"
+"reveal_type(d)                           # npt.Array3D[Any]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:133
+msgid ""
+"``Any`` is a `gradual form`_, so type-checkers don't check the dtype of "
+"these arrays, only their number of dimensions in this case. ``Any`` is best "
+"avoided, because type-checkers can detect fewer mistakes in code that uses "
+"it. Other functions and methods with a ``dtype`` parameter behave the same "
+"way, and a scalar result becomes ``Any`` altogether:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:139
+msgid ""
+"import numpy as np\n"
+"\n"
+"x = np.zeros((2, 3))\n"
+"\n"
+"reveal_type(x.astype(np.float32))     # npt.Array2D[np.float32]\n"
+"reveal_type(x.astype(\"float32\"))      # npt.Array2D[Any]\n"
+"\n"
+"reveal_type(x.sum(dtype=np.float32))  # np.float32\n"
+"reveal_type(x.sum(dtype=float))       # Any"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:151
+msgid ""
+"Some commonly used functions also infer the dtype from a few of the other "
+"spellings, but most functions don't. If the default dtype is what you need, "
+"omit the ``dtype``:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:154
+msgid ""
+"import numpy as np\n"
+"\n"
+"reveal_type(np.linspace(0, 1, 5))  # npt.Array1D[np.float64]\n"
+"reveal_type(np.eye(3))             # npt.Array2D[np.float64]\n"
+"reveal_type(np.ones((2, 3, 4)))    # npt.Array3D[np.float64]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:163
+msgid "Shape arguments"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:165
+msgid ""
+"The number of dimensions is inferred from the ``shape`` argument, which can "
+"be an :class:`int` or a tuple of :class:`int`:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:168
+msgid ""
+"import numpy as np\n"
+"\n"
+"\n"
+"def f(n: int, shape: tuple[int, ...]) -> None:\n"
+"    reveal_type(np.zeros(n))       # npt.Array1D[np.float64]\n"
+"    reveal_type(np.zeros((n, 3)))  # npt.Array2D[np.float64]\n"
+"\n"
+"    # the length of this tuple is not known\n"
+"    reveal_type(np.zeros(shape))   # npt.NDArray[np.float64]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:182
+msgid "Annotations"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:185
+msgid "Function annotations"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:187
+msgid ""
+"Annotate the parameter and return types of functions as precisely as "
+"possible, and let the type-checker infer the types of local variables. For "
+"example, this function fits a straight line through a set of points:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:191
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def fit_line(\n"
+"    x: npt.Array1D[np.float64],\n"
+"    y: npt.Array1D[np.float64],\n"
+") -> tuple[np.float64, np.float64]:\n"
+"    design = np.column_stack([x, np.ones_like(x)])\n"
+"    reveal_type(design)               # npt.Array2D[np.float64]\n"
+"\n"
+"    solution, *_ = np.linalg.lstsq(design, y)\n"
+"    reveal_type(solution)             # npt.Array1D[np.float64]\n"
+"\n"
+"    slope, intercept = solution\n"
+"    return slope, intercept\n"
+"\n"
+"\n"
+"x = np.linspace(0.0, 1.0, 50)\n"
+"y = 3 * x + 1\n"
+"\n"
+"slope, intercept = fit_line(x, y)\n"
+"fit_line(np.column_stack([x, y]), y)  # error: 2-d array, expected a 1-d "
+"array"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:217
+msgid ""
+"Only the signature of ``fit_line`` is annotated. The types of ``design`` and "
+"``solution`` are inferred. For example, the stubs declare that "
+"`np.column_stack <numpy.column_stack>` returns a 2-d array when it's given 1-"
+"d arrays."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:221
+msgid ""
+"The last call passes a 2-d array as ``x``. At runtime, ``np.column_stack`` "
+"and `np.linalg.lstsq <numpy.linalg.lstsq>` accept it, and the error only "
+"occurs at ``slope, intercept = solution``, as a ``ValueError``. A static "
+"type-checker reports the error at the call, before the code is run."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:226
+msgid ""
+"Writing ``npt.Array1D[np.float64]`` takes no more effort than writing "
+"``npt.NDArray[np.float64]`` or ``np.ndarray``, but only ``npt.Array1D`` lets "
+"type-checkers report this error. `np.ndarray <numpy.ndarray>` without type "
+"arguments is equivalent to ``npt.NDArray[Any]``: it has an unknown shape and "
+"dtype, and so do most results that are computed from it:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:232
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def f(\n"
+"    untyped: np.ndarray,\n"
+"    floating: npt.NDArray[np.floating],\n"
+"    float64: npt.NDArray[np.float64],\n"
+") -> None:\n"
+"    reveal_type(untyped.mean())   # Any\n"
+"    reveal_type(floating.mean())  # np.floating\n"
+"    reveal_type(float64.mean())   # np.float64"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:247
+msgid ""
+"Abstract scalar types such as `np.floating <numpy.floating>` are useful in "
+"parameter types and as `upper bounds <upper bound_>`__ of type parameters. "
+"Return types should be concrete, such as `np.float64 <numpy.float64>`, when "
+"possible."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:252
+msgid "Scalar type promotion"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:254
+msgid ""
+"The dtype of a result often depends on the dtypes of the inputs, following "
+"NumPy's :ref:`promotion rules <arrays.promotion>`, as defined in :ref:`NEP "
+"50 <NEP50>`. To describe this in annotations, use type parameters or "
+"overloads. If the result has the same dtype as one of the parameters, use a "
+"type parameter with an upper bound:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:259
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def first_column[ScalarT: np.generic](\n"
+"    a: npt.Array2D[ScalarT],\n"
+") -> npt.Array1D[ScalarT]:\n"
+"    return a[:, 0]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:270
+msgid ""
+"Otherwise, use `overloads`_. They are more verbose, but each combination of "
+"dtypes can have its own return type. For example, this ``midpoint`` follows "
+"the promotion rules for `np.float32 <numpy.float32>` and ``np.float64``:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:274
+msgid ""
+"from typing import overload\n"
+"\n"
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"@overload\n"
+"def midpoint(\n"
+"    a: npt.Array1D[np.float32],\n"
+"    b: npt.Array1D[np.float32],\n"
+") -> npt.Array1D[np.float32]: ...\n"
+"@overload\n"
+"def midpoint(\n"
+"    a: npt.Array1D[np.float32],\n"
+"    b: npt.Array1D[np.float64],\n"
+") -> npt.Array1D[np.float64]: ...\n"
+"@overload\n"
+"def midpoint(\n"
+"    a: npt.Array1D[np.float64],\n"
+"    b: npt.Array1D[np.float64 | np.float32],\n"
+") -> npt.Array1D[np.float64]: ...\n"
+"def midpoint(\n"
+"    a: npt.Array1D[np.float64 | np.float32],\n"
+"    b: npt.Array1D[np.float64 | np.float32],\n"
+") -> npt.Array1D[np.float64 | np.float32]:\n"
+"    return (a + b) / 2\n"
+"\n"
+"\n"
+"x32 = np.zeros(3, dtype=np.float32)\n"
+"x64 = np.zeros(3, dtype=np.float64)\n"
+"\n"
+"reveal_type(midpoint(x32, x32))  # npt.Array1D[np.float32]\n"
+"reveal_type(midpoint(x32, x64))  # npt.Array1D[np.float64]\n"
+"reveal_type(midpoint(x64, x32))  # npt.Array1D[np.float64]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:311
+msgid ""
+"A type parameter can't describe this promotion. If ``a`` and ``b`` were both "
+"annotated as ``npt.Array1D[ScalarT]``, then the dtype of ``midpoint(x32, "
+"x64)`` wouldn't be inferred as ``np.float64``. Depending on the type-checker "
+"and the upper bound of ``ScalarT``, it would be ``np.float32 | np.float64``, "
+"or a common supertype such as ``np.floating``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:318
+msgid "``ArrayLike`` and ``DTypeLike`` inputs"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:320
+msgid ""
+"Use `~numpy.typing.ArrayLike` for parameters that accept array-like objects, "
+"and `~numpy.typing.DTypeLike` for parameters that accept dtype-like objects. "
+"``DTypeLike`` doesn't include ``None``, so write ``npt.DTypeLike | None`` "
+"for an optional ``dtype`` parameter. Convert array-like inputs with, for "
+"example, `np.asarray <numpy.asarray>`, which also accepts the ``dtype``:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:326
+msgid ""
+"from typing import Any\n"
+"\n"
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def load_table(\n"
+"    values: npt.ArrayLike,\n"
+"    dtype: npt.DTypeLike | None = None,\n"
+") -> npt.Array2D[Any]:\n"
+"    table = np.asarray(values, dtype=dtype)\n"
+"    reveal_type(table)  # npt.NDArray[Any]\n"
+"\n"
+"    if table.ndim != 2:\n"
+"        raise ValueError(\"expected a 2-d array\")\n"
+"\n"
+"    return table"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:346
+msgid ""
+"Type-checkers don't `narrow`_ the type of ``table`` based on the ``ndim`` "
+"check. The ``return`` is accepted because an array with an unknown number of "
+"dimensions is `assignable`_ to an array type with any number of dimensions, "
+"see :ref:`basics.typing.unknown-rank`."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:351
+msgid ""
+"The dtype of ``table`` is unknown, because ``DTypeLike`` can describe any "
+"dtype. With a fixed dtype, such as ``np.asarray(values, dtype=np.float64)``, "
+"the type of ``table`` would be ``npt.NDArray[np.float64]``. So use "
+"``DTypeLike`` only as a fallback. Where possible, accept more specific "
+"types, such as ``type[np.float32]`` and ``type[np.float64]`` in "
+"`overloads`_, or ``type[ScalarT]`` with a type parameter, so that type-"
+"checkers can infer the dtype of the result."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:358
+msgid ""
+"``ArrayLike`` and ``DTypeLike`` exclude some inputs that NumPy accepts at "
+"runtime. For example, ``ArrayLike`` excludes generators, which NumPy "
+"converts to an object array, and ``DTypeLike`` excludes some dictionaries of "
+"fields. See :ref:`typing.differences` for details."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:365
+msgid ""
+"Only use ``ArrayLike`` and ``DTypeLike`` as parameter types, never as return "
+"types. They are wide unions, for example of Python scalars, nested "
+"sequences, strings, and types, so callers can't do anything with such a "
+"return value without converting or narrowing it first. Return a concrete "
+"type, such as ``npt.Array2D[np.float64]`` or ``np.dtype[np.float64]``, "
+"instead."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:375
+msgid "Shape-typing"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:377
+msgid ""
+"`np.ndarray <numpy.ndarray>` is a `generic class`_ with two type parameters: "
+"the shape-type, which is the type of `np.ndarray.shape "
+"<numpy.ndarray.shape>`, and the dtype type, which is the type of "
+"`np.ndarray.dtype <numpy.ndarray.dtype>`. For example, the ``shape`` of an "
+"``np.ndarray[tuple[int, int], np.dtype[np.float64]]`` has type ``tuple[int, "
+"int]``, and its ``dtype`` has type ``np.dtype[np.float64]``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:383
+msgid ""
+"`numpy.typing` provides `type aliases`_ for the common cases. Each alias "
+"takes a scalar type ``ScalarT`` as type argument, and is equivalent to "
+"``np.ndarray[ShapeT, np.dtype[ScalarT]]``, with the shape-type ``ShapeT`` "
+"from this table:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:392
+msgid "Alias"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:393
+msgid "``ShapeT``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:394
+msgid "Typical use"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:395
+msgid "`~numpy.typing.Array0D`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:396
+msgid "``tuple[()]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:397
+msgid "A single value"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:398
+msgid "`~numpy.typing.Array1D`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:399
+msgid "``tuple[int]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:400
+msgid "A vector or time series"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:401
+msgid "`~numpy.typing.Array2D`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:402
+msgid "``tuple[int, int]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:403
+msgid "A matrix or table"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:404
+msgid "`~numpy.typing.Array3D`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:405
+msgid "``tuple[int, int, int]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:406
+msgid "An RGB image"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:407
+msgid "`~numpy.typing.Array4D`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:408
+msgid "``tuple[int, int, int, int]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:409
+msgid "A batch of RGB images"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:410
+msgid "`~numpy.typing.NDArray`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:411
+msgid "``tuple[Any, ...]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:412
+msgid "An unknown number of dimensions"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:414
+msgid "``Array0D``, ``Array1D``, ``Array2D``, ``Array3D``, and ``Array4D``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:417
+msgid ""
+"The shape-type describes the number of dimensions of an array, not the size "
+"of each dimension: ``Array2D`` is any 2-d array. "
+"See :ref:`basics.typing.literals` for the reasons."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:421
+msgid ""
+"``NDArray[ScalarT]`` is assignable to each of ``Array0D[ScalarT]``, "
+"``Array1D[ScalarT]``, ``Array2D[ScalarT]``, ``Array3D[ScalarT]``, and "
+"``Array4D[ScalarT]``, and each of these is assignable to "
+"``NDArray[ScalarT]``. Use ``NDArray`` when the number of dimensions isn't "
+"known statically, see :ref:`basics.typing.unknown-rank`."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:428
+msgid "Shape-type propagation"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:430
+msgid ""
+"Type-checkers infer the number of dimensions of the results of indexing, "
+"reductions, and reshaping:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:433
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def f(a: npt.Array2D[np.float64]) -> None:\n"
+"    reveal_type(a.shape)              # tuple[int, int]\n"
+"    rows, cols = a.shape\n"
+"\n"
+"    row = a[0]\n"
+"    reveal_type(row)                  # npt.Array1D[np.float64]\n"
+"    element = a[0, 0]\n"
+"    reveal_type(element)              # np.float64\n"
+"\n"
+"    reveal_type(a.mean())             # np.float64\n"
+"    reveal_type(a.mean(axis=0))       # npt.Array1D[np.float64]\n"
+"    reveal_type(a.ravel())            # npt.Array1D[np.float64]\n"
+"    reveal_type(a.reshape(-1, 2, 2))  # npt.Array3D[np.float64]\n"
+"\n"
+"    rows, cols, depth = a.shape       # error: 2 values, expected 3"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:455
+msgid ""
+"If the number of dimensions is unknown, the inferred result types are often "
+"less precise:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:458
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def f(a: npt.NDArray[np.float64]) -> None:\n"
+"    reveal_type(a.shape)                       # tuple[Any, ...]\n"
+"\n"
+"    row_or_element = a[0]\n"
+"    reveal_type(row_or_element)                # Any\n"
+"\n"
+"    reveal_type(a.sum(axis=0, keepdims=True))  # npt.NDArray[np.float64]\n"
+"\n"
+"    # the number of dimensions of these results doesn't depend on the input\n"
+"    reveal_type(a.ravel())                     # npt.Array1D[np.float64]\n"
+"    reveal_type(a.reshape(-1, 2))              # npt.Array2D[np.float64]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:477
+msgid "Shape-typed functions"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:479
+msgid "A `type statement`_ can give a shape-typed array a name:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:481
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"type ImageRGB = npt.Array3D[np.uint8]\n"
+"\n"
+"LUMA_WEIGHTS = np.array([0.299, 0.587, 0.114], dtype=np.float32)\n"
+"\n"
+"\n"
+"def to_grayscale(image: ImageRGB) -> npt.Array2D[np.float32]:\n"
+"    scaled = image.astype(np.float32) / 255\n"
+"    reveal_type(scaled)       # npt.Array3D[np.float32]\n"
+"\n"
+"    red_channel = scaled[..., 0]\n"
+"    reveal_type(red_channel)  # npt.Array2D[np.float32]\n"
+"\n"
+"    return scaled @ LUMA_WEIGHTS"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:500
+msgid ""
+"To preserve the number of dimensions, use a type parameter for the shape-"
+"type. Its upper bound is ``tuple[int, ...]``, which every shape-type is "
+"assignable to, including ``tuple[Any, ...]``:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:504
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def clip_unit[ShapeT: tuple[int, ...]](\n"
+"    a: np.ndarray[ShapeT, np.dtype[np.float64]],\n"
+") -> np.ndarray[ShapeT, np.dtype[np.float64]]:\n"
+"    return a.clip(0.0, 1.0)\n"
+"\n"
+"\n"
+"def f(a: npt.Array1D[np.float64], b: npt.Array2D[np.float64]) -> None:\n"
+"    reveal_type(clip_unit(a))  # npt.Array1D[np.float64]\n"
+"    reveal_type(clip_unit(b))  # npt.Array2D[np.float64]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:523
+msgid "Unknown number of dimensions"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:525
+msgid ""
+"The shape-type of ``NDArray`` is ``tuple[Any, ...]``, which is `assignable "
+"to and from tuples of any length`_. This makes it possible to add shape-"
+"types to existing code one function at a time. However, type-checkers can't "
+"report errors in the number of dimensions of an ``NDArray``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:532
+msgid ""
+"Never use ``tuple[int, ...]`` as the shape-type of an array, for example to "
+"mean \"any number of dimensions\". Unlike ``tuple[Any, ...]``, it is a "
+"`fully static type`_, so it isn't assignable to fixed-length shape-types "
+"such as ``tuple[int, int]``. An array with this shape-type can't be passed "
+"to functions that expect an ``Array1D``, ``Array2D``, and so on, which leads "
+"to type errors throughout the code. Use ``NDArray`` or ``tuple[Any, ...]`` "
+"instead."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:539
+msgid ""
+"As the type of a shape value, such as a ``shape`` parameter, or as the upper "
+"bound of a shape-type parameter, ``tuple[int, ...]`` is fine."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:542
+msgid ""
+"Also avoid ``Any`` as the shape-type, as in ``np.ndarray[Any]``. It is more "
+"gradual than ``tuple[Any, ...]``, without any advantage: the ``shape`` "
+"attribute then has type ``Any``, which is assignable to :class:`str` and "
+"other wrong types."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:546
+msgid "For example:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:548
+msgid ""
+"from typing import Any\n"
+"\n"
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def solve(a: npt.Array2D[np.float64]) -> None: ...\n"
+"\n"
+"\n"
+"def f(\n"
+"    vector: npt.Array1D[np.float64],\n"
+"    unknown: npt.NDArray[np.float64],\n"
+"    wrong: np.ndarray[tuple[int, ...], np.dtype[np.float64]],\n"
+"    too_gradual: np.ndarray[Any, np.dtype[np.float64]],\n"
+") -> None:\n"
+"    solve(unknown)\n"
+"    solve(vector)                   # error: 1-d array, expected a 2-d "
+"array\n"
+"    solve(wrong)                    # error: not assignable to tuple[int, "
+"int]\n"
+"    label: str = too_gradual.shape  # accepted, because the shape is Any"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:571
+msgid "Limitations"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:573
+msgid ""
+"Some operations aren't shape-typed. Operations on arrays with different "
+"numbers of dimensions, such as ``Array2D - Array1D``, usually result in an "
+"unknown number of dimensions, and sometimes in an unknown dtype. The same "
+"applies to functions where the number of dimensions of the result depends on "
+"runtime values, such as `np.squeeze <numpy.squeeze>`."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:579
+msgid ""
+"In these cases, annotate the return type or the variable. ``keepdims=True`` "
+"can also help, because it preserves the number of dimensions:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:582
+msgid ""
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def standardize(a: npt.Array2D[np.float64]) -> npt.Array2D[np.float64]:\n"
+"    mean = a.mean(axis=0, keepdims=True)\n"
+"    std = a.std(axis=0, keepdims=True)\n"
+"    reveal_type(mean)      # npt.Array2D[np.float64]\n"
+"\n"
+"    centered = a - mean\n"
+"    reveal_type(centered)  # npt.Array2D[np.float64]\n"
+"    return centered / std"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:597
+msgid ""
+"Most functions are shape-typed for up to 4 dimensions. Except for operations "
+"on arrays with the same number of dimensions, results with more dimensions "
+"usually have an unknown number of dimensions. There is no ``Array5D``; write "
+"``np.ndarray[tuple[int, int, int, int, int], np.dtype[np.float64]]`` instead."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:602
+msgid ""
+"Shape-types don't describe the size of each dimension, "
+"see :ref:`basics.typing.literals`. Other ways to support exact sizes are "
+"being investigated, but there are no concrete plans yet."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:611
+msgid ""
+"NumPy doesn't support |Literal|_ axis sizes in shape-types, such as "
+"``tuple[Literal[2], Literal[3]]``. Only :class:`int` is supported. If you "
+"use literal axis sizes anyway, NumPy can't guarantee correct type inference."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:615
+msgid "The reasons are:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:617
+msgid ""
+"**Inference:** The type system has no arithmetic on literals, and many sizes "
+"depend on runtime values. For example, ``np.ones(12).reshape((3, -1))`` has "
+"shape ``(3, 4)``, but a shape-type taken from the arguments would be "
+"``tuple[Literal[3], Literal[-1]]``. Slicing, boolean indexing, "
+"concatenation, and broadcasting have the same problem. Only a few functions, "
+"such as ``np.ones``, could infer correct literal sizes, so most results "
+"would have :class:`int` sizes anyway."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:623
+msgid ""
+"**Assignability:** ``int`` isn't assignable to a ``Literal`` type, so most "
+"arrays couldn't be passed to a function that requires literal sizes without "
+"a |cast|_ or a |type-ignore|_ comment."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:626
+msgid ""
+"**Stub behavior:** The stubs assume that shape-types only describe the "
+"number of dimensions. For example, transposing returns the same shape-type, "
+"so the transpose of a ``(2, 3)`` array with a literal shape-type would still "
+"claim the shape ``(2, 3)`` instead of ``(3, 2)``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:630
+msgid ""
+"**Type-checker differences:** Type-checkers handle literals differently, "
+"while NumPy aims for the same inference in all of them. Literal shape-types "
+"would also make error messages longer."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:638
+msgid "``datetime64`` and ``timedelta64``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:640
+msgid ""
+"`np.datetime64 <numpy.datetime64>` and `np.timedelta64 <numpy.timedelta64>` "
+"are `generic classes <generic class_>`__ with one type parameter. Rather "
+"than the NumPy time unit itself, this type parameter is the Python type "
+"returned by ``.item()`` (and the element type of ``.tolist()``), where "
+"``dt`` is :mod:`datetime`:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:649
+msgid "Unit or value"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:650
+msgid "``T`` in ``np.datetime64[T]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:651
+msgid "``T`` in ``np.timedelta64[T]``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:652
+msgid "``Y``, ``M``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:653 ../../../user/basics.typing.rst:656
+msgid ":class:`dt.date <datetime.date>`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:654 ../../../user/basics.typing.rst:662
+#: ../../../user/basics.typing.rst:663
+msgid ":class:`int`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:655
+msgid "``W``, ``D``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:657 ../../../user/basics.typing.rst:660
+msgid ":class:`dt.timedelta <datetime.timedelta>`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:658
+msgid "``h``, ``m``, ``s``, ``ms``, ``us`` (``μs``)"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:659
+msgid ":class:`dt.datetime <datetime.datetime>`"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:661
+msgid "``ns``, ``ps``, ``fs``, ``as``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:664
+msgid "``NaT``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:665 ../../../user/basics.typing.rst:666
+msgid "``None``"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:668
+msgid ""
+"This follows NumPy's :ref:`datetime conversion rules "
+"<arrays.datetime.conversion>`: years (``Y``) and months (``M``) don't have a "
+"fixed duration, so ``np.timedelta64`` converts them to :class:`int`, whereas "
+"``np.datetime64`` represents calendar dates and converts them "
+"to :class:`dt.date <datetime.date>`. Python's :class:`dt.datetime "
+"<datetime.datetime>` and :class:`dt.timedelta <datetime.timedelta>` have "
+"microsecond (``us``) resolution, so finer units (``ns`` through ``as``) "
+"convert to :class:`int` for both."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:676
+msgid ""
+"Static type-checkers infer this type parameter from the unit passed to "
+"``np.datetime64`` or ``np.timedelta64``, or from the dtype string passed to "
+"`np.dtype <numpy.dtype>`:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:680
+msgid ""
+"import numpy as np\n"
+"\n"
+"reveal_type(np.dtype(\"timedelta64[ns]\"))  # np.dtype[np.timedelta64[int]]\n"
+"reveal_type(np.dtype(\"timedelta64[s]\"))   # "
+"np.dtype[np.timedelta64[dt.timedelta]]\n"
+"reveal_type(np.dtype(\"timedelta64[Y]\"))   # np.dtype[np.timedelta64[int]]\n"
+"\n"
+"reveal_type(np.datetime64(\"2025-01-01\", \"D\"))   # "
+"np.datetime64[dt.date]\n"
+"reveal_type(np.datetime64(\"2025-01-01\", \"s\"))   # "
+"np.datetime64[dt.datetime]\n"
+"reveal_type(np.datetime64(\"2025-01-01\", \"ns\"))  # np.datetime64[int]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:692
+msgid ""
+"Because the type parameter groups units by their ``.item()`` return type, "
+"type-checkers don't distinguish between units in the same group. For "
+"example, ``np.dtype(\"timedelta64[s]\")`` and ``np.dtype(\"timedelta64[ms]"
+"\")`` both infer ``np.dtype[np.timedelta64[dt.timedelta]]``."
+msgstr ""
+
+#: ../../../user/basics.typing.rst:697
+msgid ""
+"To create an array with a specific unit and keep its inferred dtype, pass an "
+"``np.dtype`` object rather than a string (which infers ``Any``, see `dtype "
+"arguments`_):"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:701
+msgid ""
+"import numpy as np\n"
+"\n"
+"durations = np.zeros(5, dtype=np.dtype(\"timedelta64[s]\"))\n"
+"reveal_type(durations)            # "
+"npt.Array1D[np.timedelta64[dt.timedelta]]\n"
+"reveal_type(durations[0].item())  # dt.timedelta\n"
+"reveal_type(durations.tolist())   # list[dt.timedelta]"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:710
+msgid ""
+"Without a type argument, ``np.datetime64`` and ``np.timedelta64`` are "
+"equivalent to ``np.datetime64[Any]`` and ``np.timedelta64[Any]``, which are "
+"`assignable`_ to and from any parameterized form. Use the unparameterized "
+"type when the unit varies or doesn't matter, and parameterize it when you "
+"rely on the Python type from ``.item()`` or ``.tolist()``:"
+msgstr ""
+
+#: ../../../user/basics.typing.rst:716
+msgid ""
+"import datetime as dt\n"
+"\n"
+"import numpy as np\n"
+"import numpy.typing as npt\n"
+"\n"
+"\n"
+"def first_timestamp(\n"
+"    times: npt.Array1D[np.datetime64[dt.datetime]],\n"
+") -> dt.datetime:\n"
+"    return times[0].item()\n"
+"\n"
+"\n"
+"def count_events(times: npt.Array1D[np.datetime64]) -> int:\n"
+"    return len(times)"
+msgstr ""
