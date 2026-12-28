@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:04+0000\n"
+"POT-Creation-Date: 2026-12-28 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -132,8 +132,8 @@ msgid ""
 ">>> np.divmod.reduce([1, 2, 3])\n"
 "Traceback (most recent call last):\n"
 "    ...\n"
-"TypeError: divmod.reduce is not supported: the resolved loop does not "
-"register a reduction loop"
+"numpy._core._exceptions._UFuncNoReductionLoopError: divmod.reduce is not "
+"supported: the resolved loop does not register a reduction loop"
 msgstr ""
 
 #: ../../../user/basics.ufuncs.rst:90
@@ -200,11 +200,12 @@ msgstr ""
 msgid ""
 "Finally, the *out* keyword allows you to provide an output array (or a tuple "
 "of output arrays for multi-output ufuncs). If *out* is given, the *dtype* "
-"argument is only used for the internal computations. Considering ``x`` from "
-"the previous example::"
+"argument is only used for the internal computations. The result is cast to "
+"the data type of *out* when the computation is complete. Considering ``x`` "
+"from the previous example::"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:140
+#: ../../../user/basics.ufuncs.rst:141
 msgid ""
 ">>> y = np.zeros(3, dtype=np.int_)\n"
 ">>> y\n"
@@ -213,7 +214,7 @@ msgid ""
 "array([ 0, 28, 80])"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:146
+#: ../../../user/basics.ufuncs.rst:147
 msgid ""
 "Ufuncs also have a fifth method, :func:`numpy.ufunc.at`, that allows in "
 "place operations to be performed using advanced indexing. No :ref:`buffering "
@@ -223,11 +224,11 @@ msgid ""
 "item."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:157
+#: ../../../user/basics.ufuncs.rst:158
 msgid "Output type determination"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:159
+#: ../../../user/basics.ufuncs.rst:160
 msgid ""
 "If the input arguments of the ufunc (or its methods) are :class:`ndarrays "
 "<numpy.ndarray>`, then the output will be as well. The exception is when the "
@@ -236,7 +237,7 @@ msgid ""
 "``out=...`` or ``out=Ellipsis``."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:165
+#: ../../../user/basics.ufuncs.rst:166
 msgid ""
 "If some or all of the input arguments are not :class:`ndarrays "
 "<numpy.ndarray>`, then the output may not be an :class:`ndarray "
@@ -245,7 +246,7 @@ msgid ""
 "to that function, i.e., the ufunc is :ref:`overridden <ufuncs.overrides>`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:172
+#: ../../../user/basics.ufuncs.rst:173
 msgid ""
 "If none of the inputs overrides the ufunc, then all output arrays will be "
 "passed to the :obj:`~.class.__array_wrap__` method of the input "
@@ -257,7 +258,7 @@ msgid ""
 "10.0."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:181
+#: ../../../user/basics.ufuncs.rst:182
 msgid ""
 "All ufuncs can also take output arguments which must be arrays or "
 "subclasses. If necessary, the result will be cast to the data-type(s) of the "
@@ -265,15 +266,15 @@ msgid ""
 "method it is called instead of the one found on the inputs."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:190
+#: ../../../user/basics.ufuncs.rst:191
 msgid "Broadcasting"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:192
+#: ../../../user/basics.ufuncs.rst:193
 msgid ":doc:`Broadcasting basics <basics.broadcasting>`"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:196
+#: ../../../user/basics.ufuncs.rst:197
 msgid ""
 "Each universal function takes array inputs and produces array outputs by "
 "performing the core function element-wise on the inputs (where an element is "
@@ -283,7 +284,7 @@ msgid ""
 "still be usefully operated on."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:204
+#: ../../../user/basics.ufuncs.rst:205
 msgid ""
 "By these rules, if an input has a dimension size of 1 in its shape, the "
 "first data entry in that dimension will be used for all calculations along "
@@ -292,11 +293,11 @@ msgid ""
 "will be 0 for that dimension)."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:214
+#: ../../../user/basics.ufuncs.rst:215
 msgid "Type casting rules"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:221
+#: ../../../user/basics.ufuncs.rst:222
 msgid ""
 "In NumPy 1.6.0, a type promotion API was created to encapsulate the "
 "mechanism for determining output types. See the "
@@ -304,7 +305,7 @@ msgid ""
 "and :func:`numpy.min_scalar_type` for more details."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:226
+#: ../../../user/basics.ufuncs.rst:227
 msgid ""
 "At the core of every ufunc is a one-dimensional strided loop that implements "
 "the actual function for a specific type combination. When a ufunc is "
@@ -317,7 +318,7 @@ msgid ""
 "codes>` are used in said output for brevity)."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:237
+#: ../../../user/basics.ufuncs.rst:238
 msgid ""
 "Casting must be done on one or more of the inputs whenever the ufunc does "
 "not have a core loop implementation for the input types provided. If an "
@@ -329,7 +330,7 @@ msgid ""
 "size of an internal buffer (which is user settable)."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:249
+#: ../../../user/basics.ufuncs.rst:250
 msgid ""
 "Universal functions in NumPy are flexible enough to have mixed type "
 "signatures. Thus, for example, a universal function could be defined that "
@@ -337,7 +338,7 @@ msgid ""
 "example."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:254
+#: ../../../user/basics.ufuncs.rst:255
 msgid ""
 "By the above description, the casting rules are essentially implemented by "
 "the question of when a data type can be cast \"safely\" to another data "
@@ -348,18 +349,18 @@ msgid ""
 "system with the code given in the example."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:263
+#: ../../../user/basics.ufuncs.rst:264
 msgid "Example"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:264
+#: ../../../user/basics.ufuncs.rst:265
 msgid ""
 "Code segment showing the \"can cast safely\" table for a 64-bit system. "
 "Generally the output depends on the system; your system might result in a "
 "different table."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:308
+#: ../../../user/basics.ufuncs.rst:309
 msgid ""
 "You should note that, while included in the table for completeness, the 'S', "
 "'U', and 'V' types cannot be operated on by ufuncs. Also, note that on a 32-"
@@ -367,7 +368,7 @@ msgid ""
 "slightly altered table."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:313
+#: ../../../user/basics.ufuncs.rst:314
 msgid ""
 "Mixed scalar-array operations use a different set of casting rules that "
 "ensure that a scalar cannot \"upcast\" an array unless the scalar is of a "
@@ -378,11 +379,11 @@ msgid ""
 "scalar constant will cause upcasting on your large (small precision) array."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:325
+#: ../../../user/basics.ufuncs.rst:326
 msgid "Use of internal buffers"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:329
+#: ../../../user/basics.ufuncs.rst:330
 msgid ""
 "Internally, buffers are used for misaligned data, swapped data, and data "
 "that has to be converted from one data type to another. The size of internal "
@@ -398,11 +399,11 @@ msgid ""
 "the function :func:`numpy.setbufsize`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:345
+#: ../../../user/basics.ufuncs.rst:346
 msgid "Error handling"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:349
+#: ../../../user/basics.ufuncs.rst:350
 msgid ""
 "Universal functions can trip special floating-point status registers in your "
 "hardware (such as divide-by-zero). If available on your platform, these "
@@ -411,32 +412,32 @@ msgid ""
 "functions :func:`numpy.seterr` and :func:`numpy.seterrcall`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:360
+#: ../../../user/basics.ufuncs.rst:361
 msgid "Overriding ufunc behavior"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:362
+#: ../../../user/basics.ufuncs.rst:363
 msgid ""
 "Classes (including ndarray subclasses) can override how ufuncs act on them "
 "by defining certain special methods.  For details, see :ref:`arrays.classes`."
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:194
+#: ../../../user/basics.ufuncs.rst:195
 msgid "broadcasting"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:216
+#: ../../../user/basics.ufuncs.rst:217
 msgid "ufunc"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:216
+#: ../../../user/basics.ufuncs.rst:217
 msgid "casting rules"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:327
+#: ../../../user/basics.ufuncs.rst:328
 msgid "buffers"
 msgstr ""
 
-#: ../../../user/basics.ufuncs.rst:347
+#: ../../../user/basics.ufuncs.rst:348
 msgid "error handling"
 msgstr ""
