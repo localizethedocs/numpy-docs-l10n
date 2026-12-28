@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: NumPy main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 11:04+0000\n"
+"POT-Creation-Date: 2026-12-28 18:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -152,11 +152,19 @@ msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.reduce:54
+msgid ""
+"If the data type of the operation (see ``dtype``) cannot be cast safely to "
+"that of ``out``, the result is calculated in a temporary array of the same "
+"shape and cast to ``out`` at the end."
+msgstr ""
+
+#: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
+#: of numpy.ufunc.reduce:58
 msgid "Support for ``out=...`` was added."
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:57
+#: of numpy.ufunc.reduce:61
 msgid "**keepdims**"
 msgstr ""
 
@@ -166,7 +174,7 @@ msgid "bool, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:58
+#: of numpy.ufunc.reduce:62
 msgid ""
 "If this is set to True, the axes which are reduced are left in the result as "
 "dimensions with size one. With this option, the result will broadcast "
@@ -174,7 +182,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:62
+#: of numpy.ufunc.reduce:66
 msgid "**initial**"
 msgstr ""
 
@@ -184,7 +192,7 @@ msgid "scalar or tuple of scalars, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:63
+#: of numpy.ufunc.reduce:67
 msgid ""
 "The value with which to start the reduction. If the ufunc has no identity or "
 "the dtype is object, this defaults to None - otherwise it defaults to "
@@ -198,7 +206,7 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:75
+#: of numpy.ufunc.reduce:79
 msgid "**where**"
 msgstr ""
 
@@ -208,7 +216,7 @@ msgid "array_like of bool, optional"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:76
+#: of numpy.ufunc.reduce:80
 msgid ""
 "A boolean array which is broadcasted to match the dimensions of ``array``, "
 "and selects elements to include in the reduction. Note that for ufuncs like "
@@ -222,7 +230,7 @@ msgid "Returns"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:85
+#: of numpy.ufunc.reduce:89
 msgid "**r**"
 msgstr ""
 
@@ -232,7 +240,7 @@ msgid "ndarray or tuple of ndarray"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:86
+#: of numpy.ufunc.reduce:90
 msgid ""
 "The reduced array. If `out` was supplied, `r` is a reference to it. For a "
 "ufunc with more than one output whose loop implementation registers a "
@@ -241,12 +249,12 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:99
+#: of numpy.ufunc.reduce:103
 msgid "Notes"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:100
+#: of numpy.ufunc.reduce:104
 msgid ""
 "``reduce`` normally only supports ufuncs with a single output. A ufunc with "
 "more than one output can still be reduced if its loop implementation "
@@ -255,24 +263,24 @@ msgid ""
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:107
+#: of numpy.ufunc.reduce:111
 msgid "Examples"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:116
+#: of numpy.ufunc.reduce:120
 msgid "A multi-dimensional array example:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:137
+#: of numpy.ufunc.reduce:141
 msgid ""
 "You can use the ``initial`` keyword argument to initialize the reduction "
 "with a different value, and ``where`` to select specific elements to include:"
 msgstr ""
 
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
-#: of numpy.ufunc.reduce:148
+#: of numpy.ufunc.reduce:152
 msgid ""
 "Allows reductions of empty arrays where they would normally fail, i.e. for "
 "ufuncs without an identity."
@@ -281,16 +289,16 @@ msgstr ""
 #: ../../../../../../../.conda/lib/python3.13/site-packages/numpy/__init__.py:docstring
 #: of numpy.ufunc.reduce:-1
 msgid ""
-"<div id=\"1e27b385-1296-4203-8619-8b6769fbce9d\" "
+"<div id=\"11b02845-832c-4512-9a74-445d6b166d4a\" "
 "class=\"try_examples_outer_iframe  hidden\"><div "
 "class=\"try_examples_button_container\"><button "
 "class=\"try_examples_button\" "
-"onclick=\"window.tryExamplesHideIframe('741b1f21-cc4e-4fc6-b7d9-"
-"f6ec7e44401e','1e27b385-1296-4203-8619-8b6769fbce9d')\">Go Back</"
+"onclick=\"window.tryExamplesHideIframe('7212c444-0017-429d-"
+"bc21-72035062f2f2','11b02845-832c-4512-9a74-445d6b166d4a')\">Go Back</"
 "button><button class=\"try_examples_button\" "
-"onclick=\"window.openInNewTab('741b1f21-cc4e-4fc6-b7d9-"
-"f6ec7e44401e','1e27b385-1296-4203-8619-8b6769fbce9d')\">Open In Tab</"
-"button></div><div id=\"549ff3d4-5564-45b9-82ea-2016d6901ccd\" "
+"onclick=\"window.openInNewTab('7212c444-0017-429d-"
+"bc21-72035062f2f2','11b02845-832c-4512-9a74-445d6b166d4a')\">Open In Tab</"
+"button></div><div id=\"a09d85d4-687a-41c1-ae6d-4b49ed55e5ae\" "
 "class=\"jupyterlite_sphinx_iframe_container\"></div></div>"
 msgstr ""
 
